@@ -1,0 +1,4194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Photobooth STEAM 11A4 - THPT Phan Chu Trinh Cư Jút</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       THIẾT KẾ GIAO DIỆN PASTEL HIỆN ĐẠI (THUẦN CSS3 - CHẠY OFFLINE 100%)
+       ===================================================================== */
+    :root {
+      --bg-page: linear-gradient(135deg, #fdfbf7 0%, #f5f2ff 50%, #eef9f3 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --border-soft: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --primary-soft: #f3e8ff;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --dark: #0f172a;
+      --shadow-card: 0 8px 28px -10px rgba(15, 23, 42, 0.08);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .app-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* HEADER */
+    .app-header {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f472b6 0%, #8b5cf6 52%, #14b8a6 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(139, 92, 246, 0.45);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill-amber {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .pill-emerald {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    /* MAIN 2-COLUMN LAYOUT */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      }
+      .sticky-col {
+        position: sticky;
+        top: 16px;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* SLOT PROGRESS BAR */
+    .stage-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .label-mini {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .progress-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .progress-badge.done {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .cell-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cell-chip {
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      color: #475569;
+    }
+
+    .cell-chip.filled {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .cell-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.28);
+    }
+
+    /* PREVIEW CANVAS STAGE */
+    .stage-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 410px;
+      padding: 14px;
+      border-radius: 18px;
+      background: radial-gradient(circle at center, #ffffff 0%, #edf2f7 100%);
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #boothCanvas {
+      max-height: 66vh;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25), 0 4px 12px rgba(15, 23, 42, 0.08);
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #boothCanvas:active {
+      cursor: grabbing;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* COUNTDOWN & FLASH OVERLAYS */
+    .countdown-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(2px);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .countdown-hint {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--dark);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .countdown-num {
+      font-size: 96px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    @keyframes countPop {
+      0% { transform: scale(0.45); opacity: 0; }
+      40% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.96; }
+    }
+
+    .count-pop {
+      animation: countPop 0.8s ease-out;
+    }
+
+    .flash-overlay {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    @keyframes flashBurst {
+      0% { opacity: 0; }
+      15% { opacity: 0.96; }
+      100% { opacity: 0; }
+    }
+
+    .flash-active {
+      animation: flashBurst 0.42s ease-out forwards;
+    }
+
+    /* PER-SLOT EDIT BAR */
+    .edit-bar {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edit-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slot-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--dark);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .edit-tip {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .zoom-val {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .zoom-slider {
+      flex: 1;
+      height: 6px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-mini {
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .btn-mini:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-mini.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-mini.danger {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: #fecdd3;
+    }
+
+    .btn-mini.danger:hover {
+      background: #ffe4e6;
+    }
+
+    .edit-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 520px) {
+      .edit-actions-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* EXPORT & PRINT AREA */
+    .print-option-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #065f46;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .export-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .export-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .btn-primary {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--primary);
+      box-shadow: 0 4px 14px -4px rgba(124, 58, 237, 0.45);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-dark {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--dark);
+    }
+
+    .btn-dark:hover {
+      background: #1e293b;
+    }
+
+    .btn-emerald {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--emerald);
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-hover);
+    }
+
+    .btn-gradient {
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(90deg, #f43f5e 0%, #8b5cf6 52%, #4f46e5 100%);
+      box-shadow: 0 8px 18px -6px rgba(124, 58, 237, 0.45);
+    }
+
+    .btn-gradient:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-gradient.stopping {
+      background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
+    }
+
+    .btn-soft-violet {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #5b21b6;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+    }
+
+    .btn-soft-violet:hover {
+      background: #ede9fe;
+    }
+
+    .btn-amber {
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      background: #f59e0b;
+    }
+
+    .btn-amber:hover {
+      background: var(--amber);
+    }
+
+    /* TABS & CONTROLS */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      background: #f1f5f9;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--dark);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .select-input, .text-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .select-input:focus, .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+
+    .cam-device-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cam-action-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .cam-action-grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .upload-banner {
+      padding: 14px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* SECTION HEADERS */
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sec-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* LAYOUT BUTTONS */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .layout-card {
+      padding: 12px 8px;
+      border-radius: 16px;
+      border: 2px solid var(--border-soft);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .layout-card:hover {
+      border-color: #c4b5fd;
+    }
+
+    .layout-card.active {
+      border-color: var(--primary);
+      background: #f5f3ff;
+    }
+
+    .layout-thumb {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 5px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      height: 44px;
+    }
+
+    .layout-thumb.strip4 { width: 22px; }
+    .layout-thumb.strip3 { width: 25px; }
+    .layout-thumb.strip2 { width: 22px; }
+    .layout-thumb.grid23 {
+      width: 38px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .layout-thumb.grid22 {
+      width: 38px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .layout-thumb span {
+      background: #94a3b8;
+      border-radius: 1px;
+      flex: 1;
+    }
+
+    .layout-card.active .layout-thumb {
+      border-color: #a78bfa;
+    }
+
+    .layout-card.active .layout-thumb span {
+      background: var(--primary);
+    }
+
+    .layout-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .layout-desc {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* THEME SWATCHES */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .theme-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .theme-btn {
+      padding: 9px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+    }
+
+    .theme-btn:hover {
+      border-color: #c4b5fd;
+    }
+
+    .theme-btn.active {
+      border-color: var(--primary);
+      background: #f5f3ff;
+    }
+
+    .theme-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      flex-shrink: 0;
+    }
+
+    .theme-info {
+      min-width: 0;
+    }
+
+    .theme-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .theme-tag {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .divider {
+      height: 1px;
+      background: #f1f5f9;
+      margin: 2px 0;
+    }
+
+    /* FESTIVAL FOOTER PANEL */
+    .festival-box {
+      padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f5f3ff 0%, #fff1f2 50%, #fffbeb 100%);
+      border: 1px solid #ddd6fe;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chip-btn {
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid transparent;
+    }
+
+    .chip-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .chip-btn.active {
+      background: var(--dark);
+      color: #ffffff;
+    }
+
+    .chip-btn.active-violet {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* FILTER & STICKER GRIDS */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 520px) {
+      .filter-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .sticker-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sticker-btn {
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f8fafc;
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .sticker-btn:hover {
+      background: #f5f3ff;
+      border-color: #c4b5fd;
+    }
+
+    .sticker-edit-bar {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* GALLERY */
+    .gallery-section {
+      margin-top: 18px;
+    }
+
+    .gallery-empty {
+      text-align: center;
+      padding: 24px 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .gallery-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gallery-thumb {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .gallery-time {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .gallery-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gallery-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .gallery-actions button {
+      padding: 5px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-preview {
+      background: #f1f5f9;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .modal-preview img {
+      max-height: 60vh;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    /* TOASTS */
+    .toast-container {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.info { background: #1e293b; }
+    .toast.success { background: #059669; }
+    .toast.warning { background: #d97706; }
+    .toast.error { background: #dc2626; }
+
+    .app-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 18px;
+      padding-bottom: 12px;
+    }
+
+    /* PRINT AREA */
+    #printArea {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #appRoot, #toastContainer, #previewModal {
+        display: none !important;
+      }
+      #printArea {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100vw;
+        height: 100vh;
+        page-break-after: avoid;
+      }
+      #printImage {
+        width: 100vw;
+        height: 100vh;
+        object-fit: contain;
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Vùng in ảnh ẩn -->
+  <div id="printArea">
+    <img id="printImage" alt="Ảnh in Photobooth STEAM 11A4" />
+  </div>
+
+  <!-- Thông báo Toast -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Modal xem phóng to ảnh trong Thư viện -->
+  <div id="previewModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="row-between">
+        <div>
+          <div style="font-weight:800;font-size:15px;color:#0f172a;">Ảnh lưu niệm STEAM 11A4</div>
+          <div id="modalSubtitle" style="font-size:12px;color:#64748b;">THPT Phan Chu Trinh Cư Jút • 2026</div>
+        </div>
+        <button id="closeModalBtn" class="btn-mini" aria-label="Đóng">✕ Đóng</button>
+      </div>
+      <div class="modal-preview">
+        <img id="modalImg" alt="Xem trước ảnh" />
+      </div>
+      <div class="export-grid" style="margin-top:0;">
+        <button id="modalDownloadBtn" class="btn-dark">⬇️ Tải PNG</button>
+        <button id="modalPrintBtn" class="btn-emerald">🖨️ In ảnh</button>
+        <button id="modalDeleteBtn" class="btn-mini danger" style="padding:11px;">🗑️ Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Các thẻ input file ẩn -->
+  <input id="multiPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+  <input id="singleCellPhotoInput" type="file" accept="image/*" class="hidden" />
+  <input id="customLogoInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" />
+
+  <!-- GIAO DIỆN CHÍNH -->
+  <div id="appRoot" class="app-container">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="brand-wrap">
+        <div class="brand-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <circle cx="12" cy="12" r="3.5" />
+            <circle cx="17.5" cy="7.5" r="0.8" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">PHOTOBOOTH STEAM 11A4 • PHÉP BIẾN HÌNH</h1>
+          <p class="brand-sub">Trường THPT Phan Chu Trinh Cư Jút • Festival Hoa Đà Lạt lần thứ XI - Năm 2026</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="pill pill-amber">✿ Pastel Hàn Quốc</span>
+        <span class="pill pill-emerald">Lớp 11A4</span>
+      </div>
+    </header>
+
+    <!-- MAIN 2 COLUMNS -->
+    <main class="main-grid">
+
+      <!-- ================================================================ -->
+      <!-- CỘT TRÁI: KHUNG XEM TRƯỚC + CHỈNH TỪNG Ô + XUẤT / IN            -->
+      <!-- ================================================================ -->
+      <section class="card sticky-col">
+        <div class="stage-topbar">
+          <div class="progress-group">
+            <span class="label-mini">Tiến độ:</span>
+            <span id="progressBadge" class="progress-badge">0/4 tấm</span>
+          </div>
+          <div id="cellSelectorBar" class="cell-selector-bar"></div>
+        </div>
+
+        <!-- Sân khấu Canvas -->
+        <div class="stage-box">
+          <video id="webcamVideo" autoplay playsinline muted class="hidden"></video>
+          <canvas id="boothCanvas"></canvas>
+
+          <div id="countdownOverlay" class="countdown-overlay hidden">
+            <span id="countdownCellHint" class="countdown-hint">Đang chụp Ô 1 / 4</span>
+            <span id="countdownNumber" class="countdown-num">3</span>
+          </div>
+
+          <div id="flashOverlay" class="flash-overlay"></div>
+        </div>
+
+        <!-- THANH CHỈNH RIÊNG TỪNG Ô ẢNH -->
+        <div class="edit-bar">
+          <div class="edit-header">
+            <div class="row-flex">
+              <span id="selectedCellLabel" class="slot-badge">Đang chọn: Ô 1</span>
+              <span class="edit-tip">Bấm vào ô để chọn • Kéo thả căn mặt • Cuộn/chụm để zoom</span>
+            </div>
+            <span id="cellZoomLabel" class="zoom-val">100%</span>
+          </div>
+
+          <div class="zoom-row">
+            <button id="btnCellZoomOut" class="btn-mini">➖ Thu nhỏ</button>
+            <input id="cellZoomSlider" type="range" min="100" max="250" step="2" value="100" class="zoom-slider" />
+            <button id="btnCellZoomIn" class="btn-mini">➕ Phóng to</button>
+          </div>
+
+          <div class="edit-actions-grid">
+            <button id="btnCellFlip" class="btn-mini">⇄ Lật ngang</button>
+            <button id="btnCellCenter" class="btn-mini">🎯 Căn giữa</button>
+            <button id="btnCellReset" class="btn-mini">↺ Đặt lại ô</button>
+            <button id="btnCellClear" class="btn-mini danger">🗑️ Xóa ảnh ô</button>
+          </div>
+        </div>
+
+        <!-- TÙY CHỌN IN 2 DẢI SONG SONG -->
+        <div id="doubleStripPrintOption" class="print-option-box">
+          <label class="checkbox-label">
+            <input id="chkDoubleStrip" type="checkbox" checked />
+            <span>In 2 dải song song trên 1 trang (kèm đường nét đứt cắt đôi phát cho lớp)</span>
+          </label>
+        </div>
+
+        <!-- KHỔ GIẤY IN -->
+        <div class="print-option-box">
+          <label class="checkbox-label" style="justify-content:space-between;width:100%;">
+            <span>Khổ giấy in:</span>
+            <select id="paperSelect" class="select-input" style="max-width:220px;">
+              <option value="A4" selected>A4 (210 × 297 mm)</option>
+              <option value="A5">A5 (148 × 210 mm)</option>
+              <option value="A6">A6 (105 × 148 mm)</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- NÚT LƯU / TẢI PNG / IN NHANH -->
+        <div class="export-grid">
+          <button id="btnSaveToGallery" class="btn-primary">💾 Lưu thư viện</button>
+          <button id="btnDownloadPng" class="btn-dark">⬇️ Tải ảnh PNG</button>
+          <button id="btnPrintNow" class="btn-emerald">🖨️ In ảnh nhanh</button>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- CỘT PHẢI: CAMERA / UPLOAD, BỐ CỤC, KHUNG, FESTIVAL, LỌC, STICKER -->
+      <!-- ================================================================ -->
+      <section class="stack">
+
+        <!-- 1. CHẾ ĐỘ CHỤP CAMERA / GHÉP ẢNH CÓ SẴN -->
+        <div class="card">
+          <div class="tab-bar">
+            <button id="tabCamera" class="tab-btn active">📷 Chụp Camera</button>
+            <button id="tabUpload" class="tab-btn">🖼️ Ghép Ảnh Có Sẵn</button>
+          </div>
+
+          <!-- TAB 1: CAMERA -->
+          <div id="cameraPanel" class="stack" style="gap:10px;">
+            <div class="cam-device-row">
+              <select id="cameraSelect" class="select-input">
+                <option value="">📷 Camera mặc định (Webcam / Iriun / DroidCam)</option>
+              </select>
+              <button id="btnScanCameras" class="btn-mini">🔄 Quét Cam</button>
+            </div>
+
+            <div class="row-between">
+              <div class="row-flex">
+                <button id="btnToggleCam" class="btn-dark" style="padding:8px 13px;font-size:12px;">▶️ Bật Camera</button>
+                <button id="btnMirrorCam" class="chip-btn active-violet">⇄ Lật gương: Bật</button>
+              </div>
+              <div class="row-flex">
+                <span style="font-size:12px;font-weight:700;color:#64748b;">⏱ Hẹn giờ:</span>
+                <button data-timer="3" class="chip-btn active-violet timer-btn">3s</button>
+                <button data-timer="5" class="chip-btn timer-btn">5s</button>
+                <button data-timer="0" class="chip-btn timer-btn">Không hẹn</button>
+              </div>
+            </div>
+
+            <div class="cam-action-grid">
+              <button id="btnStartSequence" class="btn-gradient">🎬 Chụp tự động cả dải (4 tấm)</button>
+              <button id="btnSnapSingleCell" class="btn-soft-violet">📸 Chụp ô đang chọn</button>
+            </div>
+          </div>
+
+          <!-- TAB 2: GHÉP ẢNH CÓ SẴN -->
+          <div id="uploadPanel" class="stack hidden" style="gap:10px;">
+            <div class="upload-banner">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:#78350f;">Chọn nhiều ảnh để tự điền vào các ô</div>
+                <div style="font-size:11.5px;color:#92400e;margin-top:2px;">Hoặc bấm trực tiếp vào từng ô trên khung để thay ảnh riêng.</div>
+              </div>
+              <button id="btnPickMultiPhotos" class="btn-amber">📂 Chọn nhiều ảnh</button>
+            </div>
+            <div class="row-flex">
+              <button id="btnPickSinglePhoto" class="btn-mini" style="flex:1;padding:9px;">🖼️ Đổi ảnh cho Ô đang chọn</button>
+              <button id="btnClearAllCells" class="btn-mini danger" style="padding:9px 12px;">🗑️ Xóa hết ô</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. CHỌN BỐ CỤC GHÉP NHIỀU TẤM -->
+        <div class="card">
+          <h2 class="section-title">
+            <span class="sec-icon">⊞</span>
+            1. Chọn bố cục ghép nhiều tấm
+          </h2>
+          <div class="layout-grid">
+            <button data-layout="1x4" class="layout-card active">
+              <div class="layout-thumb strip4">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="layout-name">Dải dọc 1×4</div>
+              <div class="layout-desc">Chuẩn Hàn Quốc</div>
+            </button>
+
+            <button data-layout="2x2" class="layout-card">
+              <div class="layout-thumb grid22">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="layout-name">Lưới 2×2</div>
+              <div class="layout-desc">In khổ A6 / A5</div>
+            </button>
+
+            <button data-layout="1x3" class="layout-card">
+              <div class="layout-thumb strip3">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="layout-name">Dải dọc 1×3</div>
+              <div class="layout-desc">Ô rộng cho cả tổ</div>
+            </button>
+
+            <button data-layout="1x2" class="layout-card">
+              <div class="layout-thumb strip2">
+                <span></span><span></span>
+              </div>
+              <div class="layout-name">Dải dọc 1×2</div>
+              <div class="layout-desc">Ảnh lớn, 2 tấm</div>
+            </button>
+
+            <button data-layout="2x3" class="layout-card">
+              <div class="layout-thumb grid23">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="layout-name">Lưới 2×3</div>
+              <div class="layout-desc">6 tấm, khổ A5</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. 6 MẪU KHUNG PASTEL + NỀN MỜ + LOGO & HOA FESTIVAL BÊN DƯỚI -->
+        <div class="card stack" style="gap:12px;">
+          <div>
+            <h2 class="section-title">
+              <span class="sec-icon" style="background:#fef3c7;color:#b45309;">✿</span>
+              2. Khung họa tiết Pastel & Minimalist (6 mẫu)
+            </h2>
+            <div id="themeGrid" class="theme-grid"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- 4 họa tiết nền mờ -->
+          <div class="row-between">
+            <span style="font-size:12.5px;font-weight:800;color:#334155;">Họa tiết nền mờ:</span>
+            <div class="row-flex">
+              <button data-pattern="none" class="chip-btn active pattern-btn">Trơn</button>
+              <button data-pattern="dots" class="chip-btn pattern-btn">Chấm bi mờ</button>
+              <button data-pattern="stripes" class="chip-btn pattern-btn">Kẻ sọc mảnh</button>
+              <button data-pattern="geometric" class="chip-btn pattern-btn">Hình học mờ</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- TRANG TRÍ LOGO & HOA FESTIVAL BÊN DƯỚI -->
+          <div class="festival-box">
+            <div class="row-between">
+              <span style="font-size:12.5px;font-weight:800;color:#4c1d95;">🌺 Trang trí Logo & Hoa Festival bên dưới</span>
+              <div class="row-flex">
+                <button id="btnUploadLogo" class="btn-mini" style="border-color:#c4b5fd;color:#5b21b6;">⬆️ Tải Logo PNG</button>
+                <button id="btnResetLogo" class="btn-mini danger hidden">↺ Logo mặc định</button>
+              </div>
+            </div>
+
+            <div class="row-between">
+              <label class="checkbox-label" style="color:#334155;">
+                <input id="chkShowLogo" type="checkbox" checked style="accent-color:#7c3aed;" />
+                <span>Logo Festival</span>
+              </label>
+              <label class="checkbox-label" style="color:#334155;">
+                <input id="chkShowFlowers" type="checkbox" checked style="accent-color:#e11d48;" />
+                <span>Hoa Festival</span>
+              </label>
+              <label class="checkbox-label" style="color:#334155;">
+                <input id="chkShowFourFestivals" type="checkbox" checked style="accent-color:#d97706;" />
+                <span>Họa tiết 4 Lễ hội</span>
+              </label>
+              <label class="checkbox-label" style="color:#334155;">
+                <input id="chkShowDate" type="checkbox" checked style="accent-color:#059669;" />
+                <span>Ngày chụp</span>
+              </label>
+            </div>
+
+            <div class="row-between" style="border-top:1px solid rgba(196,181,253,0.45);padding-top:8px;">
+              <span style="font-size:12px;font-weight:700;color:#475569;">Mật độ dải hoa dưới:</span>
+              <div class="row-flex">
+                <button data-density="light" class="chip-btn active-violet density-btn">🌸 Nhẹ nhàng</button>
+                <button data-density="rich" class="chip-btn density-btn">💐 Rực rỡ</button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <label for="footerCaptionInput" style="font-size:11.5px;font-weight:800;color:#475569;">Dòng chữ chân khung:</label>
+              <input id="footerCaptionInput" type="text" maxlength="65" value="STEAM Phép Biến Hình • 11A4 • THPT Phan Chu Trinh" class="text-input" placeholder="Nhập dòng chữ chân khung..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. BỘ LỌC MÀU & STICKER TỐI GIẢN -->
+        <div class="card stack" style="gap:12px;">
+          <div>
+            <h2 class="section-title">
+              <span class="sec-icon" style="background:#ffe4e6;color:#e11d48;">🎨</span>
+              3. Bộ lọc màu (5 chế độ)
+            </h2>
+            <div class="filter-grid">
+              <button data-filter="natural" class="chip-btn active filter-btn">Gốc</button>
+              <button data-filter="korean" class="chip-btn filter-btn">Hàn Quốc</button>
+              <button data-filter="dalat" class="chip-btn filter-btn">Đà Lạt</button>
+              <button data-filter="film" class="chip-btn filter-btn">Film</button>
+              <button data-filter="bw" class="chip-btn filter-btn">Đen trắng</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <div class="row-between" style="margin-bottom:8px;">
+              <h2 class="section-title" style="margin-bottom:0;">
+                <span class="sec-icon" style="background:#ccfbf1;color:#0f766e;">✦</span>
+                Sticker tối giản (Bấm thêm • Kéo thả)
+              </h2>
+              <div class="row-flex">
+                <button id="btnUndoSticker" class="btn-mini hidden">↩ Xóa cuối</button>
+                <button id="btnClearStickers" class="btn-mini danger hidden">Xóa hết</button>
+              </div>
+            </div>
+
+            <div class="sticker-list">
+              <button data-sticker="💐" class="sticker-btn">💐 Cẩm tú cầu</button>
+              <button data-sticker="🌻" class="sticker-btn">🌻 Dã quỳ</button>
+              <button data-sticker="☕" class="sticker-btn">☕ Cà phê</button>
+              <button data-sticker="🎵" class="sticker-btn">🎵 Nốt nhạc</button>
+              <button data-sticker="⭐" class="sticker-btn">⭐ Ngôi sao</button>
+              <button data-sticker="✨" class="sticker-btn">✨ Lấp lánh</button>
+              <button data-sticker="💖" class="sticker-btn">💖 Trái tim</button>
+              <button data-sticker="📷" class="sticker-btn">📷 Máy ảnh</button>
+              <button data-sticker="◇" class="sticker-btn">◇ Hình học</button>
+              <button data-sticker="∠α" class="sticker-btn">∠α Góc quay</button>
+            </div>
+
+            <div id="stickerEditBar" class="sticker-edit-bar hidden">
+              <span style="font-size:12px;font-weight:800;color:#4c1d95;">Đang chọn sticker:</span>
+              <div class="row-flex">
+                <button id="btnStickerSmaller" class="btn-mini">➖ Nhỏ</button>
+                <button id="btnStickerBigger" class="btn-mini">➕ Lớn</button>
+                <button id="btnStickerRemove" class="btn-mini danger">✕ Xóa</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- THƯ VIỆN ẢNH VỪA TẠO -->
+    <section class="card gallery-section">
+      <div class="row-between" style="margin-bottom:12px;">
+        <h2 class="section-title" style="margin-bottom:0;">
+          <span class="sec-icon" style="background:#d1fae5;color:#047857;">📷</span>
+          Thư viện ảnh vừa tạo
+          <span id="galleryCount" class="pill" style="background:#f1f5f9;color:#475569;padding:2px 9px;">0</span>
+        </h2>
+        <button id="btnClearGallery" class="btn-mini danger hidden">🗑️ Xóa thư viện</button>
+      </div>
+
+      <div id="galleryEmpty" class="gallery-empty">
+        Chưa có ảnh nào trong thư viện. Sau khi chụp hoặc ghép ảnh xong, bấm <b>"Lưu thư viện"</b> hoặc <b>"Tải ảnh PNG"</b> để lưu lại nhé!
+      </div>
+
+      <div id="galleryGrid" class="gallery-grid hidden"></div>
+    </section>
+
+    <footer class="app-footer">
+      Photobooth STEAM 11A4 • Chuyên đề Phép Biến Hình • Trường THPT Phan Chu Trinh Cư Jút • Festival Hoa Đà Lạt 2026
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. CẤU HÌNH 3 BỐ CỤC & 6 MẪU KHUNG PASTEL
+         ===================================================================== */
+      var LAYOUTS = {
+        '1x4': {
+          id: '1x4',
+          name: 'Dải dọc 1×4',
+          count: 4,
+          w: 600,
+          h: 1800,
+          canDoublePrint: true,
+          footerTop: 1446,
+          getCells: function () {
+            var padX = 40;
+            var topY = 66;
+            var gap = 18;
+            var cw = 520;
+            var ch = 330;
+            var list = [];
+            for (var i = 0; i < 4; i++) {
+              list.push({ x: padX, y: topY + i * (ch + gap), w: cw, h: ch, r: 14 });
+            }
+            return list;
+          }
+        },
+        '2x2': {
+          id: '2x2',
+          family: 'grid',
+          name: 'Lưới 2×2',
+          count: 4,
+          w: 1200,
+          h: 1600,
+          canDoublePrint: false,
+          footerTop: 1266,
+          getCells: function () {
+            var padX = 56;
+            var topY = 82;
+            var gapX = 28;
+            var gapY = 24;
+            var cw = 530;
+            var ch = 576;
+            return [
+              { x: padX, y: topY, w: cw, h: ch, r: 18 },
+              { x: padX + cw + gapX, y: topY, w: cw, h: ch, r: 18 },
+              { x: padX, y: topY + ch + gapY, w: cw, h: ch, r: 18 },
+              { x: padX + cw + gapX, y: topY + ch + gapY, w: cw, h: ch, r: 18 }
+            ];
+          }
+        },
+        '1x2': {
+          id: '1x2',
+          name: 'Dải dọc 1×2',
+          count: 2,
+          w: 600,
+          h: 1800,
+          canDoublePrint: true,
+          footerTop: 1380,
+          getCells: function () {
+            var padX = 40;
+            var topY = 66;
+            var gap = 18;
+            var cw = 520;
+            var ch = 640;
+            var list = [];
+            for (var i = 0; i < 2; i++) {
+              list.push({ x: padX, y: topY + i * (ch + gap), w: cw, h: ch, r: 14 });
+            }
+            return list;
+          }
+        },
+        '2x3': {
+          id: '2x3',
+          family: 'grid',
+          name: 'Lưới 2×3',
+          count: 6,
+          w: 1200,
+          h: 1900,
+          canDoublePrint: false,
+          footerTop: 1566,
+          getCells: function () {
+            var padX = 56;
+            var topY = 82;
+            var gapX = 28;
+            var gapY = 24;
+            var cw = 530;
+            var ch = 466;
+            var list = [];
+            for (var r = 0; r < 3; r++) {
+              for (var c2 = 0; c2 < 2; c2++) {
+                list.push({ x: padX + c2 * (cw + gapX), y: topY + r * (ch + gapY), w: cw, h: ch, r: 18 });
+              }
+            }
+            return list;
+          }
+        },
+        '1x3': {
+          id: '1x3',
+          name: 'Dải dọc 1×3',
+          count: 3,
+          w: 800,
+          h: 1800,
+          canDoublePrint: true,
+          footerTop: 1410,
+          getCells: function () {
+            var padX = 48;
+            var topY = 72;
+            var gap = 22;
+            var cw = 704;
+            var ch = 424;
+            var list = [];
+            for (var i = 0; i < 3; i++) {
+              list.push({ x: padX, y: topY + i * (ch + gap), w: cw, h: ch, r: 18 });
+            }
+            return list;
+          }
+        }
+      };
+
+      var THEMES = [
+        {
+          id: 'dalat_cream',
+          name: 'Kem Sữa Đà Lạt',
+          tag: 'Chung • Ấm áp',
+          fileTag: 'kemsua',
+          bg: '#FDF9F2',
+          border: '#DECBB2',
+          accent: '#A98467',
+          textMain: '#4A3F35',
+          textSub: '#8C7B6B',
+          patternColor: 'rgba(169, 132, 103, 0.14)',
+          swatch: 'linear-gradient(135deg, #FDF9F2 55%, #E9D8C0 100%)'
+        },
+        {
+          id: 'to1_mint',
+          name: 'Tổ 1 • Tịnh Tiến',
+          tag: 'Xanh Mint',
+          fileTag: 'to1_tinhtien',
+          bg: '#EBF8F2',
+          border: '#99D5B9',
+          accent: '#2D8A68',
+          textMain: '#1E4E3D',
+          textSub: '#568B77',
+          patternColor: 'rgba(45, 138, 104, 0.13)',
+          swatch: 'linear-gradient(135deg, #EBF8F2 55%, #B8E7D2 100%)'
+        },
+        {
+          id: 'to2_lavender',
+          name: 'Tổ 2 • Đối Xứng Trục',
+          tag: 'Tím Cẩm Tú Cầu',
+          fileTag: 'to2_doixungtruc',
+          bg: '#F4EFFA',
+          border: '#C5B0EC',
+          accent: '#6D4BB3',
+          textMain: '#3D2B66',
+          textSub: '#7B68A6',
+          patternColor: 'rgba(109, 75, 179, 0.13)',
+          swatch: 'linear-gradient(135deg, #F4EFFA 55%, #D7C5F5 100%)'
+        },
+        {
+          id: 'to3_peach',
+          name: 'Tổ 3 • Phép Quay',
+          tag: 'Cam Đào Thổ Cẩm',
+          fileTag: 'to3_phepquay',
+          bg: '#FDF0E9',
+          border: '#EBB497',
+          accent: '#B85D3B',
+          textMain: '#5E2E1E',
+          textSub: '#9E6B58',
+          patternColor: 'rgba(184, 93, 59, 0.13)',
+          swatch: 'linear-gradient(135deg, #FDF0E9 55%, #F5CDB9 100%)'
+        },
+        {
+          id: 'to4_matcha',
+          name: 'Tổ 4 • Đối Xứng Tâm',
+          tag: 'Xanh Trà Đà Lạt',
+          fileTag: 'to4_doixungtam',
+          bg: '#EFF5EB',
+          border: '#ABC79C',
+          accent: '#4C7A3F',
+          textMain: '#2C4A24',
+          textSub: '#66875D',
+          patternColor: 'rgba(76, 122, 63, 0.13)',
+          swatch: 'linear-gradient(135deg, #EFF5EB 55%, #CBE0BF 100%)'
+        },
+        {
+          id: 'classic_film',
+          name: 'Phim Cổ Điển',
+          tag: 'Tối giản Đen',
+          fileTag: 'phimcodien',
+          bg: '#1C1E22',
+          border: '#3F444E',
+          accent: '#D6D9DF',
+          textMain: '#F8FAFC',
+          textSub: '#94A3B8',
+          patternColor: 'rgba(255, 255, 255, 0.08)',
+          swatch: 'linear-gradient(135deg, #1C1E22 60%, #3E434D 100%)'
+        }
+      ];
+
+      function createEmptyCell() {
+        return { img: null, zoom: 1.0, offsetX: 0, offsetY: 0, flipH: false };
+      }
+
+      /* =====================================================================
+         2. TRẠNG THÁI ỨNG DỤNG (STATE) & THAM CHIẾU DOM
+         ===================================================================== */
+      var state = {
+        layoutId: '1x4',
+        themeId: 'dalat_cream',
+        pattern: 'none',
+        filter: 'natural',
+        activeTab: 'camera',
+
+        cells: [createEmptyCell(), createEmptyCell(), createEmptyCell(), createEmptyCell(), createEmptyCell(), createEmptyCell()],
+        selectedCell: 0,
+
+        stream: null,
+        selectedDeviceId: '',
+        mirrorCamera: true,
+        timerSeconds: 3,
+        isSequencing: false,
+        sequenceCancelFlag: false,
+
+        stickers: [],
+        selectedStickerIdx: -1,
+
+        dragMode: null,
+        dragCellIdx: -1,
+        dragLastX: 0,
+        dragLastY: 0,
+        pinchStartDist: 0,
+        pinchStartZoom: 1,
+
+        footerCaption: 'STEAM Phép Biến Hình • 11A4 • THPT Phan Chu Trinh',
+        showDate: true,
+        showLogo: true,
+        showFlowers: true,
+        showFourFestivals: true,
+        flowerDensity: 'light',
+        customLogoImg: null,
+
+        doubleStripPrint: true,
+        paperSize: 'A4',
+        gallery: [],
+        modalPhotoId: null
+      };
+
+      var el = {
+        canvas: document.getElementById('boothCanvas'),
+        webcamVideo: document.getElementById('webcamVideo'),
+        countdownOverlay: document.getElementById('countdownOverlay'),
+        countdownCellHint: document.getElementById('countdownCellHint'),
+        countdownNumber: document.getElementById('countdownNumber'),
+        flashOverlay: document.getElementById('flashOverlay'),
+        progressBadge: document.getElementById('progressBadge'),
+        cellSelectorBar: document.getElementById('cellSelectorBar'),
+
+        selectedCellLabel: document.getElementById('selectedCellLabel'),
+        cellZoomLabel: document.getElementById('cellZoomLabel'),
+        cellZoomSlider: document.getElementById('cellZoomSlider'),
+        btnCellZoomOut: document.getElementById('btnCellZoomOut'),
+        btnCellZoomIn: document.getElementById('btnCellZoomIn'),
+        btnCellFlip: document.getElementById('btnCellFlip'),
+        btnCellCenter: document.getElementById('btnCellCenter'),
+        btnCellReset: document.getElementById('btnCellReset'),
+        btnCellClear: document.getElementById('btnCellClear'),
+
+        doubleStripPrintOption: document.getElementById('doubleStripPrintOption'),
+        chkDoubleStrip: document.getElementById('chkDoubleStrip'),
+        btnSaveToGallery: document.getElementById('btnSaveToGallery'),
+        btnDownloadPng: document.getElementById('btnDownloadPng'),
+        btnPrintNow: document.getElementById('btnPrintNow'),
+        printImage: document.getElementById('printImage'),
+        paperSelect: document.getElementById('paperSelect'),
+
+        tabCamera: document.getElementById('tabCamera'),
+        tabUpload: document.getElementById('tabUpload'),
+        cameraPanel: document.getElementById('cameraPanel'),
+        uploadPanel: document.getElementById('uploadPanel'),
+        cameraSelect: document.getElementById('cameraSelect'),
+        btnScanCameras: document.getElementById('btnScanCameras'),
+        btnToggleCam: document.getElementById('btnToggleCam'),
+        btnMirrorCam: document.getElementById('btnMirrorCam'),
+        btnStartSequence: document.getElementById('btnStartSequence'),
+        btnSnapSingleCell: document.getElementById('btnSnapSingleCell'),
+
+        multiPhotoInput: document.getElementById('multiPhotoInput'),
+        singleCellPhotoInput: document.getElementById('singleCellPhotoInput'),
+        customLogoInput: document.getElementById('customLogoInput'),
+        btnPickMultiPhotos: document.getElementById('btnPickMultiPhotos'),
+        btnPickSinglePhoto: document.getElementById('btnPickSinglePhoto'),
+        btnClearAllCells: document.getElementById('btnClearAllCells'),
+
+        themeGrid: document.getElementById('themeGrid'),
+        chkShowLogo: document.getElementById('chkShowLogo'),
+        chkShowFlowers: document.getElementById('chkShowFlowers'),
+        chkShowFourFestivals: document.getElementById('chkShowFourFestivals'),
+        chkShowDate: document.getElementById('chkShowDate'),
+        btnUploadLogo: document.getElementById('btnUploadLogo'),
+        btnResetLogo: document.getElementById('btnResetLogo'),
+        footerCaptionInput: document.getElementById('footerCaptionInput'),
+
+        btnUndoSticker: document.getElementById('btnUndoSticker'),
+        btnClearStickers: document.getElementById('btnClearStickers'),
+        stickerEditBar: document.getElementById('stickerEditBar'),
+        btnStickerSmaller: document.getElementById('btnStickerSmaller'),
+        btnStickerBigger: document.getElementById('btnStickerBigger'),
+        btnStickerRemove: document.getElementById('btnStickerRemove'),
+
+        galleryCount: document.getElementById('galleryCount'),
+        galleryEmpty: document.getElementById('galleryEmpty'),
+        galleryGrid: document.getElementById('galleryGrid'),
+        btnClearGallery: document.getElementById('btnClearGallery'),
+        toastContainer: document.getElementById('toastContainer'),
+        previewModal: document.getElementById('previewModal'),
+        modalImg: document.getElementById('modalImg'),
+        modalSubtitle: document.getElementById('modalSubtitle'),
+        closeModalBtn: document.getElementById('closeModalBtn'),
+        modalDownloadBtn: document.getElementById('modalDownloadBtn'),
+        modalPrintBtn: document.getElementById('modalPrintBtn'),
+        modalDeleteBtn: document.getElementById('modalDeleteBtn')
+      };
+
+      var ctx = el.canvas.getContext('2d');
+      var audioCtx = null;
+
+      /* =====================================================================
+         3. HÀM TIỆN ÍCH (AUDIO, TOAST, FLASH, ROUNDRECT, GETTERS)
+         ===================================================================== */
+      function getCurrentLayout() {
+        return LAYOUTS[state.layoutId] || LAYOUTS['1x4'];
+      }
+
+      function getCurrentTheme() {
+        for (var i = 0; i < THEMES.length; i++) {
+          if (THEMES[i].id === state.themeId) return THEMES[i];
+        }
+        return THEMES[0];
+      }
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          var AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtor) audioCtx = new AudioCtor();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      function playBeep(freq, duration) {
+        try {
+          var ac = getAudioContext();
+          if (!ac) return;
+          var osc = ac.createOscillator();
+          var gain = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq || 780, ac.currentTime);
+          gain.gain.setValueAtTime(0.08, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + (duration || 0.1));
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + (duration || 0.1));
+        } catch (e) {}
+      }
+
+      function playShutterSound() {
+        try {
+          var ac = getAudioContext();
+          if (!ac) return;
+          var bufferSize = Math.floor(ac.sampleRate * 0.08);
+          var buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+          var data = buffer.getChannelData(0);
+          for (var i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+          }
+          var noise = ac.createBufferSource();
+          noise.buffer = buffer;
+          var gain = ac.createGain();
+          gain.gain.setValueAtTime(0.22, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.08);
+          noise.connect(gain);
+          gain.connect(ac.destination);
+          noise.start();
+        } catch (e) {}
+      }
+
+      function triggerFlash() {
+        el.flashOverlay.classList.remove('flash-active');
+        void el.flashOverlay.offsetWidth;
+        el.flashOverlay.classList.add('flash-active');
+      }
+
+      function showToast(message, type) {
+        var toast = document.createElement('div');
+        toast.className = 'toast ' + (type || 'info');
+        toast.textContent = message;
+        el.toastContainer.appendChild(toast);
+        requestAnimationFrame(function () {
+          toast.classList.add('show');
+        });
+        setTimeout(function () {
+          toast.classList.remove('show');
+          setTimeout(function () {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 250);
+        }, 2800);
+      }
+
+      function roundRect(c, x, y, w, h, r) {
+        var rad = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + rad, y);
+        c.arcTo(x + w, y, x + w, y + h, rad);
+        c.arcTo(x + w, y + h, x, y + h, rad);
+        c.arcTo(x, y + h, x, y, rad);
+        c.arcTo(x, y, x + w, y, rad);
+        c.closePath();
+      }
+
+      function drawFittedText(c, text, x, y, maxWidth, fontWeight, baseSize, fontFamily) {
+        var size = baseSize;
+        c.font = fontWeight + ' ' + size + 'px ' + fontFamily;
+        while (c.measureText(text).width > maxWidth && size > 11) {
+          size -= 1;
+          c.font = fontWeight + ' ' + size + 'px ' + fontFamily;
+        }
+        c.fillText(text, x, y);
+      }
+
+      /* =====================================================================
+         4. VẼ HỌA TIẾT NỀN MỜ, LOGO FESTIVAL & DẢI HOA ĐÀ LẠT
+         ===================================================================== */
+      function drawBackgroundPattern(c, w, h, theme) {
+        if (state.pattern === 'none') return;
+        c.save();
+        c.fillStyle = theme.patternColor;
+        c.strokeStyle = theme.patternColor;
+
+        if (state.pattern === 'dots') {
+          var step = 28;
+          for (var y = 14; y < h; y += step) {
+            for (var x = 14; x < w; x += step) {
+              c.beginPath();
+              c.arc(x + ((Math.round(y / step) % 2) ? 14 : 0), y, 2.2, 0, Math.PI * 2);
+              c.fill();
+            }
+          }
+        } else if (state.pattern === 'stripes') {
+          c.lineWidth = 1.2;
+          c.beginPath();
+          for (var sx = 18; sx < w; sx += 26) {
+            c.moveTo(sx, 0);
+            c.lineTo(sx, h);
+          }
+          c.stroke();
+        } else if (state.pattern === 'geometric') {
+          var gStep = 56;
+          c.lineWidth = 1.1;
+          for (var gy = 0; gy < h + gStep; gy += gStep) {
+            for (var gx = 0; gx < w + gStep; gx += gStep) {
+              var cx = gx + ((Math.round(gy / gStep) % 2) ? gStep / 2 : 0);
+              c.beginPath();
+              c.moveTo(cx, gy - 14);
+              c.lineTo(cx + 14, gy);
+              c.lineTo(cx, gy + 14);
+              c.lineTo(cx - 14, gy);
+              c.closePath();
+              c.stroke();
+            }
+          }
+        }
+        c.restore();
+      }
+
+      // Logo Festival Hoa Đà Lạt lần thứ XI - Năm 2026
+      function drawFestivalLogo(c, cx, cy, scale, isDark) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(scale, scale);
+
+        if (state.customLogoImg) {
+          var maxW = 240;
+          var maxH = 78;
+          var ratio = Math.min(maxW / state.customLogoImg.width, maxH / state.customLogoImg.height);
+          var dw = state.customLogoImg.width * ratio;
+          var dh = state.customLogoImg.height * ratio;
+          c.drawImage(state.customLogoImg, -dw / 2, -dh / 2, dw, dh);
+          c.restore();
+          return;
+        }
+
+        // Vòng cánh hoa cầu vồng tỏa nắng
+        var sunX = -86;
+        var sunY = 0;
+        var petalColors = [
+          '#EF4444', '#F97316', '#F59E0B', '#EAB308', '#84CC16',
+          '#22C55E', '#10B981', '#06B6D4', '#3B82F6', '#6366F1',
+          '#8B5CF6', '#EC4899'
+        ];
+        var numPetals = 24;
+        for (var i = 0; i < numPetals; i++) {
+          var angle = (i / numPetals) * Math.PI * 2 - Math.PI / 2;
+          c.save();
+          c.translate(sunX, sunY);
+          c.rotate(angle);
+          c.fillStyle = petalColors[i % petalColors.length];
+          c.beginPath();
+          c.moveTo(0, -12);
+          c.quadraticCurveTo(3.2, -23, 0, -33);
+          c.quadraticCurveTo(-3.2, -23, 0, -12);
+          c.closePath();
+          c.fill();
+          c.restore();
+        }
+
+        c.fillStyle = isDark ? '#1C1E22' : '#FFFFFF';
+        c.beginPath();
+        c.arc(sunX, sunY, 12, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(245,158,11,0.35)';
+        c.lineWidth = 1.4;
+        c.stroke();
+
+        // Chữ FESTIVAL HOA ĐÀ LẠT
+        var textX = -44;
+        c.textAlign = 'left';
+        c.textBaseline = 'middle';
+
+        c.fillStyle = isDark ? '#E2E8F0' : '#334155';
+        c.font = '800 10px Inter, sans-serif';
+        c.fillText('F  E  S  T  I  V  A  L', textX + 2, -20);
+
+        var parts = [
+          { txt: 'HOA ', color: isDark ? '#34D399' : '#16A34A' },
+          { txt: 'ĐÀ ', color: isDark ? '#FBBF24' : '#EA580C' },
+          { txt: 'LẠT', color: isDark ? '#60A5FA' : '#0284C7' }
+        ];
+        c.font = '900 22px Inter, sans-serif';
+        var curX = textX;
+        for (var p = 0; p < parts.length; p++) {
+          c.lineWidth = 2.6;
+          c.strokeStyle = isDark ? 'rgba(15,23,42,0.85)' : 'rgba(255,255,255,0.95)';
+          c.strokeText(parts[p].txt, curX, 1);
+          c.fillStyle = parts[p].color;
+          c.fillText(parts[p].txt, curX, 1);
+          curX += c.measureText(parts[p].txt).width;
+        }
+
+        c.fillStyle = isDark ? '#CBD5E1' : '#475569';
+        c.font = '700 10.5px Inter, sans-serif';
+        c.fillText('Lần thứ XI - Năm 2026', textX + 2, 21);
+
+        c.restore();
+      }
+
+      // Các hàm vẽ hoa đặc trưng Đà Lạt
+      function drawPineSprig(c, x, y, angle, scale, isDark) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(angle);
+        c.scale(scale, scale);
+        c.strokeStyle = isDark ? '#4ADE80' : '#3F7D58';
+        c.lineWidth = 1.4;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.quadraticCurveTo(18, -3, 38, 0);
+        c.stroke();
+
+        c.lineWidth = 1.1;
+        for (var i = 6; i <= 36; i += 4.5) {
+          c.beginPath();
+          c.moveTo(i, 0);
+          c.lineTo(i - 5, -9);
+          c.moveTo(i, 0);
+          c.lineTo(i - 5, 9);
+          c.stroke();
+        }
+        c.restore();
+      }
+
+      function drawFestivalHydrangea(c, cx, cy, scale, palette) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(scale, scale);
+
+        c.fillStyle = palette.leaf;
+        c.beginPath();
+        c.ellipse(-18, 12, 14, 7, 0.4, 0, Math.PI * 2);
+        c.fill();
+        c.beginPath();
+        c.ellipse(18, 10, 13, 6.5, -0.45, 0, Math.PI * 2);
+        c.fill();
+
+        var florets = [
+          [0, -14, palette.c1], [-12, -8, palette.c2], [12, -8, palette.c3],
+          [-15, 4, palette.c1], [0, -1, palette.c3], [15, 4, palette.c2],
+          [-7, 12, palette.c2], [8, 12, palette.c1], [0, 6, palette.c3]
+        ];
+        for (var i = 0; i < florets.length; i++) {
+          var fx = florets[i][0];
+          var fy = florets[i][1];
+          c.fillStyle = florets[i][2];
+          c.strokeStyle = 'rgba(255,255,255,0.65)';
+          c.lineWidth = 0.8;
+          for (var p = 0; p < 4; p++) {
+            var a = (p * Math.PI) / 2 + 0.35;
+            c.beginPath();
+            c.arc(fx + Math.cos(a) * 4.2, fy + Math.sin(a) * 4.2, 4.3, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+          }
+          c.fillStyle = '#FEF9C3';
+          c.beginPath();
+          c.arc(fx, fy, 1.5, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+      }
+
+      function drawFestivalWildSunflower(c, cx, cy, scale, isDark) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(scale, scale);
+        var petals = 12;
+        for (var i = 0; i < petals; i++) {
+          c.save();
+          c.rotate((i * Math.PI * 2) / petals);
+          c.fillStyle = i % 2 === 0 ? '#FACC15' : '#F59E0B';
+          c.strokeStyle = isDark ? 'rgba(255,255,255,0.25)' : 'rgba(180,83,9,0.28)';
+          c.lineWidth = 0.8;
+          c.beginPath();
+          c.ellipse(0, -13, 3.6, 8.8, 0, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.restore();
+        }
+        c.fillStyle = '#B45309';
+        c.beginPath();
+        c.arc(0, 0, 5.5, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#FDE047';
+        c.beginPath();
+        c.arc(-1.2, -1.2, 2.2, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+
+      function drawFestivalMimosa(c, x, y, angle, scale, isDark) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(angle);
+        c.scale(scale, scale);
+        c.strokeStyle = isDark ? '#86EFAC' : '#52796F';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.quadraticCurveTo(14, -8, 34, -14);
+        c.stroke();
+
+        var puffs = [[8, -4], [14, -10], [19, -4], [24, -13], [29, -8], [34, -15], [22, -8]];
+        for (var i = 0; i < puffs.length; i++) {
+          c.fillStyle = i % 2 ? '#FDE047' : '#FACC15';
+          c.beginPath();
+          c.arc(puffs[i][0], puffs[i][1], 3.6, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+      }
+
+      function drawFestivalRose(c, cx, cy, scale, isDark) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(scale, scale);
+        var layers = [
+          { r: 12, col: isDark ? '#FB7185' : '#FDA4AF' },
+          { r: 8.5, col: isDark ? '#F43F5E' : '#FB7185' },
+          { r: 5.2, col: isDark ? '#E11D48' : '#F43F5E' }
+        ];
+        for (var idx = 0; idx < layers.length; idx++) {
+          var ly = layers[idx];
+          c.fillStyle = ly.col;
+          c.strokeStyle = 'rgba(255,255,255,0.5)';
+          c.lineWidth = 0.8;
+          for (var i = 0; i < 5; i++) {
+            var a = (i * Math.PI * 2) / 5 + idx * 0.5;
+            c.beginPath();
+            c.arc(Math.cos(a) * (ly.r * 0.35), Math.sin(a) * (ly.r * 0.35), ly.r * 0.62, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+          }
+        }
+        c.restore();
+      }
+
+      function drawFestivalLavender(c, x, y, angle, scale, isDark) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(angle);
+        c.scale(scale, scale);
+        c.strokeStyle = isDark ? '#86EFAC' : '#4D7C5B';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.lineTo(0, -34);
+        c.stroke();
+
+        for (var i = 0; i < 6; i++) {
+          var by = -12 - i * 4.2;
+          c.fillStyle = i % 2 === 0 ? (isDark ? '#C4B5FD' : '#8B5CF6') : (isDark ? '#A78BFA' : '#A855F7');
+          c.beginPath();
+          c.ellipse(-2.5, by, 2.2, 3.2, -0.35, 0, Math.PI * 2);
+          c.ellipse(2.5, by, 2.2, 3.2, 0.35, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+      }
+
+      function drawMinimalFlower(c, cx, cy, size, strokeColor, fillColor) {
+        c.save();
+        c.translate(cx, cy);
+        c.strokeStyle = strokeColor;
+        c.fillStyle = fillColor;
+        c.lineWidth = 1.4;
+        for (var i = 0; i < 6; i++) {
+          c.save();
+          c.rotate((i * Math.PI * 2) / 6);
+          c.beginPath();
+          c.ellipse(0, -size * 0.55, size * 0.24, size * 0.45, 0, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.restore();
+        }
+        c.fillStyle = strokeColor;
+        c.beginPath();
+        c.arc(0, 0, size * 0.16, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+
+      function drawMinimalHydrangea(c, cx, cy, scale, strokeColor, fillColor) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(scale, scale);
+        var pts = [[0, 0], [-14, -8], [14, -7], [-10, 12], [11, 11], [0, -16]];
+        for (var i = 0; i < pts.length; i++) {
+          c.strokeStyle = strokeColor;
+          c.fillStyle = fillColor;
+          c.lineWidth = 1.2;
+          for (var p = 0; p < 4; p++) {
+            var a = (p * Math.PI) / 2 + 0.4;
+            c.beginPath();
+            c.arc(pts[i][0] + Math.cos(a) * 4.5, pts[i][1] + Math.sin(a) * 4.5, 4, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+          }
+        }
+        c.restore();
+      }
+
+      function drawBottomFestivalFlowers(c, layout, theme) {
+        if (!state.showFlowers) return;
+        var w = layout.w;
+        var h = layout.h;
+        var isDark = theme.id === 'classic_film';
+        var isRich = state.flowerDensity === 'rich';
+        var sc = layout.family === 'grid' ? 1.1 : 0.88;
+        var baseY = h - 36;
+
+        var hydrangeaLeft = {
+          c1: isDark ? '#A78BFA' : '#C4B5FD',
+          c2: isDark ? '#60A5FA' : '#93C5FD',
+          c3: isDark ? '#F472B6' : '#F9A8D4',
+          leaf: isDark ? 'rgba(74,222,128,0.45)' : 'rgba(74,124,89,0.45)'
+        };
+        var hydrangeaRight = {
+          c1: isDark ? '#F472B6' : '#FBCFE8',
+          c2: isDark ? '#C084FC' : '#DDD6FE',
+          c3: isDark ? '#38BDF8' : '#BAE6FD',
+          leaf: isDark ? 'rgba(74,222,128,0.45)' : 'rgba(74,124,89,0.45)'
+        };
+
+        c.save();
+
+        // Cụm góc dưới trái
+        drawPineSprig(c, 36, baseY + 4, -0.55, sc * 1.05, isDark);
+        drawPineSprig(c, 50, baseY + 12, -0.1, sc * 1.1, isDark);
+        drawFestivalLavender(c, 38, baseY - 12, -0.35, sc * 0.95, isDark);
+        drawFestivalMimosa(c, 68, baseY - 2, -0.3, sc * 0.95, isDark);
+        drawFestivalHydrangea(c, 58, baseY - 2, sc * 0.95, hydrangeaLeft);
+        drawFestivalWildSunflower(c, 98, baseY + 6, sc * 0.86, isDark);
+        drawFestivalRose(c, 34, baseY + 10, sc * 0.78, isDark);
+
+        // Cụm góc dưới phải
+        drawPineSprig(c, w - 36, baseY + 4, Math.PI + 0.55, sc * 1.05, isDark);
+        drawPineSprig(c, w - 50, baseY + 12, Math.PI + 0.1, sc * 1.1, isDark);
+        drawFestivalLavender(c, w - 38, baseY - 12, 0.35, sc * 0.95, isDark);
+        drawFestivalMimosa(c, w - 68, baseY - 2, Math.PI + 0.3, sc * 0.95, isDark);
+        drawFestivalHydrangea(c, w - 58, baseY - 2, sc * 0.95, hydrangeaRight);
+        drawFestivalWildSunflower(c, w - 98, baseY + 6, sc * 0.86, isDark);
+        drawFestivalRose(c, w - 34, baseY + 10, sc * 0.78, isDark);
+
+        // Nhánh hoa nhẹ dọc mép dưới giữa
+        var midSpan = w - 250;
+        if (midSpan > 110) {
+          var step = isRich ? 76 : 130;
+          var count = Math.max(1, Math.floor(midSpan / step));
+          for (var i = 1; i <= count; i++) {
+            var mx = 125 + (midSpan / (count + 1)) * i;
+            var my = baseY + 12 + (i % 2 === 0 ? -2 : 2);
+            drawPineSprig(c, mx - 18, my + 2, -0.08, sc * 0.7, isDark);
+            if (i % 3 === 1) {
+              drawFestivalWildSunflower(c, mx, my, sc * (isRich ? 0.72 : 0.58), isDark);
+            } else if (i % 3 === 2) {
+              drawFestivalRose(c, mx, my, sc * (isRich ? 0.72 : 0.58), isDark);
+            } else {
+              drawFestivalHydrangea(c, mx, my, sc * (isRich ? 0.65 : 0.52), hydrangeaLeft);
+            }
+          }
+        }
+
+        // Mật độ Rực rỡ: thêm hoa leo nhẹ 2 bên chân khung
+        if (isRich) {
+          drawFestivalHydrangea(c, 36, baseY - 40, sc * 0.72, hydrangeaRight);
+          drawFestivalWildSunflower(c, 134, baseY + 12, sc * 0.75, isDark);
+          drawFestivalLavender(c, 84, baseY - 10, 0.25, sc * 0.82, isDark);
+
+          drawFestivalHydrangea(c, w - 36, baseY - 40, sc * 0.72, hydrangeaLeft);
+          drawFestivalWildSunflower(c, w - 134, baseY + 12, sc * 0.75, isDark);
+          drawFestivalLavender(c, w - 84, baseY - 10, -0.25, sc * 0.82, isDark);
+        }
+
+        c.restore();
+      }
+
+      // Trang trí từng mẫu khung + Chân khung Logo & Hoa Festival
+      function drawThemeDecorations(c, layout, theme) {
+        var w = layout.w;
+        var h = layout.h;
+        var isDark = theme.id === 'classic_film';
+        c.save();
+
+        // Viền chỉ mảnh thanh lịch quanh khung
+        var inset = 16;
+        c.strokeStyle = theme.border;
+        c.lineWidth = 2;
+        roundRect(c, inset, inset, w - inset * 2, h - inset * 2, 16);
+        c.stroke();
+
+        // Tiêu đề nhỏ thanh lịch trên cùng
+        c.fillStyle = theme.textSub;
+        c.font = '600 14.5px Inter, sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('FESTIVAL HOA ĐÀ LẠT 2026  •  LỚP 11A4', w / 2, 42);
+
+        // Họa tiết điểm xuyết riêng cho từng chủ đề
+        if (theme.id === 'dalat_cream') {
+          drawMinimalHydrangea(c, 56, 42, 0.78, '#8F7A9E', 'rgba(196, 181, 253, 0.35)');
+          drawMinimalFlower(c, w - 56, 42, 14, '#C28D38', 'rgba(253, 224, 71, 0.35)');
+        } else if (theme.id === 'to1_mint') {
+          c.strokeStyle = theme.accent;
+          c.lineWidth = 1.3;
+          c.beginPath();
+          c.moveTo(28, 22);
+          c.quadraticCurveTo(w / 2, 34, w - 28, 22);
+          c.stroke();
+          var flags = Math.floor(w / 68);
+          for (var fi = 1; fi < flags; fi++) {
+            var fx = (w / flags) * fi;
+            var fy = 24 + Math.sin((fi / flags) * Math.PI) * 4.5;
+            c.fillStyle = fi % 2 ? 'rgba(45, 138, 104, 0.22)' : 'rgba(245, 158, 11, 0.25)';
+            c.beginPath();
+            c.moveTo(fx - 6, fy);
+            c.lineTo(fx + 6, fy);
+            c.lineTo(fx, fy + 10);
+            c.closePath();
+            c.fill();
+          }
+          // Mũi tên vector tịnh tiến mảnh ở góc trên phải
+          c.strokeStyle = theme.accent;
+          c.fillStyle = theme.accent;
+          c.lineWidth = 1.6;
+          c.beginPath();
+          c.moveTo(w - 78, 46);
+          c.lineTo(w - 46, 36);
+          c.stroke();
+          c.beginPath();
+          c.moveTo(w - 46, 36);
+          c.lineTo(w - 55, 35);
+          c.lineTo(w - 52, 43);
+          c.closePath();
+          c.fill();
+        } else if (theme.id === 'to2_lavender') {
+          // Nét đứt trục đối xứng d mảnh + nốt nhạc Jazz
+          c.strokeStyle = theme.accent;
+          c.lineWidth = 1.4;
+          c.setLineDash([5, 5]);
+          c.beginPath();
+          c.moveTo(w / 2, 18);
+          c.lineTo(w / 2, 29);
+          c.stroke();
+          c.setLineDash([]);
+          c.fillStyle = theme.accent;
+          c.font = '600 19px Inter, sans-serif';
+          c.fillText('♪', 52, 42);
+          c.fillText('♫', w - 52, 42);
+        } else if (theme.id === 'to3_peach') {
+          // Họa tiết thổ cẩm hình thoi mảnh trên cạnh trên + ký hiệu góc quay
+          c.strokeStyle = theme.accent;
+          c.lineWidth = 1.25;
+          for (var rx = 44; rx < w - 40; rx += 28) {
+            c.beginPath();
+            c.moveTo(rx, 20);
+            c.lineTo(rx + 6, 25);
+            c.lineTo(rx, 30);
+            c.lineTo(rx - 6, 25);
+            c.closePath();
+            c.stroke();
+          }
+          c.beginPath();
+          c.arc(54, 43, 10, -1.2, 0.4);
+          c.stroke();
+        } else if (theme.id === 'to4_matcha') {
+          // Cặp lá trà đối xứng tâm ở 2 góc trên
+          var drawLeafPair = function (lx, ly, flip) {
+            c.save();
+            c.translate(lx, ly);
+            c.scale(flip, 1);
+            c.strokeStyle = theme.accent;
+            c.fillStyle = 'rgba(134, 184, 114, 0.25)';
+            c.lineWidth = 1.3;
+            c.beginPath();
+            c.ellipse(-6, -3, 9, 4.5, -0.5, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+            c.beginPath();
+            c.ellipse(6, 3, 8, 4, 0.5, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+            c.fillStyle = theme.accent;
+            c.beginPath();
+            c.arc(0, 0, 2, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+          };
+          drawLeafPair(54, 42, 1);
+          drawLeafPair(w - 54, 42, -1);
+        } else if (theme.id === 'classic_film') {
+          // Lỗ đục dải phim hai bên mép
+          c.fillStyle = 'rgba(255, 255, 255, 0.14)';
+          for (var fy2 = 28; fy2 < h - 28; fy2 += 44) {
+            roundRect(c, 7, fy2, 11, 20, 3);
+            c.fill();
+            roundRect(c, w - 18, fy2, 11, 20, 3);
+            c.fill();
+          }
+        }
+
+        // ===================================================================
+        // CHÂN KHUNG (FOOTER): LOGO FESTIVAL + CHỮ TÙY CHỈNH + NGÀY + HOA
+        // ===================================================================
+        var fTop = layout.footerTop;
+        var now = new Date();
+        var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+        var dateStr = pad(now.getDate()) + '.' + pad(now.getMonth() + 1) + '.' + now.getFullYear();
+        var caption = (state.footerCaption || '').trim() || 'STEAM Phép Biến Hình • 11A4 • THPT Phan Chu Trinh';
+
+        // Đường kẻ mảnh phân cách
+        c.strokeStyle = theme.border;
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(w * 0.14, fTop + 14);
+        c.lineTo(w * 0.86, fTop + 14);
+        c.stroke();
+
+        if (layout.family === 'grid') {
+          var contentY = fTop + (state.showFlowers ? 126 : 150);
+          if (state.showLogo) {
+            drawFestivalLogo(c, w * 0.27, contentY, 1.75, isDark);
+
+            c.strokeStyle = theme.border;
+            c.lineWidth = 1.6;
+            c.beginPath();
+            c.moveTo(w * 0.47, contentY - 52);
+            c.lineTo(w * 0.47, contentY + 52);
+            c.stroke();
+
+            c.textAlign = 'left';
+            c.fillStyle = theme.textMain;
+            drawFittedText(c, caption, w * 0.505, contentY - 12, w * 0.43, '700', 33, '"Playfair Display", Georgia, serif');
+
+            if (state.showDate) {
+              c.fillStyle = theme.accent;
+              c.font = '600 19px Inter, sans-serif';
+              c.fillText('Ngày chụp: ' + dateStr + '  •  Festival Hoa Đà Lạt 2026', w * 0.505, contentY + 32);
+            }
+          } else {
+            c.textAlign = 'center';
+            c.fillStyle = theme.textMain;
+            drawFittedText(c, caption, w / 2, contentY - 14, w * 0.82, '700', 38, '"Playfair Display", Georgia, serif');
+            if (state.showDate) {
+              c.fillStyle = theme.accent;
+              c.font = '600 20px Inter, sans-serif';
+              c.fillText(dateStr + '  •  Festival Hoa Đà Lạt 2026', w / 2, contentY + 30);
+            }
+          }
+        } else {
+          // Dải dọc 1x4 & 1x3
+          var cursorY = fTop + 34;
+          if (state.showLogo) {
+            drawFestivalLogo(c, w / 2 + 12, cursorY + 34, 1.06, isDark);
+            cursorY += 96;
+          } else {
+            cursorY += 36;
+          }
+
+          c.textAlign = 'center';
+          c.fillStyle = theme.textMain;
+          drawFittedText(c, caption, w / 2, cursorY, w - 72, '700', 19, '"Playfair Display", Georgia, serif');
+
+          if (state.showDate) {
+            c.fillStyle = theme.accent;
+            c.font = '600 13px Inter, sans-serif';
+            c.fillText(dateStr, w / 2, cursorY + 28);
+          }
+        }
+
+        // Vẽ dải hoa Festival Đà Lạt ở mép dưới
+        drawBottomFestivalFlowers(c, layout, theme);
+
+        c.restore();
+      }
+
+      /* =====================================================================
+         HỌA TIẾT 4 LỄ HỘI NHẸ NHÀNG (CARNIVAL, JAZZ, THỔ CẨM, TRÀ-CÀ PHÊ)
+         ===================================================================== */
+      function drawBrocadeDivider(c, x1, x2, y, color) {
+        c.save();
+        c.strokeStyle = color;
+        c.fillStyle = color;
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(x1, y);
+        c.lineTo(x2, y);
+        c.stroke();
+
+        var mid = (x1 + x2) / 2;
+        var pts = [mid - 42, mid - 21, mid, mid + 21, mid + 42];
+        for (var i = 0; i < pts.length; i++) {
+          var r = i === 2 ? 5.2 : 3.4;
+          c.beginPath();
+          c.moveTo(pts[i], y - r);
+          c.lineTo(pts[i] + r, y);
+          c.lineTo(pts[i], y + r);
+          c.lineTo(pts[i] - r, y);
+          c.closePath();
+          c.fill();
+        }
+        c.restore();
+      }
+
+      // 1. Carnival Hồ Xuân Hương (Tổ 1 - Phép Tịnh Tiến): dây cờ pastel, mặt nạ lễ hội & mũi tên vector tịnh tiến
+      function drawFestivalCarnivalMotif(c, cx, cy, scale, isDark, alpha) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(scale, scale);
+        c.globalAlpha = alpha;
+
+        // Dây cờ tam giác pastel uốn nhẹ
+        var flagCols = isDark
+          ? ['#FDA4AF', '#FDE047', '#6EE7B7', '#93C5FD', '#D8B4FE']
+          : ['#FB7185', '#FBBF24', '#34D399', '#60A5FA', '#C084FC'];
+        c.strokeStyle = isDark ? 'rgba(226,232,240,0.6)' : 'rgba(100,116,139,0.5)';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(-38, -22);
+        c.quadraticCurveTo(0, -10, 38, -22);
+        c.stroke();
+
+        for (var i = 0; i < 5; i++) {
+          var t = (i + 0.5) / 5;
+          var fx = -36 + t * 72;
+          var fy = -22 + Math.sin(t * Math.PI) * 6;
+          c.fillStyle = flagCols[i];
+          c.beginPath();
+          c.moveTo(fx - 5.5, fy);
+          c.lineTo(fx + 5.5, fy);
+          c.lineTo(fx, fy + 10);
+          c.closePath();
+          c.fill();
+        }
+
+        // Mặt nạ Carnival tối giản
+        c.fillStyle = isDark ? 'rgba(244,114,182,0.28)' : 'rgba(244,114,182,0.22)';
+        c.strokeStyle = isDark ? '#F9A8D4' : '#DB2777';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(-22, 2);
+        c.quadraticCurveTo(-16, -7, 0, -2);
+        c.quadraticCurveTo(16, -7, 22, 2);
+        c.quadraticCurveTo(18, 12, 8, 10);
+        c.quadraticCurveTo(0, 5, -8, 10);
+        c.quadraticCurveTo(-18, 12, -22, 2);
+        c.closePath();
+        c.fill();
+        c.stroke();
+
+        // Hai ô mắt mặt nạ
+        c.fillStyle = isDark ? '#1C1E22' : '#FFFFFF';
+        c.beginPath();
+        c.ellipse(-9, 2.5, 4.5, 2.4, -0.15, 0, Math.PI * 2);
+        c.ellipse(9, 2.5, 4.5, 2.4, 0.15, 0, Math.PI * 2);
+        c.fill();
+
+        // Hai mũi tên song song biểu trưng Phép Tịnh Tiến
+        c.strokeStyle = isDark ? '#5EEAD4' : '#0D9488';
+        c.fillStyle = isDark ? '#5EEAD4' : '#0D9488';
+        c.lineWidth = 1.4;
+        var arrows = [[-22, 22, 6, 17], [-6, 28, 22, 23]];
+        for (var a = 0; a < arrows.length; a++) {
+          var ar = arrows[a];
+          c.beginPath();
+          c.moveTo(ar[0], ar[1]);
+          c.lineTo(ar[2], ar[3]);
+          c.stroke();
+          c.beginPath();
+          c.moveTo(ar[2], ar[3]);
+          c.lineTo(ar[2] - 6, ar[3] - 2.2);
+          c.lineTo(ar[2] - 4.5, ar[3] + 3.2);
+          c.closePath();
+          c.fill();
+        }
+        c.restore();
+      }
+
+      // 2. Lễ hội Nhạc Jazz Đà Lạt (Tổ 2 - Phép Đối Xứng Trục): kèn Saxophone tối giản, nốt nhạc & trục đối xứng d
+      function drawFestivalJazzMotif(c, cx, cy, scale, isDark, alpha) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(scale, scale);
+        c.globalAlpha = alpha;
+
+        // Trục đối xứng d nét đứt ở giữa
+        c.strokeStyle = isDark ? 'rgba(196,181,253,0.65)' : 'rgba(109,75,179,0.5)';
+        c.lineWidth = 1.2;
+        c.setLineDash([3.5, 3.5]);
+        c.beginPath();
+        c.moveTo(0, -26);
+        c.lineTo(0, 26);
+        c.stroke();
+        c.setLineDash([]);
+
+        // Kèn Saxophone thanh mảnh bên trái trục
+        c.strokeStyle = isDark ? '#FCD34D' : '#B45309';
+        c.fillStyle = isDark ? 'rgba(252,211,77,0.22)' : 'rgba(245,158,11,0.2)';
+        c.lineWidth = 2.2;
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(-26, -18);
+        c.quadraticCurveTo(-18, -20, -17, -10);
+        c.lineTo(-14, 14);
+        c.quadraticCurveTo(-13, 22, -6, 18);
+        c.lineTo(-3, 7);
+        c.stroke();
+
+        // Loa kèn Saxophone
+        c.beginPath();
+        c.ellipse(-2.5, 5.5, 5.5, 3, -0.35, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        // Nốt nhạc Jazz bay bổng bên phải trục (tạo cảm giác cân bằng đối xứng)
+        c.fillStyle = isDark ? '#C4B5FD' : '#6D4BB3';
+        c.strokeStyle = isDark ? '#C4B5FD' : '#6D4BB3';
+        c.lineWidth = 1.5;
+
+        // Nốt móc kép
+        c.beginPath();
+        c.ellipse(11, 10, 4, 2.8, -0.3, 0, Math.PI * 2);
+        c.ellipse(23, 6, 4, 2.8, -0.3, 0, Math.PI * 2);
+        c.fill();
+        c.beginPath();
+        c.moveTo(14.5, 9);
+        c.lineTo(14.5, -10);
+        c.lineTo(26.5, -14);
+        c.lineTo(26.5, 5);
+        c.stroke();
+
+        // Nốt đơn nhỏ & dấu đối xứng
+        c.font = '700 13px Inter, sans-serif';
+        c.textAlign = 'center';
+        c.fillStyle = isDark ? '#FDE68A' : '#9333EA';
+        c.fillText('♪', 18, -19);
+        c.fillText('✦', -25, 14);
+
+        c.restore();
+      }
+
+      // 3. Thổ cẩm Tây Nguyên / Đăm Săn (Tổ 3 - Phép Quay): ngôi sao mặt trời 8 cánh, hình thoi & cung quay
+      function drawFestivalBrocadeMotif(c, cx, cy, scale, isDark, alpha) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(scale, scale);
+        c.globalAlpha = alpha;
+
+        var strokeMain = isDark ? '#FDBA74' : '#B85D3B';
+        var fillSoft = isDark ? 'rgba(251,146,60,0.22)' : 'rgba(217,119,6,0.18)';
+        var accentGold = isDark ? '#FDE047' : '#D97706';
+
+        // Vòng cung mũi tên biểu trưng Phép Quay quanh tâm
+        c.strokeStyle = strokeMain;
+        c.lineWidth = 1.25;
+        c.setLineDash([4, 3]);
+        c.beginPath();
+        c.arc(0, 0, 26, -0.8, 2.1);
+        c.stroke();
+        c.setLineDash([]);
+
+        // Mũi tên nhỏ ở đầu cung quay
+        c.fillStyle = strokeMain;
+        c.beginPath();
+        c.moveTo(-14, 22);
+        c.lineTo(-9, 17);
+        c.lineTo(-16, 15);
+        c.closePath();
+        c.fill();
+
+        // Ngôi sao mặt trời 8 cánh thổ cẩm Tây Nguyên
+        c.fillStyle = fillSoft;
+        c.strokeStyle = strokeMain;
+        c.lineWidth = 1.4;
+        c.beginPath();
+        for (var i = 0; i < 16; i++) {
+          var r = i % 2 === 0 ? 20 : 8.5;
+          var a = (i * Math.PI) / 8 - Math.PI / 2;
+          var px = Math.cos(a) * r;
+          var py = Math.sin(a) * r;
+          if (i === 0) c.moveTo(px, py);
+          else c.lineTo(px, py);
+        }
+        c.closePath();
+        c.fill();
+        c.stroke();
+
+        // Hình thoi thổ cẩm trung tâm
+        c.fillStyle = accentGold;
+        c.beginPath();
+        c.moveTo(0, -6);
+        c.lineTo(6, 0);
+        c.lineTo(0, 6);
+        c.lineTo(-6, 0);
+        c.closePath();
+        c.fill();
+
+        c.restore();
+      }
+
+      // 4. Lễ hội Trà, Cà phê, Rau, Củ quả Đà Lạt (Tổ 4 - Phép Đối Xứng Tâm): atisô, hạt cà phê, lá trà & dâu tây
+      function drawFestivalTeaCoffeeMotif(c, cx, cy, scale, isDark, alpha) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(scale, scale);
+        c.globalAlpha = alpha;
+
+        // Tia mảnh đối xứng tâm O
+        c.strokeStyle = isDark ? 'rgba(134,239,172,0.45)' : 'rgba(76,122,63,0.35)';
+        c.lineWidth = 1.1;
+        c.setLineDash([3, 3]);
+        c.beginPath();
+        c.moveTo(-22, -16);
+        c.lineTo(22, 16);
+        c.moveTo(22, -16);
+        c.lineTo(-22, 16);
+        c.stroke();
+        c.setLineDash([]);
+
+        // Tâm đối xứng O
+        c.fillStyle = isDark ? '#86EFAC' : '#4C7A3F';
+        c.beginPath();
+        c.arc(0, 0, 2.8, 0, Math.PI * 2);
+        c.fill();
+
+        // Góc trên trái: Nhánh lá trà xanh Đà Lạt
+        c.save();
+        c.translate(-17, -12);
+        c.fillStyle = isDark ? 'rgba(74,222,128,0.35)' : 'rgba(74,124,89,0.26)';
+        c.strokeStyle = isDark ? '#4ADE80' : '#2F6F4E';
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.ellipse(-5, -2, 8.5, 4.2, -0.45, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.beginPath();
+        c.ellipse(5, 3, 7.5, 3.8, 0.45, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.restore();
+
+        // Góc trên phải: Hạt cà phê rang
+        c.save();
+        c.translate(18, -11);
+        c.rotate(0.45);
+        c.fillStyle = isDark ? '#D97706' : '#92400E';
+        c.strokeStyle = isDark ? '#FDE68A' : '#78350F';
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.ellipse(0, 0, 6.2, 8.8, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.strokeStyle = isDark ? '#1C1E22' : '#FDF9F2';
+        c.beginPath();
+        c.moveTo(0, -7);
+        c.quadraticCurveTo(2.4, 0, 0, 7);
+        c.stroke();
+        c.restore();
+
+        // Góc dưới trái: Bông Atisô Đà Lạt tối giản
+        c.save();
+        c.translate(-16, 13);
+        c.fillStyle = isDark ? 'rgba(134,239,172,0.32)' : 'rgba(101,163,13,0.24)';
+        c.strokeStyle = isDark ? '#86EFAC' : '#4D7C0F';
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.moveTo(0, -10);
+        c.quadraticCurveTo(9, -3, 7, 6);
+        c.quadraticCurveTo(0, 10, -7, 6);
+        c.quadraticCurveTo(-9, -3, 0, -10);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.beginPath();
+        c.moveTo(-5, 2);
+        c.quadraticCurveTo(0, -3, 5, 2);
+        c.stroke();
+        c.restore();
+
+        // Góc dưới phải: Quả dâu tây Đà Lạt nhỏ xinh
+        c.save();
+        c.translate(17, 13);
+        c.fillStyle = isDark ? 'rgba(251,113,133,0.45)' : 'rgba(244,63,94,0.28)';
+        c.strokeStyle = isDark ? '#FB7185' : '#E11D48';
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.moveTo(0, 9);
+        c.quadraticCurveTo(-8, 1, -6, -5);
+        c.quadraticCurveTo(0, -8, 6, -5);
+        c.quadraticCurveTo(8, 1, 0, 9);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        // Cuống xanh dâu tây
+        c.strokeStyle = isDark ? '#4ADE80' : '#16A34A';
+        c.beginPath();
+        c.moveTo(-4, -5.5);
+        c.lineTo(0, -8);
+        c.lineTo(4, -5.5);
+        c.stroke();
+        c.restore();
+
+        c.restore();
+      }
+
+      // Bố trí cân đối 4 họa tiết lễ hội vào khoảng trống chân khung theo từng bố cục
+      function drawBottomFourFestivals(c, layout, theme) {
+        if (!state.showFourFestivals) return;
+        var w = layout.w;
+        var fTop = layout.footerTop;
+        var isDark = theme.id === 'classic_film';
+        var isRich = state.flowerDensity === 'rich';
+        var alpha = isRich ? 0.9 : 0.68;
+
+        c.save();
+        if (layout.family === 'grid') {
+          // Lưới 2x2 (1200x1600): hai bên logo/chữ + dải 4 lễ hội thanh lịch phía dưới
+          drawFestivalCarnivalMotif(c, 108, fTop + 98, 1.08, isDark, alpha);
+          drawFestivalJazzMotif(c, w - 108, fTop + 98, 1.08, isDark, alpha);
+          drawFestivalBrocadeMotif(c, 330, fTop + 204, 1.02, isDark, alpha);
+          drawFestivalTeaCoffeeMotif(c, w - 330, fTop + 204, 1.02, isDark, alpha);
+
+          c.globalAlpha = isRich ? 0.85 : 0.65;
+          c.fillStyle = theme.textSub;
+          c.font = '600 13.5px Inter, sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText('✦  Carnival Hồ Xuân Hương  •  Nhạc Jazz  •  Thổ Cẩm  •  Trà & Cà Phê  ✦', w / 2, fTop + 204);
+        } else if (layout.id === '1x3') {
+          // Dải dọc 1x3 (800x1800)
+          drawFestivalCarnivalMotif(c, 122, fTop + 82, 1.06, isDark, alpha);
+          drawFestivalJazzMotif(c, w - 122, fTop + 82, 1.06, isDark, alpha);
+          drawFestivalBrocadeMotif(c, 152, fTop + 256, 1.04, isDark, alpha);
+          drawFestivalTeaCoffeeMotif(c, w - 152, fTop + 256, 1.04, isDark, alpha);
+
+          c.globalAlpha = isRich ? 0.85 : 0.65;
+          c.fillStyle = theme.textSub;
+          c.font = '600 13px Inter, sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText('Carnival  •  Jazz  •  Thổ Cẩm  •  Trà & Cà Phê', w / 2, fTop + 256);
+        } else {
+          // Dải dọc 1x4 (600x1800)
+          drawFestivalCarnivalMotif(c, 90, fTop + 74, 0.88, isDark, alpha);
+          drawFestivalJazzMotif(c, w - 90, fTop + 74, 0.88, isDark, alpha);
+          drawFestivalBrocadeMotif(c, 108, fTop + 226, 0.88, isDark, alpha);
+          drawFestivalTeaCoffeeMotif(c, w - 108, fTop + 226, 0.88, isDark, alpha);
+
+          c.globalAlpha = isRich ? 0.85 : 0.65;
+          c.fillStyle = theme.textSub;
+          c.font = '600 11.5px Inter, sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText('Carnival • Jazz • Thổ Cẩm • Trà & Cà Phê', w / 2, fTop + 226);
+        }
+        c.restore();
+      }
+
+      /* =====================================================================
+         HOA SEN (LOTUS) & DẢI HOA DƯỚI LOGO - BỔ SUNG CHO FESTIVAL ĐÀ LẠT
+         ===================================================================== */
+      function drawLotus(c, cx, cy, scale, isDark) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(scale, scale);
+
+        var outer = isDark ? '#F9A8D4' : '#FBCFE8';
+        var mid = isDark ? '#F472B6' : '#F9A8D4';
+        var inner = isDark ? '#FDF2F8' : '#FFF7FB';
+        var edge = isDark ? 'rgba(255,255,255,0.45)' : 'rgba(190,24,93,0.28)';
+
+        // Lá sen nhỏ dưới đài hoa
+        c.fillStyle = isDark ? 'rgba(74,222,128,0.35)' : 'rgba(74,124,89,0.35)';
+        c.beginPath();
+        c.ellipse(0, 8, 15, 4, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Hai lớp cánh: ngoài (rộng), giữa, trong
+        var layers = [
+          { angles: [-1.05, -0.52, 0, 0.52, 1.05], len: 22, wid: 9.5, col: outer },
+          { angles: [-0.55, 0, 0.55], len: 16, wid: 7, col: mid },
+          { angles: [-0.3, 0.3], len: 10, wid: 4.5, col: inner }
+        ];
+        c.lineWidth = 0.8;
+        c.strokeStyle = edge;
+        for (var L = 0; L < layers.length; L++) {
+          var layer = layers[L];
+          c.fillStyle = layer.col;
+          for (var i = 0; i < layer.angles.length; i++) {
+            c.save();
+            c.rotate(layer.angles[i]);
+            c.beginPath();
+            c.moveTo(0, 0);
+            c.quadraticCurveTo(layer.wid, -layer.len * 0.5, 0, -layer.len);
+            c.quadraticCurveTo(-layer.wid, -layer.len * 0.5, 0, 0);
+            c.closePath();
+            c.fill();
+            c.stroke();
+            c.restore();
+          }
+        }
+
+        // Nhụy sen
+        c.fillStyle = isDark ? '#FDE68A' : '#FCD34D';
+        c.beginPath();
+        c.arc(0, -1, 2.6, 0, Math.PI * 2);
+        c.fill();
+
+        c.restore();
+      }
+
+      // Hoa sen nhỏ nằm trong các khe giữa các khung ảnh
+      function drawLotusGaps(c, layout, theme) {
+        if (!state.showFlowers) return;
+        var isDark = theme.id === 'classic_film';
+        var cells = layout.getCells();
+        c.save();
+        if (layout.family === 'grid') {
+          // Giao điểm của khe dọc (giữa 2 cột) với từng khe ngang (giữa các hàng)
+          var cols = 2;
+          var rows = cells.length / cols;
+          var gx = cells[0].x + cells[0].w + (cells[1].x - (cells[0].x + cells[0].w)) / 2;
+          for (var r = 0; r < rows - 1; r++) {
+            var rowBottom = cells[r * cols].y + cells[r * cols].h;
+            var gy = rowBottom + (cells[(r + 1) * cols].y - rowBottom) / 2;
+            drawLotus(c, gx, gy, 0.42, isDark);
+          }
+        } else {
+          var sc = layout.id === '1x3' ? 0.36 : 0.3;
+          for (var i = 0; i < cells.length - 1; i++) {
+            var midY = cells[i].y + cells[i].h + (cells[i + 1].y - (cells[i].y + cells[i].h)) / 2;
+            drawLotus(c, layout.w / 2, midY, sc, isDark);
+          }
+        }
+        c.restore();
+      }
+
+      // Dải hoa sen xen hoa Festival Đà Lạt nằm dưới logo & chữ, phía trên dải hoa mép dưới
+      function drawLotusFooterBand(c, layout, theme) {
+        if (!state.showFlowers || layout.family === 'grid') return;
+        var w = layout.w;
+        var isDark = theme.id === 'classic_film';
+        var isRich = state.flowerDensity === 'rich';
+        var y = layout.footerTop + (layout.id === '1x3' ? 290 : 254);
+        var left = 110;
+        var right = w - 110;
+        var count = isRich ? 5 : 3;
+        var sc = layout.id === '1x3' ? 0.85 : 0.78;
+
+        c.save();
+
+        // Đường chỉ mảnh nối các hoa
+        c.strokeStyle = theme.border;
+        c.lineWidth = 1.2;
+        c.setLineDash([3, 5]);
+        c.beginPath();
+        c.moveTo(left - 30, y + 6);
+        c.lineTo(right + 30, y + 6);
+        c.stroke();
+        c.setLineDash([]);
+
+        for (var i = 0; i < count; i++) {
+          var t = count === 1 ? 0.5 : i / (count - 1);
+          var x = left + (right - left) * t;
+          if (i % 2 === 0) {
+            drawLotus(c, x, y, sc, isDark);
+          } else {
+            drawFestivalMimosa(c, x, y + 2, i % 4 === 1 ? -0.25 : 0.25, sc * 0.85, isDark);
+          }
+        }
+
+        c.restore();
+      }
+
+      function getFilterCSS() {
+        if (state.filter === 'korean') return 'brightness(1.09) contrast(0.96) saturate(1.08)';
+        if (state.filter === 'dalat') return 'sepia(0.18) saturate(1.18) contrast(1.04) brightness(1.04)';
+        if (state.filter === 'film') return 'contrast(1.12) saturate(0.86) sepia(0.22) brightness(0.98)';
+        if (state.filter === 'bw') return 'grayscale(1) contrast(1.16) brightness(1.03)';
+        return 'none';
+      }
+
+      function drawSingleCellContent(c, cellRect, cellData, idx, isExport) {
+        var theme = getCurrentTheme();
+        var x = cellRect.x, y = cellRect.y, w = cellRect.w, h = cellRect.h;
+        var isSelected = !isExport && idx === state.selectedCell;
+
+        c.save();
+        roundRect(c, x, y, w, h, cellRect.r);
+        c.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        c.fill();
+        c.clip();
+
+        // Ưu tiên camera trực tiếp ở ô đang chọn, nếu không thì vẽ ảnh đã chụp
+        var showLiveCam = !isExport &&
+          state.activeTab === 'camera' &&
+          !!state.stream &&
+          el.webcamVideo.readyState >= 2 &&
+          isSelected;
+        var source = showLiveCam ? el.webcamVideo : (cellData && cellData.img ? cellData.img : null);
+
+        if (source) {
+          var sw = source.videoWidth || source.naturalWidth || source.width;
+          var sh = source.videoHeight || source.naturalHeight || source.height;
+          if (sw && sh) {
+            var zoom = cellData && cellData.zoom ? cellData.zoom : 1;
+            var ox = cellData ? cellData.offsetX || 0 : 0;
+            var oy = cellData ? cellData.offsetY || 0 : 0;
+            var scale = Math.max(w / sw, h / sh) * zoom;
+            var dw = sw * scale, dh = sh * scale;
+            var dx = x + (w - dw) / 2 + ox;
+            var dy = y + (h - dh) / 2 + oy;
+            var flip = !!(cellData && cellData.flipH) !== (showLiveCam && !!state.mirrorCamera);
+
+            c.save();
+            if (flip) {
+              c.translate(x + w / 2, 0);
+              c.scale(-1, 1);
+              c.translate(-(x + w / 2), 0);
+            }
+            c.filter = getFilterCSS();
+            c.drawImage(source, dx, dy, dw, dh);
+            c.restore();
+          }
+        } else {
+          // Ô trống: khung nét đứt và số thứ tự
+          c.setLineDash([6, 6]);
+          c.strokeStyle = theme.border;
+          c.lineWidth = 2;
+          roundRect(c, x + 8, y + 8, w - 16, h - 16, 12);
+          c.stroke();
+          c.setLineDash([]);
+
+          c.globalAlpha = 0.7;
+          c.fillStyle = theme.textSub;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.font = '700 ' + Math.round(Math.min(w, h) * 0.12) + 'px Inter, sans-serif';
+          c.fillText('Ô ' + (idx + 1), x + w / 2, y + h / 2 - 10);
+          c.font = '600 ' + Math.round(Math.min(w, h) * 0.06) + 'px Inter, sans-serif';
+          c.fillText('Chưa có ảnh', x + w / 2, y + h / 2 + 18);
+          c.globalAlpha = 1;
+        }
+
+        c.restore();
+
+        // Viền nổi bật cho ô đang chọn (chỉ hiển thị trên màn hình, không có trong ảnh xuất)
+        if (isSelected) {
+          c.save();
+          c.strokeStyle = '#7C3AED';
+          c.lineWidth = 3;
+          roundRect(c, x + 1.5, y + 1.5, w - 3, h - 3, cellRect.r);
+          c.stroke();
+          c.restore();
+        }
+      }
+
+      function drawStickersLayer(c, isExport) {
+        if (state.stickers.length === 0) return;
+        c.save();
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+
+        for (var i = 0; i < state.stickers.length; i++) {
+          var st = state.stickers[i];
+          c.font = '700 ' + st.size + 'px Inter, sans-serif';
+          c.fillStyle = st.color || getCurrentTheme().accent;
+          c.fillText(st.text, st.x, st.y);
+
+          if (!isExport && i === state.selectedStickerIdx) {
+            c.save();
+            c.strokeStyle = '#7C3AED';
+            c.lineWidth = 2;
+            c.setLineDash([4, 4]);
+            c.beginPath();
+            c.arc(st.x, st.y, st.size * 0.65, 0, Math.PI * 2);
+            c.stroke();
+            c.restore();
+          }
+        }
+        c.restore();
+      }
+
+      function renderBooth(targetCtx, isExport) {
+        var layout = getCurrentLayout();
+        var theme = getCurrentTheme();
+        var cells = layout.getCells();
+
+        targetCtx.fillStyle = theme.bg;
+        targetCtx.fillRect(0, 0, layout.w, layout.h);
+        drawBackgroundPattern(targetCtx, layout.w, layout.h, theme);
+        drawThemeDecorations(targetCtx, layout, theme);
+        drawLotusFooterBand(targetCtx, layout, theme);
+        drawLotusGaps(targetCtx, layout, theme);
+
+        for (var i = 0; i < layout.count; i++) {
+          drawSingleCellContent(targetCtx, cells[i], state.cells[i], i, !!isExport);
+        }
+
+        drawStickersLayer(targetCtx, !!isExport);
+      }
+
+      function renderLoop() {
+        renderBooth(ctx, false);
+        requestAnimationFrame(renderLoop);
+      }
+
+      /* =====================================================================
+         6. CAMERA & CHỤP LIÊN TIẾP TỰ ĐỘNG
+         ===================================================================== */
+      function scanCameraDevices() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return Promise.resolve();
+        return navigator.mediaDevices.enumerateDevices().then(function (list) {
+          var cams = list.filter(function (d) { return d.kind === 'videoinput'; });
+          var current = el.cameraSelect.value || state.selectedDeviceId;
+          el.cameraSelect.innerHTML = '<option value="">📷 Camera mặc định (Webcam / Iriun / DroidCam)</option>';
+          for (var i = 0; i < cams.length; i++) {
+            var opt = document.createElement('option');
+            opt.value = cams[i].deviceId;
+            opt.textContent = cams[i].label || ('Camera ' + (i + 1) + ' (Cấp quyền để hiện tên)');
+            el.cameraSelect.appendChild(opt);
+          }
+          if (current) {
+            for (var j = 0; j < cams.length; j++) {
+              if (cams[j].deviceId === current) {
+                el.cameraSelect.value = current;
+                break;
+              }
+            }
+          }
+        }).catch(function () {});
+      }
+
+      function stopCamera(updateBtn) {
+        if (state.stream) {
+          var tracks = state.stream.getTracks();
+          for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+          state.stream = null;
+        }
+        el.webcamVideo.srcObject = null;
+        if (updateBtn) {
+          el.btnToggleCam.textContent = '▶️ Bật Camera';
+          el.btnToggleCam.style.background = '#0f172a';
+        }
+      }
+
+      function startCamera() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Trình duyệt không hỗ trợ Camera. Hãy dùng tab Ghép Ảnh Có Sẵn nhé!', 'warning');
+          return Promise.resolve(false);
+        }
+        stopCamera(false);
+        var videoOpt = state.selectedDeviceId
+          ? { deviceId: { exact: state.selectedDeviceId }, width: { ideal: 1280 }, height: { ideal: 960 } }
+          : { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } };
+
+        return navigator.mediaDevices.getUserMedia({ video: videoOpt, audio: false }).then(function (stream) {
+          state.stream = stream;
+          el.webcamVideo.srcObject = stream;
+          return el.webcamVideo.play().then(function () {
+            return scanCameraDevices().then(function () {
+              el.btnToggleCam.textContent = '⏹ Tắt Camera';
+              el.btnToggleCam.style.background = '#059669';
+              showToast('Camera đã bật! Khung xem trực tiếp hiển thị trong ô đang chọn.', 'success');
+              return true;
+            });
+          });
+        }).catch(function () {
+          showToast('Không thể bật Camera. Hãy kiểm tra quyền truy cập hoặc chọn nguồn Cam khác.', 'warning');
+          return false;
+        });
+      }
+
+      function captureVideoToCell(idx) {
+        return new Promise(function (resolve) {
+          var vw = el.webcamVideo.videoWidth || 640;
+          var vh = el.webcamVideo.videoHeight || 480;
+          var tmp = document.createElement('canvas');
+          tmp.width = vw;
+          tmp.height = vh;
+          var tctx = tmp.getContext('2d');
+
+          if (state.mirrorCamera) {
+            tctx.translate(vw, 0);
+            tctx.scale(-1, 1);
+          }
+          tctx.drawImage(el.webcamVideo, 0, 0, vw, vh);
+
+          var img = new Image();
+          img.onload = function () {
+            state.cells[idx] = { img: img, zoom: 1.0, offsetX: 0, offsetY: 0, flipH: false };
+            updateProgressUI();
+            syncSelectedCellUI();
+            resolve(true);
+          };
+          img.src = tmp.toDataURL('image/jpeg', 0.94);
+        });
+      }
+
+      function runCountdown(seconds, hintText) {
+        if (seconds <= 0) return Promise.resolve(true);
+        return new Promise(function (resolve) {
+          el.countdownCellHint.textContent = hintText;
+          el.countdownOverlay.classList.remove('hidden');
+
+          var remain = seconds;
+          function step() {
+            if (state.sequenceCancelFlag) {
+              el.countdownOverlay.classList.add('hidden');
+              resolve(false);
+              return;
+            }
+            el.countdownNumber.textContent = String(remain);
+            el.countdownNumber.classList.remove('count-pop');
+            void el.countdownNumber.offsetWidth;
+            el.countdownNumber.classList.add('count-pop');
+            playBeep(remain === 1 ? 1040 : 760, 0.1);
+
+            if (remain <= 1) {
+              setTimeout(function () {
+                el.countdownOverlay.classList.add('hidden');
+                resolve(!state.sequenceCancelFlag);
+              }, 850);
+            } else {
+              remain -= 1;
+              setTimeout(step, 1000);
+            }
+          }
+          step();
+        });
+      }
+
+      function sleep(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
+
+      async function startSequenceCapture() {
+        if (state.isSequencing) {
+          state.sequenceCancelFlag = true;
+          showToast('Đã dừng chuỗi chụp tự động.', 'info');
+          return;
+        }
+
+        if (!state.stream) {
+          var okCam = await startCamera();
+          if (!okCam) return;
+        }
+
+        var layout = getCurrentLayout();
+        // Tìm các ô còn trống; nếu đã đầy hết thì chụp lại từ đầu cả dải
+        var targets = [];
+        for (var i = 0; i < layout.count; i++) {
+          if (!state.cells[i].img) targets.push(i);
+        }
+        if (targets.length === 0) {
+          for (var j = 0; j < layout.count; j++) targets.push(j);
+        }
+
+        state.isSequencing = true;
+        state.sequenceCancelFlag = false;
+        el.btnStartSequence.textContent = '⏹ Dừng chụp tự động';
+        el.btnStartSequence.classList.add('stopping');
+
+        for (var k = 0; k < targets.length; k++) {
+          if (state.sequenceCancelFlag) break;
+          var cellIdx = targets[k];
+          state.selectedCell = cellIdx;
+          state.cells[cellIdx].img = null;
+          updateProgressUI();
+          syncSelectedCellUI();
+
+          var ok = await runCountdown(state.timerSeconds, 'Tạo dáng cho Ô ' + (cellIdx + 1) + ' / ' + layout.count);
+          if (!ok) break;
+
+          playShutterSound();
+          triggerFlash();
+          await captureVideoToCell(cellIdx);
+
+          if (k < targets.length - 1 && !state.sequenceCancelFlag) {
+            await sleep(650);
+          }
+        }
+
+        var finishedAll = !state.sequenceCancelFlag;
+        state.isSequencing = false;
+        state.sequenceCancelFlag = false;
+        el.btnStartSequence.classList.remove('stopping');
+        updateSequenceButtonLabel();
+
+        if (finishedAll) {
+          saveCompositeToGallery(true);
+          showToast('Hoàn thành chụp cả dải và đã lưu vào Thư viện!', 'success');
+        }
+      }
+
+      async function snapSingleSelectedCell() {
+        if (state.isSequencing) return;
+        if (!state.stream) {
+          var okCam = await startCamera();
+          if (!okCam) return;
+        }
+        var layout = getCurrentLayout();
+        var idx = state.selectedCell;
+        state.isSequencing = true;
+        state.sequenceCancelFlag = false;
+        state.cells[idx].img = null;
+        updateProgressUI();
+
+        var ok = await runCountdown(state.timerSeconds, 'Chụp Ô ' + (idx + 1) + ' / ' + layout.count);
+        if (ok) {
+          playShutterSound();
+          triggerFlash();
+          await captureVideoToCell(idx);
+          showToast('Đã chụp xong Ô ' + (idx + 1) + '!', 'success');
+        }
+        state.isSequencing = false;
+        state.sequenceCancelFlag = false;
+      }
+
+      /* =====================================================================
+         7. QUẢN LÝ BỐ CỤC, Ô ẢNH & UPLOAD FILE
+         ===================================================================== */
+      function applyLayout(layoutId) {
+        state.layoutId = layoutId;
+        var layout = getCurrentLayout();
+        el.canvas.width = layout.w;
+        el.canvas.height = layout.h;
+
+        if (state.selectedCell >= layout.count) {
+          state.selectedCell = 0;
+        }
+
+        var cards = document.querySelectorAll('.layout-card');
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].classList.toggle('active', cards[i].getAttribute('data-layout') === layoutId);
+        }
+
+        el.doubleStripPrintOption.classList.toggle('hidden', !layout.canDoublePrint);
+
+        updateSequenceButtonLabel();
+        updateProgressUI();
+        syncSelectedCellUI();
+      }
+
+      function updateSequenceButtonLabel() {
+        el.btnStartSequence.textContent = '🎬 Chụp tự động cả dải (' + getCurrentLayout().count + ' tấm)';
+      }
+
+      function updateProgressUI() {
+        var layout = getCurrentLayout();
+        var filled = 0;
+        for (var i = 0; i < layout.count; i++) {
+          if (state.cells[i].img) filled++;
+        }
+        el.progressBadge.textContent = filled + '/' + layout.count + ' tấm';
+        el.progressBadge.classList.toggle('done', filled === layout.count);
+
+        el.cellSelectorBar.innerHTML = '';
+        for (var j = 0; j < layout.count; j++) {
+          (function (idx) {
+            var hasImg = !!state.cells[idx].img;
+            var isSel = state.selectedCell === idx;
+            var btn = document.createElement('button');
+            btn.className = 'cell-chip' + (isSel ? ' active' : (hasImg ? ' filled' : ''));
+            btn.textContent = hasImg ? ('Ô ' + (idx + 1) + ' ✓') : ('Ô ' + (idx + 1));
+            btn.addEventListener('click', function () {
+              state.selectedCell = idx;
+              state.selectedStickerIdx = -1;
+              updateStickerEditBar();
+              updateProgressUI();
+              syncSelectedCellUI();
+            });
+            el.cellSelectorBar.appendChild(btn);
+          })(j);
+        }
+      }
+
+      function syncSelectedCellUI() {
+        var cell = state.cells[state.selectedCell];
+        var pct = Math.round(cell.zoom * 100);
+        el.selectedCellLabel.textContent = 'Đang chọn: Ô ' + (state.selectedCell + 1);
+        el.cellZoomLabel.textContent = pct + '%';
+        el.cellZoomSlider.value = String(pct);
+        el.btnCellFlip.classList.toggle('active', cell.flipH);
+      }
+
+      function setCellZoom(zoomVal) {
+        var clamped = Math.min(2.5, Math.max(1.0, Math.round(zoomVal * 100) / 100));
+        state.cells[state.selectedCell].zoom = clamped;
+        syncSelectedCellUI();
+      }
+
+      function loadFileAsImage(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () { resolve(img); };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleMultiPhotoUpload(fileList) {
+        var files = Array.prototype.slice.call(fileList || []);
+        if (files.length === 0) return;
+        var layout = getCurrentLayout();
+        var loaded = 0;
+        var maxCount = Math.min(files.length, layout.count);
+        for (var i = 0; i < maxCount; i++) {
+          try {
+            var img = await loadFileAsImage(files[i]);
+            state.cells[i] = { img: img, zoom: 1.0, offsetX: 0, offsetY: 0, flipH: false };
+            loaded++;
+          } catch (e) {}
+        }
+        if (loaded > 0) {
+          updateProgressUI();
+          syncSelectedCellUI();
+          showToast('Đã ghép ' + loaded + ' ảnh vào khung! Kéo thả từng ô để căn mặt.', 'success');
+        }
+      }
+
+      async function handleSingleCellPhotoUpload(file) {
+        if (!file) return;
+        try {
+          var img = await loadFileAsImage(file);
+          state.cells[state.selectedCell] = { img: img, zoom: 1.0, offsetX: 0, offsetY: 0, flipH: false };
+          updateProgressUI();
+          syncSelectedCellUI();
+          showToast('Đã cập nhật ảnh cho Ô ' + (state.selectedCell + 1) + '!', 'success');
+        } catch (e) {
+          showToast('Không thể đọc file ảnh này.', 'error');
+        }
+      }
+
+      /* =====================================================================
+         8. RENDER 6 KHUNG PASTEL & QUẢN LÝ STICKER
+         ===================================================================== */
+      function renderThemeGrid() {
+        el.themeGrid.innerHTML = '';
+        for (var i = 0; i < THEMES.length; i++) {
+          (function (t) {
+            var btn = document.createElement('button');
+            btn.className = 'theme-btn' + (state.themeId === t.id ? ' active' : '');
+            btn.innerHTML =
+              '<span class="theme-swatch" style="background:' + t.swatch + '"></span>' +
+              '<div class="theme-info">' +
+                '<div class="theme-name">' + t.name + '</div>' +
+                '<div class="theme-tag">' + t.tag + '</div>' +
+              '</div>';
+            btn.addEventListener('click', function () {
+              state.themeId = t.id;
+              renderThemeGrid();
+            });
+            el.themeGrid.appendChild(btn);
+          })(THEMES[i]);
+        }
+      }
+
+      function updateStickerEditBar() {
+        var hasSel = state.selectedStickerIdx !== -1 && !!state.stickers[state.selectedStickerIdx];
+        el.stickerEditBar.classList.toggle('hidden', !hasSel);
+        el.btnUndoSticker.classList.toggle('hidden', state.stickers.length === 0);
+        el.btnClearStickers.classList.toggle('hidden', state.stickers.length === 0);
+      }
+
+      /* =====================================================================
+         9. XUẤT PNG, IN 2 DẢI SONG SONG & THƯ VIỆN ẢNH
+         ===================================================================== */
+      function exportCleanDataUrl() {
+        var layout = getCurrentLayout();
+        var out = document.createElement('canvas');
+        out.width = layout.w;
+        out.height = layout.h;
+        var octx = out.getContext('2d');
+        renderBooth(octx, true);
+        return out.toDataURL('image/png', 1.0);
+      }
+
+      function buildDoubleStripPrintUrl(singleDataUrl) {
+        return new Promise(function (resolve) {
+          var img = new Image();
+          img.onload = function () {
+            var gap = 36;
+            var pad = 24;
+            var c = document.createElement('canvas');
+            c.width = img.width * 2 + gap + pad * 2;
+            c.height = img.height + pad * 2;
+            var pctx = c.getContext('2d');
+
+            pctx.fillStyle = '#FFFFFF';
+            pctx.fillRect(0, 0, c.width, c.height);
+            pctx.drawImage(img, pad, pad);
+            pctx.drawImage(img, pad + img.width + gap, pad);
+
+            var midX = c.width / 2;
+            pctx.strokeStyle = '#94A3B8';
+            pctx.lineWidth = 2;
+            pctx.setLineDash([10, 10]);
+            pctx.beginPath();
+            pctx.moveTo(midX, 10);
+            pctx.lineTo(midX, c.height - 10);
+            pctx.stroke();
+
+            resolve(c.toDataURL('image/png', 1.0));
+          };
+          img.src = singleDataUrl;
+        });
+      }
+
+      function buildExportFilename() {
+        var theme = getCurrentTheme();
+        var layout = getCurrentLayout();
+        var now = new Date();
+        var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+        var timeTag = pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
+        return 'photobooth_steam_11a4_' + theme.fileTag + '_' + layout.id + '_' + timeTag + '.png';
+      }
+
+      function triggerDownload(dataUrl, fileName) {
+        var a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Đang tải file: ' + fileName, 'success');
+      }
+
+      // Khổ giấy tính theo 300 dpi (px)
+      var PAPER_SIZES = {
+        A4: { w: 2480, h: 3508 },
+        A5: { w: 1748, h: 2480 },
+        A6: { w: 1240, h: 1748 }
+      };
+
+      function loadImageUrl(url) {
+        return new Promise(function (resolve, reject) {
+          var img = new Image();
+          img.onload = function () { resolve(img); };
+          img.onerror = reject;
+          img.src = url;
+        });
+      }
+
+      // Vẽ lại ảnh ghép trực tiếp ở độ phân giải cao, để không bị mờ khi in
+      function renderBoothAtScale(scale) {
+        var layout = getCurrentLayout();
+        var out = document.createElement('canvas');
+        out.width = Math.round(layout.w * scale);
+        out.height = Math.round(layout.h * scale);
+        var octx = out.getContext('2d');
+        octx.setTransform(scale, 0, 0, scale, 0, 0);
+        renderBooth(octx, true);
+        return out;
+      }
+
+      // Ghép ảnh vào giữa trang đúng khổ giấy, co dãn vừa khít, có đường cắt khi in đôi
+      async function triggerPrint(singleDataUrl, layoutId) {
+        var layout = LAYOUTS[layoutId] || getCurrentLayout();
+        var useDouble = layout.canDoublePrint && state.doubleStripPrint;
+        var paper = PAPER_SIZES[state.paperSize] || PAPER_SIZES.A4;
+        var margin = Math.round(paper.w * 0.045);
+        var gapUnits = 60;
+        var contentUnitsW = useDouble ? layout.w * 2 + gapUnits : layout.w;
+        var fit = Math.min(
+          (paper.w - margin * 2) / contentUnitsW,
+          (paper.h - margin * 2) / layout.h
+        );
+
+        // Ảnh mới chụp/ghép: vẽ lại ở độ phân giải cao. Ảnh từ thư viện: dùng ảnh đã lưu
+        var source = singleDataUrl
+          ? await loadImageUrl(singleDataUrl)
+          : renderBoothAtScale(fit);
+
+        var drawW = layout.w * fit;
+        var drawH = layout.h * fit;
+        var contentPxW = contentUnitsW * fit;
+        var x0 = Math.round((paper.w - contentPxW) / 2);
+        var y0 = Math.round((paper.h - drawH) / 2);
+
+        var page = document.createElement('canvas');
+        page.width = paper.w;
+        page.height = paper.h;
+        var pctx = page.getContext('2d');
+        pctx.fillStyle = '#FFFFFF';
+        pctx.fillRect(0, 0, page.width, page.height);
+        pctx.imageSmoothingQuality = 'high';
+
+        if (useDouble) {
+          var gapPx = gapUnits * fit;
+          pctx.drawImage(source, x0, y0, drawW, drawH);
+          pctx.drawImage(source, x0 + drawW + gapPx, y0, drawW, drawH);
+
+          // Đường nét đứt ở giữa để cắt đôi
+          var midX = x0 + drawW + gapPx / 2;
+          pctx.strokeStyle = '#94A3B8';
+          pctx.lineWidth = Math.max(2, 2 * fit);
+          pctx.setLineDash([10 * fit, 10 * fit]);
+          pctx.beginPath();
+          pctx.moveTo(midX, y0 - 20 * fit);
+          pctx.lineTo(midX, y0 + drawH + 20 * fit);
+          pctx.stroke();
+          pctx.setLineDash([]);
+        } else {
+          pctx.drawImage(source, x0, y0, drawW, drawH);
+        }
+
+        // Cập nhật khổ giấy cho lệnh in
+        var sizeStyle = document.getElementById('pageSizeStyle');
+        if (!sizeStyle) {
+          sizeStyle = document.createElement('style');
+          sizeStyle.id = 'pageSizeStyle';
+          document.head.appendChild(sizeStyle);
+        }
+        sizeStyle.textContent = '@media print { @page { size: ' + state.paperSize + ' portrait; margin: 0; } }';
+
+        var printUrl = page.toDataURL('image/jpeg', 0.95);
+        el.printImage.onload = function () {
+          try {
+            window.print();
+          } catch (err) {
+            // Trình duyệt/cửa sổ xem trước có thể chặn lệnh in: tải ảnh để in bằng máy in
+            showToast('Không mở được hộp thoại in. Đã tải ảnh để in bằng ứng dụng khác.', 'error');
+            triggerDownload(printUrl, buildExportFilename());
+          }
+        };
+        // Đặt lại src trước để luôn kích hoạt onload kể cả khi bấm in liên tiếp
+        el.printImage.src = '';
+        el.printImage.src = printUrl;
+      }
+
+      function saveCompositeToGallery(silent) {
+        var dataUrl = exportCleanDataUrl();
+        var theme = getCurrentTheme();
+        var layout = getCurrentLayout();
+        var now = new Date();
+        var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+
+        var item = {
+          id: 'pb_' + Date.now(),
+          dataUrl: dataUrl,
+          fileName: buildExportFilename(),
+          layoutId: layout.id,
+          label: theme.name + ' (' + layout.name + ')',
+          time: pad(now.getHours()) + ':' + pad(now.getMinutes())
+        };
+
+        state.gallery.unshift(item);
+        renderGallery();
+        if (!silent) showToast('Đã lưu ảnh vào Thư viện bên dưới!', 'success');
+        return item;
+      }
+
+      function renderGallery() {
+        el.galleryCount.textContent = String(state.gallery.length);
+        var isEmpty = state.gallery.length === 0;
+        el.galleryEmpty.classList.toggle('hidden', !isEmpty);
+        el.galleryGrid.classList.toggle('hidden', isEmpty);
+        el.btnClearGallery.classList.toggle('hidden', isEmpty);
+        el.galleryGrid.innerHTML = '';
+
+        for (var i = 0; i < state.gallery.length; i++) {
+          (function (item) {
+            var card = document.createElement('div');
+            card.className = 'gallery-card';
+            card.innerHTML =
+              '<div class="gallery-thumb">' +
+                '<img src="' + item.dataUrl + '" alt="' + item.label + '" />' +
+                '<span class="gallery-time">' + item.time + '</span>' +
+              '</div>' +
+              '<div class="gallery-label">' + item.label + '</div>' +
+              '<div class="gallery-actions">' +
+                '<button class="btn-dl" style="background:#0f172a;color:#fff;" title="Tải PNG">⬇️</button>' +
+                '<button class="btn-pr" style="background:#059669;color:#fff;" title="In ảnh">🖨️</button>' +
+                '<button class="btn-rm" style="background:#ffe4e6;color:#e11d48;" title="Xóa">✕</button>' +
+              '</div>';
+
+            card.querySelector('.gallery-thumb').addEventListener('click', function () { openModal(item); });
+            card.querySelector('.btn-dl').addEventListener('click', function () { triggerDownload(item.dataUrl, item.fileName); });
+            card.querySelector('.btn-pr').addEventListener('click', function () { triggerPrint(item.dataUrl, item.layoutId); });
+            card.querySelector('.btn-rm').addEventListener('click', function () {
+              state.gallery = state.gallery.filter(function (g) { return g.id !== item.id; });
+              renderGallery();
+            });
+            el.galleryGrid.appendChild(card);
+          })(state.gallery[i]);
+        }
+      }
+
+      function openModal(item) {
+        state.modalPhotoId = item.id;
+        el.modalImg.src = item.dataUrl;
+        el.modalSubtitle.textContent = item.label + ' • Lưu lúc ' + item.time;
+        el.previewModal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        el.previewModal.classList.add('hidden');
+        state.modalPhotoId = null;
+      }
+
+      /* =====================================================================
+         10. TƯƠNG TÁC TRỰC TIẾP TRÊN CANVAS (CHỌN Ô, KÉO, ZOOM, PINCH)
+         ===================================================================== */
+      function getCanvasCoords(clientX, clientY) {
+        var rect = el.canvas.getBoundingClientRect();
+        return {
+          x: (clientX - rect.left) * (el.canvas.width / rect.width),
+          y: (clientY - rect.top) * (el.canvas.height / rect.height)
+        };
+      }
+
+      function hitTestSticker(x, y) {
+        for (var i = state.stickers.length - 1; i >= 0; i--) {
+          var st = state.stickers[i];
+          if (Math.hypot(x - st.x, y - st.y) <= st.size * 0.72) return i;
+        }
+        return -1;
+      }
+
+      function hitTestCell(x, y) {
+        var cells = getCurrentLayout().getCells();
+        for (var i = 0; i < cells.length; i++) {
+          var r = cells[i];
+          if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return i;
+        }
+        return -1;
+      }
+
+      function handlePointerStart(clientX, clientY) {
+        var pt = getCanvasCoords(clientX, clientY);
+
+        var stIdx = hitTestSticker(pt.x, pt.y);
+        if (stIdx !== -1) {
+          state.selectedStickerIdx = stIdx;
+          state.dragMode = 'sticker';
+          state.dragLastX = pt.x;
+          state.dragLastY = pt.y;
+          updateStickerEditBar();
+          return;
+        }
+
+        state.selectedStickerIdx = -1;
+        updateStickerEditBar();
+
+        var cellIdx = hitTestCell(pt.x, pt.y);
+        if (cellIdx !== -1) {
+          var wasSelected = (state.selectedCell === cellIdx);
+          state.selectedCell = cellIdx;
+          updateProgressUI();
+          syncSelectedCellUI();
+
+          if (state.activeTab === 'upload' && !state.cells[cellIdx].img && wasSelected) {
+            el.singleCellPhotoInput.click();
+            return;
+          }
+
+          state.dragMode = 'cell';
+          state.dragCellIdx = cellIdx;
+          state.dragLastX = pt.x;
+          state.dragLastY = pt.y;
+        }
+      }
+
+      function handlePointerMove(clientX, clientY) {
+        if (!state.dragMode) return;
+        var pt = getCanvasCoords(clientX, clientY);
+        var dx = pt.x - state.dragLastX;
+        var dy = pt.y - state.dragLastY;
+        state.dragLastX = pt.x;
+        state.dragLastY = pt.y;
+
+        if (state.dragMode === 'sticker' && state.selectedStickerIdx !== -1) {
+          state.stickers[state.selectedStickerIdx].x += dx;
+          state.stickers[state.selectedStickerIdx].y += dy;
+        } else if (state.dragMode === 'cell' && state.dragCellIdx !== -1) {
+          state.cells[state.dragCellIdx].offsetX += dx;
+          state.cells[state.dragCellIdx].offsetY += dy;
+        }
+      }
+
+      function handlePointerEnd() {
+        state.dragMode = null;
+        state.dragCellIdx = -1;
+        state.pinchStartDist = 0;
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        var isCam = tab === 'camera';
+        el.tabCamera.classList.toggle('active', isCam);
+        el.tabUpload.classList.toggle('active', !isCam);
+        el.cameraPanel.classList.toggle('hidden', !isCam);
+        el.uploadPanel.classList.toggle('hidden', isCam);
+      }
+
+      /* =====================================================================
+         11. GẮN SỰ KIỆN & KHỞI CHẠY
+         ===================================================================== */
+      function bindEvents() {
+        el.tabCamera.addEventListener('click', function () { switchTab('camera'); });
+        el.tabUpload.addEventListener('click', function () { switchTab('upload'); });
+
+        el.btnToggleCam.addEventListener('click', function () {
+          if (state.stream) stopCamera(true);
+          else startCamera();
+        });
+
+        el.btnScanCameras.addEventListener('click', function () {
+          scanCameraDevices().then(function () {
+            showToast('Đã quét lại danh sách thiết bị Camera.', 'info');
+          });
+        });
+
+        el.cameraSelect.addEventListener('change', function (e) {
+          state.selectedDeviceId = e.target.value;
+          if (state.stream) startCamera();
+        });
+
+        el.btnMirrorCam.addEventListener('click', function () {
+          state.mirrorCamera = !state.mirrorCamera;
+          el.btnMirrorCam.textContent = state.mirrorCamera ? '⇄ Lật gương: Bật' : '⇄ Lật gương: Tắt';
+          el.btnMirrorCam.classList.toggle('active-violet', state.mirrorCamera);
+        });
+
+        var timerBtns = document.querySelectorAll('.timer-btn');
+        for (var i = 0; i < timerBtns.length; i++) {
+          timerBtns[i].addEventListener('click', function () {
+            state.timerSeconds = Number(this.getAttribute('data-timer'));
+            for (var j = 0; j < timerBtns.length; j++) timerBtns[j].classList.remove('active-violet');
+            this.classList.add('active-violet');
+          });
+        }
+
+        el.btnStartSequence.addEventListener('click', startSequenceCapture);
+        el.btnSnapSingleCell.addEventListener('click', snapSingleSelectedCell);
+
+        el.btnPickMultiPhotos.addEventListener('click', function () { el.multiPhotoInput.click(); });
+        el.multiPhotoInput.addEventListener('change', function (e) {
+          handleMultiPhotoUpload(e.target.files);
+          e.target.value = '';
+        });
+
+        el.btnPickSinglePhoto.addEventListener('click', function () { el.singleCellPhotoInput.click(); });
+        el.singleCellPhotoInput.addEventListener('change', function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (f) handleSingleCellPhotoUpload(f);
+          e.target.value = '';
+        });
+
+        el.btnClearAllCells.addEventListener('click', function () {
+          state.cells = [createEmptyCell(), createEmptyCell(), createEmptyCell(), createEmptyCell(), createEmptyCell(), createEmptyCell()];
+          updateProgressUI();
+          syncSelectedCellUI();
+          showToast('Đã xóa ảnh trong tất cả các ô.', 'info');
+        });
+
+        // Thanh chỉnh từng ô
+        el.btnCellZoomOut.addEventListener('click', function () {
+          setCellZoom(state.cells[state.selectedCell].zoom - 0.1);
+        });
+        el.btnCellZoomIn.addEventListener('click', function () {
+          setCellZoom(state.cells[state.selectedCell].zoom + 0.1);
+        });
+        el.cellZoomSlider.addEventListener('input', function (e) {
+          setCellZoom(Number(e.target.value) / 100);
+        });
+        el.btnCellFlip.addEventListener('click', function () {
+          state.cells[state.selectedCell].flipH = !state.cells[state.selectedCell].flipH;
+          syncSelectedCellUI();
+        });
+        el.btnCellCenter.addEventListener('click', function () {
+          state.cells[state.selectedCell].offsetX = 0;
+          state.cells[state.selectedCell].offsetY = 0;
+        });
+        el.btnCellReset.addEventListener('click', function () {
+          var c = state.cells[state.selectedCell];
+          c.zoom = 1.0;
+          c.offsetX = 0;
+          c.offsetY = 0;
+          c.flipH = false;
+          syncSelectedCellUI();
+        });
+        el.btnCellClear.addEventListener('click', function () {
+          state.cells[state.selectedCell] = createEmptyCell();
+          updateProgressUI();
+          syncSelectedCellUI();
+        });
+
+        // Bố cục
+        var layoutBtns = document.querySelectorAll('.layout-card');
+        for (var l = 0; l < layoutBtns.length; l++) {
+          layoutBtns[l].addEventListener('click', function () {
+            applyLayout(this.getAttribute('data-layout'));
+          });
+        }
+
+        // Họa tiết nền mờ
+        var patternBtns = document.querySelectorAll('.pattern-btn');
+        for (var p = 0; p < patternBtns.length; p++) {
+          patternBtns[p].addEventListener('click', function () {
+            state.pattern = this.getAttribute('data-pattern');
+            for (var q = 0; q < patternBtns.length; q++) patternBtns[q].classList.remove('active');
+            this.classList.add('active');
+          });
+        }
+
+        // Trang trí Festival & Footer
+        el.chkShowLogo.addEventListener('change', function (e) { state.showLogo = e.target.checked; });
+        el.chkShowFlowers.addEventListener('change', function (e) { state.showFlowers = e.target.checked; });
+        el.chkShowFourFestivals.addEventListener('change', function (e) { state.showFourFestivals = e.target.checked; });
+        el.chkShowDate.addEventListener('change', function (e) { state.showDate = e.target.checked; });
+        el.footerCaptionInput.addEventListener('input', function (e) { state.footerCaption = e.target.value; });
+
+        var densityBtns = document.querySelectorAll('.density-btn');
+        for (var d = 0; d < densityBtns.length; d++) {
+          densityBtns[d].addEventListener('click', function () {
+            state.flowerDensity = this.getAttribute('data-density');
+            for (var d2 = 0; d2 < densityBtns.length; d2++) densityBtns[d2].classList.remove('active-violet');
+            this.classList.add('active-violet');
+          });
+        }
+
+        el.btnUploadLogo.addEventListener('click', function () { el.customLogoInput.click(); });
+        el.customLogoInput.addEventListener('change', async function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            state.customLogoImg = await loadFileAsImage(file);
+            state.showLogo = true;
+            el.chkShowLogo.checked = true;
+            el.btnResetLogo.classList.remove('hidden');
+            showToast('Đã cập nhật Logo PNG tùy chọn!', 'success');
+          } catch (err) {
+            showToast('Không thể đọc file Logo PNG này.', 'error');
+          }
+          e.target.value = '';
+        });
+
+        el.btnResetLogo.addEventListener('click', function () {
+          state.customLogoImg = null;
+          el.btnResetLogo.classList.add('hidden');
+          showToast('Đã khôi phục Logo Festival Hoa Đà Lạt vẽ sẵn.', 'info');
+        });
+
+        // Bộ lọc màu
+        var filterBtns = document.querySelectorAll('.filter-btn');
+        for (var f = 0; f < filterBtns.length; f++) {
+          filterBtns[f].addEventListener('click', function () {
+            state.filter = this.getAttribute('data-filter');
+            for (var f2 = 0; f2 < filterBtns.length; f2++) filterBtns[f2].classList.remove('active');
+            this.classList.add('active');
+          });
+        }
+
+        // Sticker
+        var stickerBtns = document.querySelectorAll('.sticker-btn');
+        for (var s = 0; s < stickerBtns.length; s++) {
+          stickerBtns[s].addEventListener('click', function () {
+            var layout = getCurrentLayout();
+            var txt = this.getAttribute('data-sticker');
+            var offset = (state.stickers.length % 5) * 26 - 52;
+            state.stickers.push({
+              text: txt,
+              x: layout.w / 2 + offset,
+              y: layout.h * 0.25 + (state.stickers.length % 4) * 34,
+              size: layout.family === 'grid' ? 58 : 44,
+              color: getCurrentTheme().accent
+            });
+            state.selectedStickerIdx = state.stickers.length - 1;
+            updateStickerEditBar();
+            showToast('Đã thêm sticker ' + txt + '. Kéo thả trực tiếp trên khung!', 'info');
+          });
+        }
+
+        el.btnStickerSmaller.addEventListener('click', function () {
+          var st = state.stickers[state.selectedStickerIdx];
+          if (st) st.size = Math.max(20, st.size - 8);
+        });
+        el.btnStickerBigger.addEventListener('click', function () {
+          var st = state.stickers[state.selectedStickerIdx];
+          if (st) st.size = Math.min(130, st.size + 8);
+        });
+        el.btnStickerRemove.addEventListener('click', function () {
+          if (state.selectedStickerIdx !== -1) {
+            state.stickers.splice(state.selectedStickerIdx, 1);
+            state.selectedStickerIdx = -1;
+            updateStickerEditBar();
+          }
+        });
+        el.btnUndoSticker.addEventListener('click', function () {
+          if (state.stickers.length > 0) {
+            state.stickers.pop();
+            if (state.selectedStickerIdx >= state.stickers.length) state.selectedStickerIdx = -1;
+            updateStickerEditBar();
+          }
+        });
+        el.btnClearStickers.addEventListener('click', function () {
+          state.stickers = [];
+          state.selectedStickerIdx = -1;
+          updateStickerEditBar();
+        });
+
+        // Tương tác chuột & cảm ứng trên Canvas (kèm chụm 2 ngón zoom trên iPad)
+        el.canvas.addEventListener('mousedown', function (e) { handlePointerStart(e.clientX, e.clientY); });
+        window.addEventListener('mousemove', function (e) { handlePointerMove(e.clientX, e.clientY); });
+        window.addEventListener('mouseup', handlePointerEnd);
+
+        el.canvas.addEventListener('touchstart', function (e) {
+          if (e.touches.length === 1) {
+            e.preventDefault();
+            handlePointerStart(e.touches[0].clientX, e.touches[0].clientY);
+          } else if (e.touches.length === 2) {
+            e.preventDefault();
+            state.dragMode = null;
+            var dx = e.touches[0].clientX - e.touches[1].clientX;
+            var dy = e.touches[0].clientY - e.touches[1].clientY;
+            state.pinchStartDist = Math.hypot(dx, dy);
+            state.pinchStartZoom = state.cells[state.selectedCell].zoom;
+          }
+        }, { passive: false });
+
+        el.canvas.addEventListener('touchmove', function (e) {
+          if (e.touches.length === 1 && state.dragMode) {
+            e.preventDefault();
+            handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+          } else if (e.touches.length === 2 && state.pinchStartDist > 0) {
+            e.preventDefault();
+            var dx = e.touches[0].clientX - e.touches[1].clientX;
+            var dy = e.touches[0].clientY - e.touches[1].clientY;
+            var dist = Math.hypot(dx, dy);
+            setCellZoom(state.pinchStartZoom * (dist / state.pinchStartDist));
+          }
+        }, { passive: false });
+
+        window.addEventListener('touchend', handlePointerEnd);
+
+        el.canvas.addEventListener('wheel', function (e) {
+          var pt = getCanvasCoords(e.clientX, e.clientY);
+          var cellIdx = hitTestCell(pt.x, pt.y);
+          if (cellIdx !== -1) {
+            e.preventDefault();
+            state.selectedCell = cellIdx;
+            setCellZoom(state.cells[cellIdx].zoom + (e.deltaY < 0 ? 0.08 : -0.08));
+            updateProgressUI();
+          }
+        }, { passive: false });
+
+        // Xuất ảnh, In nhanh & Thư viện
+        el.chkDoubleStrip.addEventListener('change', function (e) { state.doubleStripPrint = e.target.checked; });
+        el.paperSelect.addEventListener('change', function (e) { state.paperSize = e.target.value; });
+        el.btnSaveToGallery.addEventListener('click', function () { saveCompositeToGallery(false); });
+        el.btnDownloadPng.addEventListener('click', function () {
+          var item = saveCompositeToGallery(true);
+          triggerDownload(item.dataUrl, item.fileName);
+        });
+        el.btnPrintNow.addEventListener('click', function () {
+          triggerPrint(null, state.layoutId);
+        });
+
+        el.btnClearGallery.addEventListener('click', function () {
+          state.gallery = [];
+          renderGallery();
+          showToast('Đã xóa toàn bộ thư viện ảnh.', 'info');
+        });
+
+        el.closeModalBtn.addEventListener('click', closeModal);
+        el.previewModal.addEventListener('click', function (e) {
+          if (e.target === el.previewModal) closeModal();
+        });
+        el.modalDownloadBtn.addEventListener('click', function () {
+          var item = state.gallery.find(function (g) { return g.id === state.modalPhotoId; });
+          if (item) triggerDownload(item.dataUrl, item.fileName);
+        });
+        el.modalPrintBtn.addEventListener('click', function () {
+          var item = state.gallery.find(function (g) { return g.id === state.modalPhotoId; });
+          if (item) triggerPrint(item.dataUrl, item.layoutId);
+        });
+        el.modalDeleteBtn.addEventListener('click', function () {
+          if (state.modalPhotoId) {
+            state.gallery = state.gallery.filter(function (g) { return g.id !== state.modalPhotoId; });
+            renderGallery();
+            closeModal();
+          }
+        });
+      }
+
+      // Khởi chạy ứng dụng
+      window.addEventListener('DOMContentLoaded', function () {
+        renderThemeGrid();
+        applyLayout('1x4');
+        bindEvents();
+        scanCameraDevices();
+        renderLoop();
+      });
+    })();
+  </script>
+</body>
+</html>
