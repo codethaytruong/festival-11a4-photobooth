@@ -1501,6 +1501,101 @@
         }
       }
 
+      function showToast(message, type) {
+        var bgClass = 'bg-slate-800';
+        if (type === 'success') bgClass = 'bg-emerald-600';
+        else if (type === 'warning') bgClass = 'bg-amber-600';
+        else if (type === 'error') bgClass = 'bg-rose-600';
+
+        var toast = document.createElement('div');
+        toast.className = bgClass + ' text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-lg transition-all duration-200 opacity-0 -translate-y-2';
+        toast.textContent = message;
+        el.toastContainer.appendChild(toast);
+        requestAnimationFrame(function () {
+          toast.classList.remove('opacity-0', '-translate-y-2');
+        });
+        setTimeout(function () {
+          toast.classList.add('opacity-0', '-translate-y-2');
+          setTimeout(function () {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 250);
+        }, 3000);
+      }
+
+      function copyTextSafe(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.top = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function roundRect(c, x, y, w, h, r) {
+        var rad = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + rad, y);
+        c.arcTo(x + w, y, x + w, y + h, rad);
+        c.arcTo(x + w, y + h, x, y + h, rad);
+        c.arcTo(x, y + h, x, y, rad);
+        c.arcTo(x, y, x + w, y, rad);
+        c.closePath();
+      }
+
+      function drawFittedText(c, text, x, y, maxWidth, fontWeight, baseSize, fontFamily) {
+        var size = baseSize;
+        c.font = fontWeight + ' ' + size + 'px ' + fontFamily;
+        while (c.measureText(text).width > maxWidth && size > 11) {
+          size -= 1;
+          c.font = fontWeight + ' ' + size + 'px ' + fontFamily;
+        }
+        c.fillText(text, x, y);
+      }
+
+      function applyMobileUIMode(isMobile, showNotice) {
+        state.mobileMode = !!isMobile;
+        document.body.classList.toggle('mobile-mode', state.mobileMode);
+
+        var useLandscape = state.mobileMode && state.landscapeMode;
+        document.body.classList.toggle('mobile-landscape', useLandscape);
+
+        if (useLandscape) {
+          if (el.rightShutterDock.parentNode !== el.mainGrid) {
+            el.mainGrid.appendChild(el.rightShutterDock);
+          }
+        } else {
+          if (el.rightShutterDock.parentNode !== el.stageViewport) {
+            el.stageViewport.appendChild(el.rightShutterDock);
+          }
+        }
+
+        el.btnToggleOrientation.classList.toggle('hidden', !state.mobileMode);
+        el.orientationIcon.textContent = state.landscapeMode ? '📱' : '📲';
+        el.orientationText.textContent = state.landscapeMode ? 'Đặt dọc' : 'Đặt ngang';
+
+        el.mobileToggleIcon.textContent = state.mobileMode ? '💻' : '📱';
+        el.mobileToggleText.textContent = state.mobileMode ? 'Bản Máy tính' : 'Giao diện Mobile';
+        el.btnToggleMobileUI.className = state.mobileMode
+          ? 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition'
+          : 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition';
+
+        if (showNotice) {
+          var modeText = !state.mobileMode
+            ? 'Đã chuyển sang giao diện Máy tính.'
+            : (state.landscapeMode ? 'Giao diện Mobile đặt ngang: nút chụp nằm sát mép phải màn hình.' : 'Giao diện Mobile đặt dọc: khung ảnh cố định phía trên.');
+          showToast(modeText, 'info');
+        }
+      }
+
       function handleViewportResize() {
         var isSmallPhoneLandscape = window.innerWidth <= 960 && window.innerHeight <= 540;
         var isSmallPhonePortrait = window.innerWidth <= 640;
@@ -3008,161 +3103,6 @@
 
       async function snapSingleSelectedCell() {
         openFullCameraMode('single');
-      }
-          tctx.drawImage(el.webcamVideo, 0, 0, vw, vh);
-
-          var img = new Image();
-          img.onload = function () {
-            state.cells[idx] = { img: img, zoom: 1.0, offsetX: 0, offsetY: 0, flipH: false };
-            updateProgressUI();
-            syncSelectedCellUI();
-            syncShutterDockAndControls();
-            renderFilterPreviews();
-            resolve(true);
-          };
-          img.src = tmp.toDataURL('image/jpeg', 0.94);
-        });
-      }
-
-      function runCountdown(seconds, hintText) {
-        if (seconds <= 0) return Promise.resolve(true);
-        return new Promise(function (resolve) {
-          el.countdownCellHint.textContent = hintText;
-          el.countdownOverlay.classList.remove('hidden');
-          el.countdownOverlay.classList.add('flex');
-
-          var remain = seconds;
-          function step() {
-            if (state.sequenceCancelFlag) {
-              el.countdownOverlay.classList.add('hidden');
-              el.countdownOverlay.classList.remove('flex');
-              resolve(false);
-              return;
-            }
-            el.countdownNumber.textContent = String(remain);
-            el.countdownNumber.classList.remove('count-pop');
-            void el.countdownNumber.offsetWidth;
-            el.countdownNumber.classList.add('count-pop');
-            playBeep(remain === 1 ? 1040 : 760, 0.1);
-
-            if (remain <= 1) {
-              setTimeout(function () {
-                el.countdownOverlay.classList.add('hidden');
-                el.countdownOverlay.classList.remove('flex');
-                resolve(!state.sequenceCancelFlag);
-              }, 850);
-            } else {
-              remain -= 1;
-              setTimeout(step, 1000);
-            }
-          }
-          step();
-        });
-      }
-
-      function sleep(ms) {
-        return new Promise(function (resolve) { setTimeout(resolve, ms); });
-      }
-
-      async function startSequenceCapture() {
-        if (state.isSequencing) {
-          state.sequenceCancelFlag = true;
-          showToast('Đã dừng chuỗi chụp liên tiếp.', 'info');
-          return;
-        }
-
-        if (!state.stream) {
-          var okCam = await startCamera();
-          if (!okCam) return;
-        }
-
-        var layout = getCurrentLayout();
-        var targets = [];
-        for (var i = 0; i < layout.count; i++) {
-          if (!state.cells[i].img) targets.push(i);
-        }
-        if (targets.length === 0) {
-          for (var j = 0; j < layout.count; j++) targets.push(j);
-        }
-
-        state.isSequencing = true;
-        state.sequenceCancelFlag = false;
-        state.cleanPreview = false;
-        syncCleanPreviewUI();
-        syncShutterDockAndControls();
-
-        for (var k = 0; k < targets.length; k++) {
-          if (state.sequenceCancelFlag) break;
-          var cellIdx = targets[k];
-          state.selectedCell = cellIdx;
-          state.cells[cellIdx].img = null;
-          updateProgressUI();
-          syncSelectedCellUI();
-
-          var ok = await runCountdown(state.timerSeconds, 'Tạo dáng cho Ô ' + (cellIdx + 1) + ' / ' + layout.count);
-          if (!ok) break;
-
-          playShutterSound();
-          triggerFlash();
-          await captureVideoToCell(cellIdx);
-
-          if (k < targets.length - 1 && !state.sequenceCancelFlag) {
-            await sleep(650);
-          }
-        }
-
-        var finishedAll = !state.sequenceCancelFlag;
-        state.isSequencing = false;
-        state.sequenceCancelFlag = false;
-        syncShutterDockAndControls();
-
-        if (finishedAll) {
-          state.cleanPreview = true;
-          syncCleanPreviewUI();
-          el.postCaptureBanner.classList.remove('hidden');
-          renderFilterPreviews();
-          renderQuickThemeStrip();
-          renderPatternPreviews();
-          switchTab('style');
-          var savedItem = saveCompositeToGallery(true);
-          if (state.autoUploadDrive && state.driveScriptUrl) {
-            showToast('Chụp xong! Đang tự động đẩy ảnh lên Google Drive...', 'info');
-            uploadImageToDrive(savedItem.dataUrl, savedItem.fileName, savedItem.layoutId);
-          } else {
-            showToast('✨ Chụp xong! Hãy chọn Tone màu, Khung & Họa tiết xem trước bên dưới nhé.', 'success');
-          }
-        }
-      }
-
-      async function snapSingleSelectedCell() {
-        if (state.isSequencing) {
-          state.sequenceCancelFlag = true;
-          return;
-        }
-        if (!state.stream) {
-          var okCam = await startCamera();
-          if (!okCam) return;
-        }
-        var layout = getCurrentLayout();
-        var idx = state.selectedCell;
-        state.isSequencing = true;
-        state.sequenceCancelFlag = false;
-        state.cleanPreview = false;
-        syncCleanPreviewUI();
-        state.cells[idx].img = null;
-        updateProgressUI();
-        syncShutterDockAndControls();
-
-        var ok = await runCountdown(state.timerSeconds, 'Chụp Ô ' + (idx + 1) + ' / ' + layout.count);
-        if (ok) {
-          playShutterSound();
-          triggerFlash();
-          await captureVideoToCell(idx);
-          showToast('Đã chụp xong Ô ' + (idx + 1) + '!', 'success');
-        }
-        state.isSequencing = false;
-        state.sequenceCancelFlag = false;
-        syncShutterDockAndControls();
       }
 
       // =====================================================================
