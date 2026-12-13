@@ -132,10 +132,136 @@
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding-right: 2px;
+      padding: 8px 6px;
       border: none;
       box-shadow: none;
-      padding-left: 2px;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    /* Bố cục 3 cột khi điện thoại đặt ngang */
+    body.mobile-mode.mobile-landscape #appRoot {
+      max-width: 100%;
+      padding: 6px 8px;
+    }
+
+    body.mobile-mode.mobile-landscape #mainGrid {
+      flex-direction: row !important;
+      align-items: stretch !important;
+      gap: 8px !important;
+    }
+
+    /* Cột trái: Khung ảnh cố định (không còn bị nút chụp che mép phải) */
+    body.mobile-mode.mobile-landscape #stageSection {
+      flex: 0.92 1 0%;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 6px 8px !important;
+      border-radius: 18px !important;
+    }
+
+    body.mobile-mode.mobile-landscape #stageViewport {
+      flex: 1 1 0%;
+      height: auto !important;
+      max-height: none !important;
+      min-height: 0 !important;
+      padding: 6px !important;
+      border-radius: 14px !important;
+    }
+
+    /* Cột giữa: Bảng tùy biến cuộn độc lập */
+    body.mobile-mode.mobile-landscape #controlsSection {
+      flex: 1.08 1 0%;
+      min-width: 0;
+      height: 100%;
+      padding: 6px 8px;
+      border-radius: 18px;
+      gap: 6px;
+    }
+
+    body.mobile-mode.mobile-landscape #controlsScrollArea {
+      padding: 6px 4px;
+    }
+
+    /* Thanh nút chụp & thao tác nhanh nằm sát mép phải màn hình khi đặt ngang */
+    .dock-pair {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.mobile-mode.mobile-landscape #rightShutterDock {
+      position: static !important;
+      right: auto !important;
+      top: auto !important;
+      transform: none !important;
+      width: 96px;
+      flex-shrink: 0;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: -4px 0 16px rgba(15, 23, 42, 0.04);
+    }
+
+    body.mobile-mode.mobile-landscape #rightShutterDock .dock-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      width: 100%;
+    }
+
+    body.mobile-mode.mobile-landscape #rightShutterDock .dock-pair > button {
+      width: 100% !important;
+      height: 44px !important;
+      border-radius: 12px !important;
+    }
+
+    body.mobile-mode.mobile-landscape #rightShutterDock #sideModeBtn {
+      width: 100% !important;
+      height: 34px !important;
+      border-radius: 11px !important;
+      flex-direction: row !important;
+      gap: 4px;
+    }
+
+    body.mobile-mode.mobile-landscape #rightShutterDock #sideModeBtn span {
+      margin-top: 0 !important;
+      font-size: 10px !important;
+    }
+
+    body.mobile-mode.mobile-landscape #rightShutterDock .shutter-fab {
+      width: 66px !important;
+      height: 66px !important;
+      padding: 4px !important;
+      flex-shrink: 0;
+    }
+
+    body.mobile-mode.mobile-landscape #rightShutterDock #sideShutterIcon {
+      font-size: 20px !important;
+    }
+
+    body.mobile-mode.mobile-landscape #rightShutterDock #sideShutterText {
+      font-size: 9px !important;
+    }
+
+    body.mobile-mode.mobile-landscape #postCaptureBanner {
+      margin-top: 5px;
+      padding: 4px 8px;
+      border-radius: 12px;
+    }
+
+    body.mobile-mode.mobile-landscape #countdownNumber {
+      font-size: 3.75rem;
     }
 
     /* Nút chụp tròn nổi ngay góc phải cạnh khung ảnh */
@@ -375,6 +501,12 @@
           <span id="driveHeaderStatus">Drive</span>
         </button>
 
+        <!-- NÚT XOAY NGANG / DỌC (HIỆN TRONG CHẾ ĐỘ MOBILE) -->
+        <button id="btnToggleOrientation" class="hidden px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition" title="Chuyển bố cục điện thoại đặt ngang hoặc dọc">
+          <span id="orientationIcon">📱</span>
+          <span id="orientationText">Đặt ngang</span>
+        </button>
+
         <!-- NÚT ĐỔI GIAO DIỆN MOBILE / MÁY TÍNH -->
         <button id="btnToggleMobileUI" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
           <span id="mobileToggleIcon">📱</span>
@@ -400,23 +532,25 @@
         </div>
 
         <!-- SÂN KHẤU CANVAS + CỤM NÚT CHỤP ẢNH NẰM NGAY GÓC PHẢI CẠNH KHUNG -->
-        <div id="stageViewport" class="relative flex items-center justify-center min-h-[380px] p-4 pr-[82px] sm:pr-[86px] rounded-2xl bg-gradient-to-b from-white to-slate-100 border border-slate-200 overflow-hidden select-none">
+        <div id="stageViewport" class="relative flex items-center justify-center min-h-[380px] p-3 pr-[76px] sm:p-4 sm:pr-[82px] rounded-2xl bg-gradient-to-b from-white to-slate-100 border border-slate-200 overflow-hidden select-none">
           <video id="webcamVideo" autoplay playsinline muted class="hidden"></video>
           <canvas id="boothCanvas" width="600" height="1800" class="rounded-xl shadow-xl"></canvas>
 
-          <!-- CỤM NÚT CHỤP ẢNH NGAY BÊN GÓC PHẢI CẠNH KHUNG ẢNH -->
+          <!-- CỤM NÚT CHỤP ẢNH NGAY BÊN GÓC PHẢI CẠNH KHUNG ẢNH (TỰ CHUYỂN RA MÉP PHẢI MÀN HÌNH KHI ĐẶT NGANG) -->
           <div id="rightShutterDock" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-1.5 sm:gap-2">
-            <!-- Bật/Tắt Camera hoặc Đổi Cam Trước/Sau -->
-            <button id="sideCamBtn" class="w-11 h-10 rounded-2xl bg-white/95 hover:bg-slate-50 border border-slate-200 shadow-sm flex flex-col items-center justify-center text-slate-700" title="Bật Camera / Đổi Cam trước-sau">
-              <span id="sideCamIcon" class="text-sm leading-none">📷</span>
-              <span id="sideCamLabel" class="text-[8.5px] font-extrabold mt-0.5 leading-none">Bật Cam</span>
-            </button>
+            <div class="dock-pair">
+              <!-- Bật/Tắt Camera hoặc Đổi Cam Trước/Sau -->
+              <button id="sideCamBtn" class="w-11 h-10 rounded-2xl bg-white/95 hover:bg-slate-50 border border-slate-200 shadow-sm flex flex-col items-center justify-center text-slate-700" title="Bật Camera / Đổi Cam trước-sau">
+                <span id="sideCamIcon" class="text-sm leading-none">📷</span>
+                <span id="sideCamLabel" class="text-[8.5px] font-extrabold mt-0.5 leading-none">Bật Cam</span>
+              </button>
 
-            <!-- Hẹn giờ xoay vòng 3s / 5s / 0s -->
-            <button id="sideTimerBtn" class="w-11 h-9 rounded-2xl bg-white/95 hover:bg-slate-50 border border-slate-200 shadow-sm flex flex-col items-center justify-center text-violet-700" title="Đổi thời gian hẹn giờ">
-              <span class="text-[11px] leading-none">⏱</span>
-              <span id="sideTimerLabel" class="text-[9.5px] font-extrabold mt-0.5 leading-none">3s</span>
-            </button>
+              <!-- Hẹn giờ xoay vòng 3s / 5s / 0s -->
+              <button id="sideTimerBtn" class="w-11 h-9 rounded-2xl bg-white/95 hover:bg-slate-50 border border-slate-200 shadow-sm flex flex-col items-center justify-center text-violet-700" title="Đổi thời gian hẹn giờ">
+                <span class="text-[11px] leading-none">⏱</span>
+                <span id="sideTimerLabel" class="text-[9.5px] font-extrabold mt-0.5 leading-none">3s</span>
+              </button>
+            </div>
 
             <!-- NÚT CHỤP ẢNH TRÒN LỚN NỔI BẬT -->
             <button id="sideShutterBtn" class="shutter-fab flex items-center justify-center" title="Chụp ảnh ngay">
@@ -432,17 +566,19 @@
               <span id="sideModeLabel" class="text-[8.5px] font-extrabold mt-0.5 leading-none">4 tấm</span>
             </button>
 
-            <!-- Nút Tải PNG nhanh -->
-            <button id="sideDownloadBtn" class="w-11 h-9 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white shadow-md flex flex-col items-center justify-center" title="Tải ảnh PNG ngay">
-              <span class="text-xs leading-none">⬇️</span>
-              <span class="text-[8.5px] font-extrabold mt-0.5 leading-none">Tải</span>
-            </button>
+            <div class="dock-pair">
+              <!-- Nút Tải PNG nhanh -->
+              <button id="sideDownloadBtn" class="w-11 h-9 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white shadow-md flex flex-col items-center justify-center" title="Tải ảnh PNG ngay">
+                <span class="text-xs leading-none">⬇️</span>
+                <span class="text-[8.5px] font-extrabold mt-0.5 leading-none">Tải</span>
+              </button>
 
-            <!-- Nút Gửi ảnh lên Google Drive để in -->
-            <button id="sideDriveBtn" class="w-11 h-9 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white shadow-md flex flex-col items-center justify-center" title="Đẩy ảnh lên Google Drive để in">
-              <span class="text-xs leading-none">☁️</span>
-              <span class="text-[8.5px] font-extrabold mt-0.5 leading-none">Drive</span>
-            </button>
+              <!-- Nút Gửi ảnh lên Google Drive để in -->
+              <button id="sideDriveBtn" class="w-11 h-9 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white shadow-md flex flex-col items-center justify-center" title="Đẩy ảnh lên Google Drive để in">
+                <span class="text-xs leading-none">☁️</span>
+                <span class="text-[8.5px] font-extrabold mt-0.5 leading-none">Drive</span>
+              </button>
+            </div>
           </div>
 
           <!-- Đếm ngược chụp -->
@@ -955,8 +1091,18 @@
       // =====================================================================
       // 2. TRẠNG THÁI ỨNG DỤNG & THAM CHIẾU DOM
       // =====================================================================
+      function detectInitialMobile() {
+        return window.innerWidth <= 640 || (window.innerWidth <= 960 && window.innerHeight <= 540);
+      }
+
+      function detectInitialLandscape() {
+        return window.innerWidth > window.innerHeight;
+      }
+
       var state = {
-        mobileMode: window.innerWidth <= 640,
+        mobileMode: detectInitialMobile(),
+        landscapeMode: detectInitialLandscape(),
+        manualOrientationOverride: false,
         activeTab: 'frame',
         shutterMode: 'sequence', // 'sequence' | 'single'
 
@@ -1002,9 +1148,15 @@
       };
 
       var el = {
+        mainGrid: document.getElementById('mainGrid'),
+        stageViewport: document.getElementById('stageViewport'),
+        rightShutterDock: document.getElementById('rightShutterDock'),
         btnToggleMobileUI: document.getElementById('btnToggleMobileUI'),
         mobileToggleIcon: document.getElementById('mobileToggleIcon'),
         mobileToggleText: document.getElementById('mobileToggleText'),
+        btnToggleOrientation: document.getElementById('btnToggleOrientation'),
+        orientationIcon: document.getElementById('orientationIcon'),
+        orientationText: document.getElementById('orientationText'),
         btnOpenDriveModal: document.getElementById('btnOpenDriveModal'),
         driveHeaderStatus: document.getElementById('driveHeaderStatus'),
 
@@ -1275,18 +1427,65 @@
       // =====================================================================
       function applyMobileUIMode(isMobile, announce) {
         state.mobileMode = !!isMobile;
+        var isLandscapeLayout = state.mobileMode && state.landscapeMode;
         document.body.classList.toggle('mobile-mode', state.mobileMode);
+        document.body.classList.toggle('mobile-landscape', isLandscapeLayout);
+
+        // Khi điện thoại đặt ngang: đưa toàn bộ thanh nút bấm ra sát mép phải màn hình
+        if (el.rightShutterDock && el.mainGrid && el.stageViewport) {
+          if (isLandscapeLayout) {
+            if (el.rightShutterDock.parentNode !== el.mainGrid) {
+              el.mainGrid.appendChild(el.rightShutterDock);
+            }
+          } else {
+            if (el.rightShutterDock.parentNode !== el.stageViewport) {
+              el.stageViewport.appendChild(el.rightShutterDock);
+            }
+          }
+        }
+
         if (state.mobileMode) {
           el.mobileToggleIcon.textContent = '💻';
           el.mobileToggleText.textContent = 'Bản Máy tính';
           el.btnToggleMobileUI.className = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition';
+          el.btnToggleOrientation.classList.remove('hidden');
+          el.btnToggleOrientation.classList.add('flex');
         } else {
           el.mobileToggleIcon.textContent = '📱';
           el.mobileToggleText.textContent = 'Giao diện Mobile';
           el.btnToggleMobileUI.className = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition';
+          el.btnToggleOrientation.classList.add('hidden');
+          el.btnToggleOrientation.classList.remove('flex');
         }
+
+        if (state.landscapeMode) {
+          el.orientationIcon.textContent = '📱';
+          el.orientationText.textContent = 'Đặt dọc';
+        } else {
+          el.orientationIcon.textContent = '📲';
+          el.orientationText.textContent = 'Đặt ngang';
+        }
+
         if (announce) {
-          showToast(state.mobileMode ? 'Đã chuyển sang Giao diện Mobile (khóa cố định khung ảnh).' : 'Đã chuyển sang Giao diện Máy tính.', 'info');
+          var modeLabel = state.mobileMode
+            ? (state.landscapeMode ? 'Đã bật chế độ Điện thoại đặt ngang (thanh nút chụp sát mép phải màn hình).' : 'Đã bật Giao diện Mobile đặt dọc (khóa cố định khung ảnh).')
+            : 'Đã chuyển sang Giao diện Máy tính.';
+          showToast(modeLabel, 'info');
+        }
+      }
+
+      function handleViewportResize() {
+        var isSmallPhoneLandscape = window.innerWidth <= 960 && window.innerHeight <= 540;
+        var isSmallPhonePortrait = window.innerWidth <= 640;
+
+        if (isSmallPhoneLandscape) {
+          state.mobileMode = true;
+          if (!state.manualOrientationOverride) state.landscapeMode = true;
+          applyMobileUIMode(true, false);
+        } else if (isSmallPhonePortrait) {
+          state.mobileMode = true;
+          if (!state.manualOrientationOverride) state.landscapeMode = false;
+          applyMobileUIMode(true, false);
         }
       }
 
@@ -3142,7 +3341,24 @@
       function bindEvents() {
         // Nút đổi giao diện Mobile / Máy tính
         el.btnToggleMobileUI.addEventListener('click', function () {
-          applyMobileUIMode(!state.mobileMode, true);
+          var nextMobile = !state.mobileMode;
+          if (nextMobile && !state.manualOrientationOverride) {
+            state.landscapeMode = true;
+          }
+          applyMobileUIMode(nextMobile, true);
+        });
+
+        // Nút đổi nhanh Điện thoại Đặt ngang / Đặt dọc
+        el.btnToggleOrientation.addEventListener('click', function () {
+          state.manualOrientationOverride = true;
+          state.landscapeMode = !state.landscapeMode;
+          applyMobileUIMode(true, true);
+        });
+
+        window.addEventListener('resize', handleViewportResize);
+        window.addEventListener('orientationchange', function () {
+          state.manualOrientationOverride = false;
+          setTimeout(handleViewportResize, 120);
         });
 
         // Nút bật/tắt chế độ Xem sạch (ẩn viền ô)
