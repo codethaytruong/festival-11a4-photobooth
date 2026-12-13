@@ -2,29 +2,189 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Photobooth STEAM 11A4 - THPT Phan Chu Trinh Cư Jút</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #fdfbf7 0%, #f4f1ff 50%, #eef9f4 100%);
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
     }
 
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(145deg, #fdfbf7 0%, #f4f0ff 50%, #edf9f4 100%);
+      margin: 0;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    /* =====================================================================
+       CHẾ ĐỘ MÁY TÍNH (DESKTOP MODE)
+       ===================================================================== */
     #boothCanvas {
-      max-height: 68vh;
+      max-height: 66vh;
       max-width: 100%;
       width: auto;
       height: auto;
       touch-action: none;
       cursor: grab;
+      display: block;
     }
 
     #boothCanvas:active {
       cursor: grabbing;
+    }
+
+    /* =====================================================================
+       CHẾ ĐỘ MOBILE CỐ ĐỊNH KHUNG ẢNH (KHÔNG CUỘN ẢNH - CHỈ CUỘN TÙY BIẾN)
+       ===================================================================== */
+    body.mobile-mode {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden !important;
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(155deg, #ebe6f8 0%, #f7f4ee 55%, #e5f5ee 100%);
+    }
+
+    body.mobile-mode #appRoot {
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: linear-gradient(160deg, #fdfbf7 0%, #f6f2ff 50%, #eef9f4 100%);
+      box-shadow: 0 0 36px rgba(15, 23, 42, 0.12);
+    }
+
+    body.mobile-mode #mainHeader {
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-radius: 18px;
+      flex-shrink: 0;
+    }
+
+    body.mobile-mode #headerSubtitle,
+    body.mobile-mode #desktopBadges,
+    body.mobile-mode #desktopFooter {
+      display: none !important;
+    }
+
+    body.mobile-mode #mainGrid {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* KHỐI KHUNG ẢNH CỐ ĐỊNH Ở PHÍA TRÊN (KHÔNG BỊ CUỘN) */
+    body.mobile-mode #stageSection {
+      position: relative !important;
+      top: auto !important;
+      flex-shrink: 0;
+      padding: 8px 10px !important;
+      border-radius: 22px !important;
+      margin: 0 !important;
+    }
+
+    body.mobile-mode #stageViewport {
+      min-height: 0 !important;
+      height: 40dvh;
+      max-height: 350px;
+      padding: 8px 74px 8px 10px !important;
+    }
+
+    body.mobile-mode #boothCanvas {
+      max-height: 100% !important;
+      max-width: 100% !important;
+    }
+
+    body.mobile-mode #desktopStageExtras {
+      display: none !important;
+    }
+
+    /* KHỐI CHỨC NĂNG TÙY BIẾN Ở PHÍA DƯỚI: CHỈ PHẦN NÀY ĐƯỢC CUỘN */
+    body.mobile-mode #controlsSection {
+      flex: 1 1 0%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    body.mobile-mode #controlsScrollArea {
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+      border: none;
+      box-shadow: none;
+      padding-left: 2px;
+    }
+
+    /* Nút chụp tròn nổi ngay góc phải cạnh khung ảnh */
+    .shutter-fab {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      padding: 3.5px;
+      background: linear-gradient(135deg, #f43f5e, #7c3aed, #0d9488);
+      box-shadow: 0 10px 22px -5px rgba(124, 58, 237, 0.55);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .shutter-fab:active {
+      transform: scale(0.92);
+    }
+
+    .shutter-fab-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      border: 2.5px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Thẻ xem trước Tone màu & Họa tiết trực quan */
+    .tone-card {
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .tone-card:active {
+      transform: scale(0.95);
+    }
+    .pattern-swatch {
+      width: 100%;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
     }
 
     @keyframes countPop {
@@ -56,12 +216,13 @@
         size: portrait;
         margin: 8mm;
       }
-      body {
+      body, body.mobile-mode {
+        height: auto !important;
+        overflow: visible !important;
         background: #ffffff !important;
-        margin: 0 !important;
-        padding: 0 !important;
+        display: block !important;
       }
-      #appRoot, #toastContainer, #previewModal {
+      #appRoot, #toastContainer, #previewModal, #driveModal {
         display: none !important;
       }
       #printArea {
@@ -90,26 +251,92 @@
   </div>
 
   <!-- Thông báo Toast -->
-  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
+  <div id="toastContainer" class="fixed top-3 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-4 z-50 flex flex-col gap-2 w-[88vw] max-w-xs pointer-events-none"></div>
 
   <!-- Modal xem phóng to ảnh trong Thư viện -->
   <div id="previewModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl flex flex-col gap-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-4 sm:p-5 shadow-2xl flex flex-col gap-3.5">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <div class="font-extrabold text-slate-900 text-base">Ảnh lưu niệm STEAM 11A4</div>
+          <div class="font-extrabold text-slate-900 text-sm sm:text-base">Ảnh lưu niệm STEAM 11A4</div>
           <div id="modalSubtitle" class="text-xs text-slate-500">THPT Phan Chu Trinh Cư Jút • 2026</div>
         </div>
         <button id="closeModalBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100">✕ Đóng</button>
       </div>
       <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3 flex justify-center">
-        <img id="modalImg" class="max-h-[60vh] max-w-full object-contain rounded-lg" alt="Xem trước ảnh" />
+        <img id="modalImg" class="max-h-[58vh] max-w-full object-contain rounded-lg" alt="Xem trước ảnh" />
       </div>
-      <div class="grid grid-cols-3 gap-2">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="modalDriveBtn" class="py-2.5 px-3 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700">☁️ Gửi Drive</button>
         <button id="modalDownloadBtn" class="py-2.5 px-3 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">⬇️ Tải PNG</button>
         <button id="modalPrintBtn" class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">🖨️ In ảnh</button>
         <button id="modalDeleteBtn" class="py-2.5 px-3 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold hover:bg-rose-100">🗑️ Xóa</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal Cài đặt Đẩy ảnh lên Google Drive để in -->
+  <div id="driveModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 shadow-2xl flex flex-col gap-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-1.5">
+            <span>☁️ Kết nối Google Drive In Ảnh</span>
+          </div>
+          <div class="text-xs text-slate-500">Thư mục đích: <span class="font-mono font-bold text-blue-700">1ranho9HWthtgL8HlXsbeoFRxmgt5EN7_</span></div>
+        </div>
+        <button id="closeDriveModalBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100">✕ Đóng</button>
+      </div>
+
+      <!-- Link mở nhanh thư mục Drive -->
+      <div class="p-3 rounded-2xl bg-blue-50 border border-blue-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs text-blue-900">
+          <div class="font-extrabold">Thư mục nhận ảnh in của lớp 11A4</div>
+          <div class="text-[11px] text-blue-700 mt-0.5">Mở thư mục này trên máy tính gắn máy in để in ngay.</div>
+        </div>
+        <a id="openDriveFolderLink" href="https://drive.google.com/drive/folders/1ranho9HWthtgL8HlXsbeoFRxmgt5EN7_?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold whitespace-nowrap">📂 Mở Drive</a>
+      </div>
+
+      <!-- Dán URL Google Apps Script -->
+      <div class="flex flex-col gap-1.5">
+        <label for="driveScriptUrlInput" class="text-xs font-extrabold text-slate-800">Link Google Apps Script Web App (đẩy ảnh tự động không cần đăng nhập):</label>
+        <input id="driveScriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-mono text-slate-700 outline-none focus:border-blue-500" />
+        <div class="flex flex-wrap gap-2 mt-1">
+          <button id="btnSaveDriveConfig" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">💾 Lưu kết nối</button>
+          <button id="btnTestDriveUpload" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🚀 Đẩy ảnh hiện tại</button>
+        </div>
+      </div>
+
+      <!-- Tùy chọn tự động đẩy & bản 2 dải -->
+      <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+          <input id="chkAutoUploadDrive" type="checkbox" class="w-4 h-4 accent-blue-600" />
+          <span>Tự động đẩy lên Drive ngay sau khi chụp xong cả dải</span>
+        </label>
+        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+          <input id="chkDriveDoubleStrip" type="checkbox" checked class="w-4 h-4 accent-blue-600" />
+          <span>Gửi kèm bố cục 2 dải song song (cho 1×4, 1×3) để in cắt đôi ngay</span>
+        </label>
+      </div>
+
+      <!-- Hướng dẫn thiết lập 1 lần duy nhất -->
+      <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col gap-2">
+        <div class="text-xs font-extrabold text-amber-900">⚡ Cách bật đẩy tự động (chỉ làm 1 lần trong 30 giây):</div>
+        <ol class="text-[11.5px] text-amber-900/90 list-decimal pl-4 space-y-1">
+          <li>Bấm nút <b>Copy mã Apps Script</b> bên dưới (đã gắn sẵn ID thư mục của thầy).</li>
+          <li>Vào <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" class="underline font-bold text-blue-700">script.google.com</a> → <b>Dự án mới</b> → xóa mã cũ, dán mã vừa copy → bấm <b>Lưu</b>.</li>
+          <li>Bấm <b>Triển khai (Deploy)</b> → <b>Tùy chọn triển khai mới</b> → chọn <b>Ứng dụng web</b> → mục <i>Ai có quyền truy cập</i> chọn <b>Bất kỳ ai (Anyone)</b> → bấm <b>Triển khai</b> và copy link <code>.../exec</code> dán vào ô trên.</li>
+        </ol>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+          <button id="btnCopyAppsScript" class="py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">📋 Copy mã Apps Script</button>
+          <button id="btnCopyShareLink" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold">🔗 Copy link cho học sinh</button>
+        </div>
+      </div>
+
+      <!-- Dự phòng tải tay + mở thư mục -->
+      <button id="btnFallbackDownloadOpenDrive" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold">
+        ⬇️ Tải ảnh về máy & Mở thư mục Drive (nếu chưa gắn Apps Script)
+      </button>
     </div>
   </div>
 
@@ -120,299 +347,387 @@
   <!-- GIAO DIỆN CHÍNH -->
   <div id="appRoot" class="max-w-7xl mx-auto p-3 sm:p-5">
 
-    <!-- HEADER -->
-    <header class="bg-white/95 border border-slate-200 rounded-3xl px-5 py-3.5 mb-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 via-violet-500 to-teal-400 text-white flex items-center justify-center shrink-0 shadow-md">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- HEADER + NÚT ĐỔI GIAO DIỆN MOBILE / MÁY TÍNH -->
+    <header id="mainHeader" class="bg-white/95 border border-slate-200 rounded-3xl px-4 py-3 mb-4 shadow-sm flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-pink-400 via-violet-500 to-teal-400 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="3" y="4" width="18" height="16" rx="3" />
             <circle cx="12" cy="12" r="3.5" />
             <circle cx="17.5" cy="7.5" r="0.8" fill="currentColor" />
           </svg>
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">PHOTOBOOTH STEAM 11A4 • PHÉP BIẾN HÌNH</h1>
-          <p class="text-xs text-slate-500 font-medium">Trường THPT Phan Chu Trinh Cư Jút • Phong cách Hàn Quốc Pastel 2026</p>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">PHOTOBOOTH STEAM 11A4</h1>
+          <p id="headerSubtitle" class="text-xs text-slate-500 font-medium truncate">Phép Biến Hình • THPT Phan Chu Trinh Cư Jút • 2026</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">✿ Pastel Nhẹ Nhàng</span>
-        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Lớp 11A4</span>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div id="desktopBadges" class="hidden md:flex items-center gap-1.5">
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">✿ Pastel</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">11A4</span>
+        </div>
+
+        <!-- NÚT CÀI ĐẶT GOOGLE DRIVE -->
+        <button id="btnOpenDriveModal" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition" title="Cài đặt đẩy ảnh lên Google Drive để in">
+          <span>☁️</span>
+          <span id="driveHeaderStatus">Drive</span>
+        </button>
+
+        <!-- NÚT ĐỔI GIAO DIỆN MOBILE / MÁY TÍNH -->
+        <button id="btnToggleMobileUI" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
+          <span id="mobileToggleIcon">📱</span>
+          <span id="mobileToggleText">Giao diện Mobile</span>
+        </button>
       </div>
     </header>
 
-    <!-- LƯỚI 2 CỘT CHÍNH -->
-    <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- LƯỚI CHÍNH -->
+    <main id="mainGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <!-- CỘT TRÁI: KHUNG XEM TRƯỚC + CHỈNH Ô + XUẤT/IN -->
-      <section class="lg:col-span-6 bg-white/95 border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-sm lg:sticky lg:top-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Tiến độ:</span>
-            <span id="progressBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-violet-100 text-violet-700">0/4 tấm</span>
+      <!-- ===================================================================
+           KHỐI KHUNG ẢNH (CỐ ĐỊNH KHÔNG CUỘN TRONG CHẾ ĐỘ MOBILE)
+           =================================================================== -->
+      <section id="stageSection" class="lg:col-span-6 bg-white/95 border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-sm lg:sticky lg:top-4">
+        <!-- Tiến độ & Chọn nhanh từng Ô -->
+        <div class="flex items-center justify-between gap-1.5 mb-2">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="progressBadge" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-violet-100 text-violet-700">0/4 tấm</span>
+            <button id="btnCleanPreview" class="px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition" title="Ẩn/hiện viền chọn ô để xem trước ảnh sạch">👁️ Xem sạch</button>
           </div>
-          <div id="cellSelectorBar" class="flex flex-wrap gap-1.5"></div>
+          <div id="cellSelectorBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
         </div>
 
-        <!-- Sân khấu Canvas -->
-        <div class="relative flex items-center justify-center min-h-[400px] p-4 rounded-2xl bg-gradient-to-b from-white to-slate-100 border border-slate-200 overflow-hidden select-none">
+        <!-- SÂN KHẤU CANVAS + CỤM NÚT CHỤP ẢNH NẰM NGAY GÓC PHẢI CẠNH KHUNG -->
+        <div id="stageViewport" class="relative flex items-center justify-center min-h-[380px] p-4 pr-[82px] sm:pr-[86px] rounded-2xl bg-gradient-to-b from-white to-slate-100 border border-slate-200 overflow-hidden select-none">
           <video id="webcamVideo" autoplay playsinline muted class="hidden"></video>
           <canvas id="boothCanvas" width="600" height="1800" class="rounded-xl shadow-xl"></canvas>
 
-          <div id="countdownOverlay" class="absolute inset-0 hidden flex-col items-center justify-center bg-slate-900/45 z-20 pointer-events-none">
-            <span id="countdownCellHint" class="px-4 py-1.5 rounded-full bg-white text-slate-900 text-xs font-extrabold mb-3 shadow-md">Đang chụp Ô 1 / 4</span>
-            <span id="countdownNumber" class="text-8xl font-black text-white drop-shadow-lg leading-none">3</span>
+          <!-- CỤM NÚT CHỤP ẢNH NGAY BÊN GÓC PHẢI CẠNH KHUNG ẢNH -->
+          <div id="rightShutterDock" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-1.5 sm:gap-2">
+            <!-- Bật/Tắt Camera hoặc Đổi Cam Trước/Sau -->
+            <button id="sideCamBtn" class="w-11 h-10 rounded-2xl bg-white/95 hover:bg-slate-50 border border-slate-200 shadow-sm flex flex-col items-center justify-center text-slate-700" title="Bật Camera / Đổi Cam trước-sau">
+              <span id="sideCamIcon" class="text-sm leading-none">📷</span>
+              <span id="sideCamLabel" class="text-[8.5px] font-extrabold mt-0.5 leading-none">Bật Cam</span>
+            </button>
+
+            <!-- Hẹn giờ xoay vòng 3s / 5s / 0s -->
+            <button id="sideTimerBtn" class="w-11 h-9 rounded-2xl bg-white/95 hover:bg-slate-50 border border-slate-200 shadow-sm flex flex-col items-center justify-center text-violet-700" title="Đổi thời gian hẹn giờ">
+              <span class="text-[11px] leading-none">⏱</span>
+              <span id="sideTimerLabel" class="text-[9.5px] font-extrabold mt-0.5 leading-none">3s</span>
+            </button>
+
+            <!-- NÚT CHỤP ẢNH TRÒN LỚN NỔI BẬT -->
+            <button id="sideShutterBtn" class="shutter-fab flex items-center justify-center" title="Chụp ảnh ngay">
+              <span id="sideShutterInner" class="shutter-fab-inner bg-white text-violet-700">
+                <span id="sideShutterIcon" class="text-base leading-none">📸</span>
+                <span id="sideShutterText" class="text-[8px] font-black mt-0.5 uppercase tracking-tight">Chụp 4</span>
+              </span>
+            </button>
+
+            <!-- Chuyển nhanh Liên tiếp / Riêng 1 ô -->
+            <button id="sideModeBtn" class="w-11 h-9 rounded-2xl bg-white/95 hover:bg-slate-50 border border-slate-200 shadow-sm flex flex-col items-center justify-center text-slate-700" title="Đổi chế độ Chụp liên tiếp / Chụp 1 ô">
+              <span id="sideModeIcon" class="text-[11px] leading-none">🎬</span>
+              <span id="sideModeLabel" class="text-[8.5px] font-extrabold mt-0.5 leading-none">4 tấm</span>
+            </button>
+
+            <!-- Nút Tải PNG nhanh -->
+            <button id="sideDownloadBtn" class="w-11 h-9 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white shadow-md flex flex-col items-center justify-center" title="Tải ảnh PNG ngay">
+              <span class="text-xs leading-none">⬇️</span>
+              <span class="text-[8.5px] font-extrabold mt-0.5 leading-none">Tải</span>
+            </button>
+
+            <!-- Nút Gửi ảnh lên Google Drive để in -->
+            <button id="sideDriveBtn" class="w-11 h-9 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white shadow-md flex flex-col items-center justify-center" title="Đẩy ảnh lên Google Drive để in">
+              <span class="text-xs leading-none">☁️</span>
+              <span class="text-[8.5px] font-extrabold mt-0.5 leading-none">Drive</span>
+            </button>
           </div>
 
-          <div id="flashOverlay" class="absolute inset-0 bg-white opacity-0 pointer-events-none z-30"></div>
+          <!-- Đếm ngược chụp -->
+          <div id="countdownOverlay" class="absolute inset-0 hidden flex-col items-center justify-center bg-slate-900/45 z-30 pointer-events-none">
+            <span id="countdownCellHint" class="px-4 py-1.5 rounded-full bg-white text-slate-900 text-xs font-extrabold mb-2 shadow-md">Đang chụp Ô 1 / 4</span>
+            <span id="countdownNumber" class="text-7xl sm:text-8xl font-black text-white drop-shadow-lg leading-none">3</span>
+          </div>
+
+          <!-- Hiệu ứng đèn Flash -->
+          <div id="flashOverlay" class="absolute inset-0 bg-white opacity-0 pointer-events-none z-40"></div>
         </div>
 
-        <!-- THANH CHỈNH RIÊNG TỪNG Ô ẢNH -->
-        <div class="mt-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="selectedCellLabel" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold">Đang chọn: Ô 1</span>
-              <span class="text-[11.5px] text-slate-500 font-medium">Kéo thả căn mặt • Cuộn/chụm 2 ngón để zoom</span>
-            </div>
-            <span id="cellZoomLabel" class="px-2.5 py-0.5 rounded-lg bg-violet-100 text-violet-700 text-xs font-extrabold">100%</span>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button id="btnCellZoomOut" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap">➖ Thu nhỏ</button>
-            <input id="cellZoomSlider" type="range" min="100" max="250" step="2" value="100" class="flex-1 accent-violet-600 cursor-pointer" />
-            <button id="btnCellZoomIn" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap">➕ Phóng to</button>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-            <button id="btnCellFlip" class="py-2 px-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">⇄ Lật ngang</button>
-            <button id="btnCellCenter" class="py-2 px-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">🎯 Căn giữa</button>
-            <button id="btnCellReset" class="py-2 px-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">↺ Đặt lại ô</button>
-            <button id="btnCellClear" class="py-2 px-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600 hover:bg-rose-100">🗑️ Xóa ảnh ô</button>
+        <!-- THANH GỢI Ý XEM TRƯỚC & CHỈNH ĐẸP NGAY KHI CHỤP XONG -->
+        <div id="postCaptureBanner" class="hidden mt-2 px-3 py-2 rounded-2xl bg-gradient-to-r from-violet-50 via-pink-50 to-amber-50 border border-violet-200 flex items-center justify-between gap-2">
+          <div class="text-[11px] font-extrabold text-violet-900 truncate">✨ Đã chụp xong! Chọn tone màu & họa tiết bên dưới</div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnBannerCompare" class="px-2.5 py-1 rounded-xl bg-white border border-violet-200 text-violet-700 text-[10.5px] font-extrabold select-none" title="Nhấn giữ để so sánh với ảnh gốc">👁️ Gốc</button>
+            <button id="btnBannerOpenStyle" class="px-2.5 py-1 rounded-xl bg-violet-600 text-white text-[10.5px] font-extrabold">🎨 Chỉnh đẹp</button>
           </div>
         </div>
 
-        <!-- TÙY CHỌN IN 2 DẢI SONG SONG -->
-        <div id="doubleStripPrintOption" class="mt-3 p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <label class="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 cursor-pointer select-none">
-            <input id="chkDoubleStrip" type="checkbox" checked class="w-4 h-4 accent-emerald-600 cursor-pointer" />
-            <span>In 2 dải song song trên 1 trang (kèm đường nét đứt cắt đôi phát cho lớp)</span>
-          </label>
-        </div>
-
-        <!-- NÚT LƯU / TẢI PNG / IN NHANH -->
-        <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <button id="btnSaveToGallery" class="py-3 px-4 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-extrabold shadow-sm">💾 Lưu thư viện</button>
-          <button id="btnDownloadPng" class="py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold">⬇️ Tải ảnh PNG</button>
-          <button id="btnPrintNow" class="py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold">🖨️ In ảnh nhanh</button>
+        <!-- PHẦN NÚT PHỤ CHỈ HIỆN TRÊN DESKTOP -->
+        <div id="desktopStageExtras" class="mt-3 flex flex-col gap-2.5">
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200" id="deskDoublePrintWrap">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 cursor-pointer select-none">
+              <input id="chkDoubleStripDesk" type="checkbox" checked class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span>In 2 dải song song trên 1 trang (kèm đường nét đứt cắt đôi phát cho lớp)</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button id="btnSaveToGallery" class="py-2.5 px-3 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold shadow-sm">💾 Lưu kho</button>
+            <button id="btnPushDriveDesk" class="py-2.5 px-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm">☁️ Gửi Drive</button>
+            <button id="btnDownloadPng" class="py-2.5 px-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">⬇️ Tải PNG</button>
+            <button id="btnPrintNow" class="py-2.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🖨️ In nhanh</button>
+          </div>
         </div>
       </section>
 
-      <!-- CỘT PHẢI: CAMERA/UPLOAD, BỐ CỤC, 6 KHUNG PASTEL, LỌC MÀU & STICKER -->
-      <section class="lg:col-span-6 flex flex-col gap-4">
+      <!-- ===================================================================
+           KHỐI CHỨC NĂNG TÙY BIẾN (CHỈ PHẦN NÀY ĐƯỢC CUỘN TRONG CHẾ ĐỘ MOBILE)
+           =================================================================== -->
+      <section id="controlsSection" class="lg:col-span-6 flex flex-col gap-3">
 
-        <!-- CHẾ ĐỘ CAMERA / GHÉP ẢNH CÓ SẴN -->
-        <div class="bg-white/95 border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-sm">
-          <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-2xl mb-3.5">
-            <button id="tabCamera" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-900 shadow-sm">📷 Chụp Camera</button>
-            <button id="tabUpload" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-500 hover:text-slate-800">🖼️ Ghép Ảnh Có Sẵn</button>
+        <!-- THANH 5 TAB CHỨC NĂNG CỐ ĐỊNH TRÊN ĐẦU VÙNG CUỘN -->
+        <div class="grid grid-cols-5 gap-1 p-1 bg-slate-100 rounded-2xl shrink-0">
+          <button data-tab="frame" class="ctrl-tab py-2 px-1 rounded-xl text-[10.5px] sm:text-xs font-extrabold bg-white text-violet-700 shadow-sm">✿ Khung</button>
+          <button data-tab="source" class="ctrl-tab py-2 px-1 rounded-xl text-[10.5px] sm:text-xs font-extrabold text-slate-500">📷 Nguồn</button>
+          <button data-tab="adjust" class="ctrl-tab py-2 px-1 rounded-xl text-[10.5px] sm:text-xs font-extrabold text-slate-500">🔍 Chỉnh ô</button>
+          <button data-tab="style" class="ctrl-tab py-2 px-1 rounded-xl text-[10.5px] sm:text-xs font-extrabold text-slate-500">🎨 Tone màu</button>
+          <button data-tab="gallery" class="ctrl-tab py-2 px-1 rounded-xl text-[10.5px] sm:text-xs font-extrabold text-slate-500">💾 Kho (<span id="tabGalleryCount">0</span>)</button>
+        </div>
+
+        <!-- VÙNG NỘI DUNG CUỘN ĐỘC LẬP -->
+        <div id="controlsScrollArea" class="bg-white/95 border border-slate-200 rounded-3xl p-3.5 sm:p-5 shadow-sm flex flex-col gap-4">
+
+          <!-- TAB 1: BỐ CỤC, 6 KHUNG PASTEL & CHỮ CHÂN KHUNG -->
+          <div id="panel-frame" class="ctrl-panel flex flex-col gap-3.5">
+            <div>
+              <div class="text-xs font-extrabold text-slate-800 mb-2">1. Bố cục ghép nhiều tấm</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button data-layout="1x4" class="layout-card p-2.5 rounded-2xl border-2 border-violet-600 bg-violet-50 flex flex-col items-center gap-1 text-center">
+                  <div class="w-5 h-9 p-0.5 rounded bg-white border border-violet-300 flex flex-col gap-0.5">
+                    <span class="flex-1 bg-violet-500 rounded-[1px]"></span>
+                    <span class="flex-1 bg-violet-500 rounded-[1px]"></span>
+                    <span class="flex-1 bg-violet-500 rounded-[1px]"></span>
+                    <span class="flex-1 bg-violet-500 rounded-[1px]"></span>
+                  </div>
+                  <div class="text-[11px] font-extrabold text-slate-900">Dải 1×4</div>
+                  <div class="text-[9.5px] text-slate-500">Hàn Quốc</div>
+                </button>
+
+                <button data-layout="2x2" class="layout-card p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-violet-300 flex flex-col items-center gap-1 text-center">
+                  <div class="w-8 h-9 p-0.5 rounded bg-white border border-slate-300 grid grid-cols-2 gap-0.5">
+                    <span class="bg-slate-400 rounded-[1px]"></span>
+                    <span class="bg-slate-400 rounded-[1px]"></span>
+                    <span class="bg-slate-400 rounded-[1px]"></span>
+                    <span class="bg-slate-400 rounded-[1px]"></span>
+                  </div>
+                  <div class="text-[11px] font-extrabold text-slate-900">Lưới 2×2</div>
+                  <div class="text-[9.5px] text-slate-500">In A6 / A5</div>
+                </button>
+
+                <button data-layout="1x3" class="layout-card p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-violet-300 flex flex-col items-center gap-1 text-center">
+                  <div class="w-6 h-9 p-0.5 rounded bg-white border border-slate-300 flex flex-col gap-0.5">
+                    <span class="flex-1 bg-slate-400 rounded-[1px]"></span>
+                    <span class="flex-1 bg-slate-400 rounded-[1px]"></span>
+                    <span class="flex-1 bg-slate-400 rounded-[1px]"></span>
+                  </div>
+                  <div class="text-[11px] font-extrabold text-slate-900">Dải 1×3</div>
+                  <div class="text-[9.5px] text-slate-500">Ô rộng nhóm</div>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-extrabold text-slate-800 mb-2">2. Mẫu khung Pastel nhẹ nhàng (10 mẫu • Gồm 4 Lễ hội)</div>
+              <div id="themeGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
+              <span class="text-xs font-extrabold text-slate-700">3. Xem trước họa tiết nền:</span>
+              <div id="framePatternGrid" class="grid grid-cols-4 gap-2"></div>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
+              <div class="flex items-center justify-between gap-2">
+                <label for="footerCaptionInput" class="text-xs font-extrabold text-slate-700">Chữ chân khung:</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input id="chkShowDate" type="checkbox" checked class="w-4 h-4 accent-violet-600" />
+                  <span>Hiện ngày chụp</span>
+                </label>
+              </div>
+              <input id="footerCaptionInput" type="text" maxlength="68" value="STEAM PHÉP BIẾN HÌNH • 11A4 • THPT PHAN CHU TRINH" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 outline-none focus:border-violet-500" />
+            </div>
           </div>
 
-          <!-- TAB CAMERA -->
-          <div id="cameraPanel" class="flex flex-col gap-3">
-            <div class="flex gap-2">
-              <select id="cameraSelect" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 outline-none focus:border-violet-500">
-                <option value="">📷 Camera mặc định (Webcam / Iriun / DroidCam)</option>
+          <!-- TAB 2: CAMERA & GHÉP ẢNH CÓ SẴN -->
+          <div id="panel-source" class="ctrl-panel hidden flex-col gap-3.5">
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-800">📷 Điều khiển Camera</span>
+                <button id="btnScanCameras" class="text-[11px] font-bold text-violet-700 hover:underline">🔄 Quét Cam</button>
+              </div>
+
+              <select id="cameraSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 outline-none focus:border-violet-500">
+                <option value="">📷 Camera mặc định (Trước / Sau / Webcam)</option>
               </select>
-              <button id="btnScanCameras" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap">🔄 Quét Cam</button>
+
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="btnToggleCam" class="py-2 px-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">▶️ Bật Cam</button>
+                <button id="btnSwitchFacing" class="py-2 px-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">🔄 Đổi Cam</button>
+                <button id="btnMirrorCam" class="py-2 px-2 rounded-xl bg-violet-600 text-white text-xs font-bold">⇄ Gương: Bật</button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-xs font-bold text-slate-600">⏱ Hẹn giờ chụp:</span>
+                <div class="flex gap-1.5">
+                  <button data-timer="3" class="timer-btn px-3 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-bold">3s</button>
+                  <button data-timer="5" class="timer-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold">5s</button>
+                  <button data-timer="0" class="timer-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold">0s</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnStartSequence" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-rose-500 via-violet-600 to-indigo-600 text-white text-xs font-extrabold">🎬 Chụp 4 tấm</button>
+                <button id="btnSnapSingleCell" class="py-2.5 px-3 rounded-xl bg-violet-100 text-violet-800 text-xs font-extrabold">📸 Chụp Ô 1</button>
+              </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <button id="btnToggleCam" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">▶️ Bật Camera</button>
-                <button id="btnMirrorCam" class="px-3 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold">⇄ Lật gương: Bật</button>
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col gap-2.5">
+              <div class="text-xs font-extrabold text-amber-900">🖼️ Ghép Ảnh Có Sẵn Từ Máy</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnPickMultiPhotos" class="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">📂 Chọn nhiều ảnh</button>
+                <button id="btnPickSinglePhoto" class="py-2.5 px-3 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs font-bold">🖼️ Đổi Ô đang chọn</button>
               </div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs font-bold text-slate-500">⏱ Hẹn giờ:</span>
-                <button data-timer="3" class="timer-btn px-2.5 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-bold">3s</button>
-                <button data-timer="5" class="timer-btn px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">5s</button>
-                <button data-timer="0" class="timer-btn px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">0s</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-              <button id="btnStartSequence" class="sm:col-span-7 py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-500 via-violet-600 to-indigo-600 hover:brightness-105 text-white text-xs sm:text-sm font-extrabold shadow-md">🎬 Chụp liên tiếp (4 tấm)</button>
-              <button id="btnSnapSingleCell" class="sm:col-span-5 py-3 px-4 rounded-2xl bg-violet-50 border border-violet-200 text-violet-700 hover:bg-violet-100 text-xs sm:text-sm font-extrabold">📸 Chụp ô đang chọn</button>
             </div>
           </div>
 
-          <!-- TAB UPLOAD -->
-          <div id="uploadPanel" class="hidden flex-col gap-3">
-            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+          <!-- TAB 3: CHỈNH RIÊNG TỪNG Ô ẢNH -->
+          <div id="panel-adjust" class="ctrl-panel hidden flex-col gap-3">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span id="selectedCellLabel" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold">Đang chọn: Ô 1</span>
+                <span id="cellZoomLabel" class="px-2.5 py-0.5 rounded-lg bg-violet-100 text-violet-700 text-xs font-extrabold">100%</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="btnCellZoomOut" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700">➖</button>
+                <input id="cellZoomSlider" type="range" min="100" max="250" step="2" value="100" class="flex-1 accent-violet-600 cursor-pointer" />
+                <button id="btnCellZoomIn" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700">➕</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnCellFlip" class="py-2 px-3 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700">⇄ Lật ngang</button>
+                <button id="btnCellCenter" class="py-2 px-3 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700">🎯 Căn giữa</button>
+                <button id="btnCellReset" class="py-2 px-3 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700">↺ Đặt lại ô</button>
+                <button id="btnCellClear" class="py-2 px-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600">🗑️ Xóa ảnh ô</button>
+              </div>
+
+              <button id="btnClearAllCells" class="w-full py-2 px-3 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold">🧹 Xóa toàn bộ ảnh các ô</button>
+              <div class="text-[11px] text-slate-500">Mẹo: Chạm trực tiếp vào từng ô trên khung ảnh để chọn, kéo thả căn khuôn mặt hoặc chụm 2 ngón tay để phóng to/thu nhỏ.</div>
+            </div>
+          </div>
+
+          <!-- TAB 4: XEM TRƯỚC TONE MÀU, KHUNG, HỌA TIẾT & STICKER -->
+          <div id="panel-style" class="ctrl-panel hidden flex-col gap-3.5">
+            <!-- 1. XEM TRƯỚC TONE MÀU BẰNG ẢNH THẬT -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold text-slate-800">🎨 Chọn Tone màu (Xem trước trực tiếp)</span>
+                <button id="btnHoldCompare" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[11px] font-extrabold text-slate-700 select-none">👁️ Giữ xem gốc</button>
+              </div>
+              <div id="filterPreviewGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+            </div>
+
+            <!-- 2. ĐỔI NHANH KHUNG PASTEL & HỌA TIẾT NỀN NGAY TẠI ĐÂY -->
+            <div class="pt-2.5 border-t border-slate-100 flex flex-col gap-2.5">
               <div>
-                <div class="text-xs sm:text-sm font-extrabold text-amber-900">Chọn nhiều ảnh để tự điền vào các ô</div>
-                <div class="text-xs text-amber-700 mt-0.5">Hoặc bấm trực tiếp vào từng ô trên khung để đổi ảnh riêng.</div>
+                <div class="text-xs font-extrabold text-slate-800 mb-1.5">✿ Đổi nhanh màu khung Pastel:</div>
+                <div id="quickThemeStrip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
               </div>
-              <button id="btnPickMultiPhotos" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">📂 Chọn nhiều ảnh</button>
+              <div>
+                <div class="text-xs font-extrabold text-slate-800 mb-1.5">✦ Đổi nhanh họa tiết nền:</div>
+                <div id="quickPatternStrip" class="grid grid-cols-4 gap-1.5"></div>
+              </div>
             </div>
-            <div class="flex gap-2">
-              <button id="btnPickSinglePhoto" class="flex-1 py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100">🖼️ Đổi ảnh cho Ô đang chọn</button>
-              <button id="btnClearAllCells" class="py-2.5 px-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600 hover:bg-rose-100">🗑️ Xóa hết ô</button>
-            </div>
-          </div>
-        </div>
 
-        <!-- 1. CHỌN BỐ CỤC GHÉP NHIỀU TẤM -->
-        <div class="bg-white/95 border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-sm">
-          <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2 mb-3">
-            <span class="w-6 h-6 rounded-lg bg-violet-100 text-violet-700 inline-flex items-center justify-center text-xs">⊞</span>
-            1. Chọn bố cục ghép nhiều tấm
-          </h2>
-          <div class="grid grid-cols-3 gap-2.5">
-            <button data-layout="1x4" class="layout-card p-3 rounded-2xl border-2 border-violet-600 bg-violet-50 flex flex-col items-center gap-1.5 text-center">
-              <div class="w-6 h-11 p-0.5 rounded bg-white border border-violet-300 flex flex-col gap-0.5">
-                <span class="flex-1 bg-violet-500 rounded-[1px]"></span>
-                <span class="flex-1 bg-violet-500 rounded-[1px]"></span>
-                <span class="flex-1 bg-violet-500 rounded-[1px]"></span>
-                <span class="flex-1 bg-violet-500 rounded-[1px]"></span>
+            <!-- 3. STICKER TỐI GIẢN -->
+            <div class="pt-2.5 border-t border-slate-100">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold text-slate-800">Sticker tối giản (Bấm thêm • Kéo thả)</span>
+                <div class="flex gap-1.5">
+                  <button id="btnUndoSticker" class="hidden px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-slate-700">↩</button>
+                  <button id="btnClearStickers" class="hidden px-2 py-1 rounded-lg bg-rose-50 border border-rose-200 text-[11px] font-bold text-rose-600">Xóa hết</button>
+                </div>
               </div>
-              <div class="text-xs font-extrabold text-slate-900">Dải dọc 1×4</div>
-              <div class="text-[10.5px] text-slate-500">Hàn Quốc chuẩn</div>
-            </button>
 
-            <button data-layout="2x2" class="layout-card p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-violet-300 flex flex-col items-center gap-1.5 text-center">
-              <div class="w-9 h-11 p-0.5 rounded bg-white border border-slate-300 grid grid-cols-2 gap-0.5">
-                <span class="bg-slate-400 rounded-[1px]"></span>
-                <span class="bg-slate-400 rounded-[1px]"></span>
-                <span class="bg-slate-400 rounded-[1px]"></span>
-                <span class="bg-slate-400 rounded-[1px]"></span>
+              <div class="flex flex-wrap gap-1.5">
+                <button data-sticker="💐" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">💐 Cẩm tú cầu</button>
+                <button data-sticker="🌻" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">🌻 Dã quỳ</button>
+                <button data-sticker="🎭" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">🎭 Carnival</button>
+                <button data-sticker="🎷" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">🎷 Nhạc Jazz</button>
+                <button data-sticker="❖" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">❖ Thổ cẩm</button>
+                <button data-sticker="☕" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">☕ Cà phê</button>
+                <button data-sticker="🍓" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">🍓 Dâu Đà Lạt</button>
+                <button data-sticker="🎵" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">🎵 Nốt nhạc</button>
+                <button data-sticker="💖" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">💖 Trái tim</button>
+                <button data-sticker="✨" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">✨ Lấp lánh</button>
+                <button data-sticker="📷" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">📷 Máy ảnh</button>
+                <button data-sticker="◇" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">◇ Hình học</button>
+                <button data-sticker="∠α" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">∠α Góc quay</button>
               </div>
-              <div class="text-xs font-extrabold text-slate-900">Lưới 2×2</div>
-              <div class="text-[10.5px] text-slate-500">In khổ A6 / A5</div>
-            </button>
 
-            <button data-layout="1x3" class="layout-card p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-violet-300 flex flex-col items-center gap-1.5 text-center">
-              <div class="w-7 h-11 p-0.5 rounded bg-white border border-slate-300 flex flex-col gap-0.5">
-                <span class="flex-1 bg-slate-400 rounded-[1px]"></span>
-                <span class="flex-1 bg-slate-400 rounded-[1px]"></span>
-                <span class="flex-1 bg-slate-400 rounded-[1px]"></span>
+              <div id="stickerEditBar" class="hidden mt-2.5 p-2 rounded-xl bg-violet-50 border border-violet-200 flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-violet-900">Chỉnh sticker:</span>
+                <div class="flex gap-1.5">
+                  <button id="btnStickerSmaller" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold">➖</button>
+                  <button id="btnStickerBigger" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold">➕</button>
+                  <button id="btnStickerRemove" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600">✕ Xóa</button>
+                </div>
               </div>
-              <div class="text-xs font-extrabold text-slate-900">Dải dọc 1×3</div>
-              <div class="text-[10.5px] text-slate-500">Ô rộng cho nhóm</div>
-            </button>
-          </div>
-        </div>
-
-        <!-- 2. 6 MẪU KHUNG PASTEL & TÙY CHỈNH NHẸ NHÀNG -->
-        <div class="bg-white/95 border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
-          <div>
-            <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2 mb-3">
-              <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 inline-flex items-center justify-center text-xs">✿</span>
-              2. Khung họa tiết Pastel nhẹ nhàng (6 mẫu)
-            </h2>
-            <div id="themeGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-          </div>
-
-          <div class="h-px bg-slate-100"></div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-slate-700">Họa tiết nền mờ:</span>
-            <div class="flex flex-wrap gap-1.5">
-              <button data-pattern="none" class="pattern-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Trơn</button>
-              <button data-pattern="dots" class="pattern-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">Chấm bi</button>
-              <button data-pattern="stripes" class="pattern-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">Kẻ sọc</button>
-              <button data-pattern="geometric" class="pattern-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">Hình học</button>
             </div>
           </div>
 
-          <div class="h-px bg-slate-100"></div>
+          <!-- TAB 5: KHO ẢNH, TẢI PNG, GOOGLE DRIVE & IN 2 DẢI SONG SONG -->
+          <div id="panel-gallery" class="ctrl-panel hidden flex-col gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button id="btnTabSave" class="py-2.5 px-2 rounded-xl bg-violet-600 text-white text-xs font-extrabold">💾 Lưu kho</button>
+              <button id="btnTabPushDrive" class="py-2.5 px-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold">☁️ Gửi Drive</button>
+              <button id="btnTabDownload" class="py-2.5 px-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">⬇️ Tải PNG</button>
+              <button id="btnTabPrint" class="py-2.5 px-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🖨️ In ảnh</button>
+            </div>
 
-          <div class="flex flex-col gap-2">
-            <div class="flex items-center justify-between gap-2">
-              <label for="footerCaptionInput" class="text-xs font-extrabold text-slate-700">Dòng chữ chân khung:</label>
-              <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer select-none">
-                <input id="chkShowDate" type="checkbox" checked class="w-4 h-4 accent-violet-600 cursor-pointer" />
-                <span>Hiện ngày chụp</span>
+            <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div id="tabDriveStatusText" class="text-xs font-extrabold text-blue-900 truncate">☁️ Google Drive In Ảnh (Chưa gắn link Apps Script)</div>
+                <div class="text-[10.5px] text-blue-700 truncate">Thư mục: 1ranho9HWthtgL8HlXsbeoFRxmgt5EN7_</div>
+              </div>
+              <button id="btnTabDriveConfig" class="px-2.5 py-1.5 rounded-lg bg-white border border-blue-300 text-blue-700 text-[11px] font-extrabold shrink-0">⚙️ Cài đặt</button>
+            </div>
+
+            <div id="tabDoublePrintWrap" class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 cursor-pointer">
+                <input id="chkDoubleStripTab" type="checkbox" checked class="w-4 h-4 accent-emerald-600" />
+                <span>In 2 dải song song (kèm nét đứt cắt đôi phát cho lớp)</span>
               </label>
             </div>
-            <input id="footerCaptionInput" type="text" maxlength="68" value="STEAM PHÉP BIẾN HÌNH • 11A4 • THPT PHAN CHU TRINH" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 outline-none focus:border-violet-500" placeholder="Nhập dòng chữ chân khung..." />
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-xs font-extrabold text-slate-800">Thư viện ảnh vừa tạo (<span id="galleryCount">0</span>)</span>
+              <button id="btnClearGallery" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600">🗑️ Xóa hết</button>
+            </div>
+
+            <div id="galleryEmpty" class="text-center py-6 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-slate-500 text-xs">
+              Chưa có ảnh nào trong kho. Khi chụp xong, ảnh sẽ giữ nguyên trên khung và tự lưu tại đây để tải, gửi Drive hoặc in nhé!
+            </div>
+
+            <div id="galleryGrid" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
           </div>
+
         </div>
-
-        <!-- 3. BỘ LỌC MÀU & STICKER TỐI GIẢN -->
-        <div class="bg-white/95 border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
-          <div>
-            <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2 mb-2.5">
-              <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-600 inline-flex items-center justify-center text-xs">🎨</span>
-              3. Bộ lọc màu (5 chế độ)
-            </h2>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
-              <button data-filter="natural" class="filter-btn py-2 px-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Gốc</button>
-              <button data-filter="korean" class="filter-btn py-2 px-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">Hàn Quốc</button>
-              <button data-filter="dalat" class="filter-btn py-2 px-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">Đà Lạt</button>
-              <button data-filter="vintage" class="filter-btn py-2 px-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">Film</button>
-              <button data-filter="bw" class="filter-btn py-2 px-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">Đen trắng</button>
-            </div>
-          </div>
-
-          <div class="h-px bg-slate-100"></div>
-
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                <span class="w-6 h-6 rounded-lg bg-teal-100 text-teal-700 inline-flex items-center justify-center text-xs">✦</span>
-                Sticker tối giản (Bấm thêm • Kéo thả)
-              </h2>
-              <div class="flex gap-1.5">
-                <button id="btnUndoSticker" class="hidden px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100">↩ Hoàn tác</button>
-                <button id="btnClearStickers" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600 hover:bg-rose-100">Xóa hết</button>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-1.5">
-              <button data-sticker="💐" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:bg-violet-50 hover:border-violet-300">💐 Cẩm tú cầu</button>
-              <button data-sticker="🌻" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:bg-violet-50 hover:border-violet-300">🌻 Dã quỳ</button>
-              <button data-sticker="☕" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:bg-violet-50 hover:border-violet-300">☕ Cà phê</button>
-              <button data-sticker="🎵" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:bg-violet-50 hover:border-violet-300">🎵 Nốt nhạc</button>
-              <button data-sticker="💖" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:bg-violet-50 hover:border-violet-300">💖 Trái tim</button>
-              <button data-sticker="✨" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:bg-violet-50 hover:border-violet-300">✨ Lấp lánh</button>
-              <button data-sticker="📷" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:bg-violet-50 hover:border-violet-300">📷 Máy ảnh</button>
-              <button data-sticker="◇" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:bg-violet-50 hover:border-violet-300">◇ Hình học</button>
-              <button data-sticker="∠α" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:bg-violet-50 hover:border-violet-300">∠α Góc quay</button>
-            </div>
-
-            <div id="stickerEditBar" class="hidden mt-2.5 p-2.5 rounded-xl bg-violet-50 border border-violet-200 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-violet-900">Đang chọn sticker:</span>
-              <div class="flex gap-1.5">
-                <button id="btnStickerSmaller" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700">➖ Nhỏ</button>
-                <button id="btnStickerBigger" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700">➕ Lớn</button>
-                <button id="btnStickerRemove" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600">✕ Xóa</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </section>
     </main>
 
-    <!-- THƯ VIỆN ẢNH VỪA TẠO -->
-    <section class="mt-5 bg-white/95 border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-sm">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-          <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 inline-flex items-center justify-center text-xs">📷</span>
-          Thư viện ảnh vừa tạo
-          <span id="galleryCount" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">0</span>
-        </h2>
-        <button id="btnClearGallery" class="hidden px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600 hover:bg-rose-100">🗑️ Xóa thư viện</button>
-      </div>
-
-      <div id="galleryEmpty" class="text-center py-7 px-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-slate-500 text-xs sm:text-sm">
-        Chưa có ảnh nào trong thư viện. Sau khi chụp hoặc ghép ảnh xong, bấm <b>"Lưu thư viện"</b> hoặc <b>"Tải ảnh PNG"</b> để lưu lại nhé!
-      </div>
-
-      <div id="galleryGrid" class="hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3"></div>
-    </section>
-
-    <footer class="text-center text-xs text-slate-400 mt-5 pb-3">
+    <footer id="desktopFooter" class="text-center text-xs text-slate-400 mt-5 pb-3">
       Photobooth STEAM 11A4 • Chuyên đề Phép Biến Hình • Trường THPT Phan Chu Trinh Cư Jút • 2026
     </footer>
   </div>
@@ -422,23 +737,23 @@
       'use strict';
 
       // =====================================================================
-      // 1. CẤU HÌNH 3 BỐ CỤC GHÉP NHIỀU TẤM & 6 MẪU KHUNG PASTEL NHẸ NHÀNG
+      // 1. HẰNG SỐ GOOGLE DRIVE & CẤU HÌNH BỐ CỤC, KHUNG, TONE MÀU
       // =====================================================================
+      var DRIVE_FOLDER_ID = '1ranho9HWthtgL8HlXsbeoFRxmgt5EN7_';
+      var DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/' + DRIVE_FOLDER_ID + '?usp=sharing';
+      var STORAGE_KEY_DRIVE = 'pb_steam11a4_drive_cfg_v1';
+
       var LAYOUTS = {
         '1x4': {
           id: '1x4',
-          name: 'Dải dọc 1×4',
+          name: 'Dải 1×4',
           count: 4,
           w: 600,
           h: 1800,
           canDoublePrint: true,
           footerTop: 1510,
           getCells: function () {
-            var padX = 40;
-            var topY = 66;
-            var gap = 18;
-            var cw = 520;
-            var ch = 342;
+            var padX = 40, topY = 66, gap = 18, cw = 520, ch = 342;
             var list = [];
             for (var i = 0; i < 4; i++) {
               list.push({ x: padX, y: topY + i * (ch + gap), w: cw, h: ch, r: 14 });
@@ -455,12 +770,7 @@
           canDoublePrint: false,
           footerTop: 1320,
           getCells: function () {
-            var padX = 54;
-            var topY = 76;
-            var gapX = 28;
-            var gapY = 24;
-            var cw = 532;
-            var ch = 600;
+            var padX = 54, topY = 76, gapX = 28, gapY = 24, cw = 532, ch = 600;
             return [
               { x: padX, y: topY, w: cw, h: ch, r: 18 },
               { x: padX + cw + gapX, y: topY, w: cw, h: ch, r: 18 },
@@ -471,18 +781,14 @@
         },
         '1x3': {
           id: '1x3',
-          name: 'Dải dọc 1×3',
+          name: 'Dải 1×3',
           count: 3,
           w: 800,
           h: 1800,
           canDoublePrint: true,
           footerTop: 1500,
           getCells: function () {
-            var padX = 48;
-            var topY = 72;
-            var gap = 22;
-            var cw = 704;
-            var ch = 456;
+            var padX = 48, topY = 72, gap = 22, cw = 704, ch = 456;
             var list = [];
             for (var i = 0; i < 3; i++) {
               list.push({ x: padX, y: topY + i * (ch + gap), w: cw, h: ch, r: 18 });
@@ -507,6 +813,58 @@
           swatch: 'linear-gradient(135deg, #FDF9F2 55%, #E9D8C0 100%)'
         },
         {
+          id: 'fest_carnival',
+          name: 'Lễ hội Carnival',
+          tag: 'Hồ Xuân Hương • Tinh tế',
+          fileTag: 'LeHoi_Carnival',
+          bg: '#FFF8F3',
+          border: '#F2C9B6',
+          accent: '#D96B52',
+          textMain: '#5C2E24',
+          textSub: '#9C6A5E',
+          patternColor: 'rgba(217, 107, 82, 0.12)',
+          swatch: 'linear-gradient(135deg, #FFF8F3 45%, #FBD5C4 78%, #C7EFE0 100%)'
+        },
+        {
+          id: 'fest_jazz',
+          name: 'Lễ hội Nhạc Jazz',
+          tag: 'Đà Lạt • Dịu nhẹ',
+          fileTag: 'LeHoi_NhacJazz',
+          bg: '#F3F1FA',
+          border: '#C8BBE8',
+          accent: '#6852A3',
+          textMain: '#342859',
+          textSub: '#75679E',
+          patternColor: 'rgba(104, 82, 163, 0.12)',
+          swatch: 'linear-gradient(135deg, #F3F1FA 48%, #D8CCF5 80%, #F4DFB0 100%)'
+        },
+        {
+          id: 'fest_brocade',
+          name: 'Thổ Cẩm Tây Nguyên',
+          tag: 'Đăm Săn • Thanh lịch',
+          fileTag: 'LeHoi_ThoCam',
+          bg: '#FAF3EB',
+          border: '#DFBFA8',
+          accent: '#A84B32',
+          textMain: '#52251A',
+          textSub: '#8F6050',
+          patternColor: 'rgba(168, 75, 50, 0.12)',
+          swatch: 'linear-gradient(135deg, #FAF3EB 48%, #ECC6B0 80%, #E7C483 100%)'
+        },
+        {
+          id: 'fest_teacoffee',
+          name: 'Trà, Cà Phê & Rau Củ',
+          tag: 'Nông sản Đà Lạt • Mộc',
+          fileTag: 'LeHoi_TraCaPhe',
+          bg: '#F4F8F1',
+          border: '#B9D0AF',
+          accent: '#4E7A45',
+          textMain: '#2A4426',
+          textSub: '#6B8064',
+          patternColor: 'rgba(78, 122, 69, 0.12)',
+          swatch: 'linear-gradient(135deg, #F4F8F1 48%, #CBE0C1 80%, #E8C9B0 100%)'
+        },
+        {
           id: 'to1_mint',
           name: 'Tổ 1 • Xanh Mint',
           tag: 'Tịnh Tiến • Carnival',
@@ -521,7 +879,7 @@
         },
         {
           id: 'to2_lavender',
-          name: 'Tổ 2 • Tím Cẩm Tú Cầu',
+          name: 'Tổ 2 • Tím Tú Cầu',
           tag: 'Đối Xứng Trục • Jazz',
           fileTag: 'To2_DoiXungTruc',
           bg: '#F4EFFA',
@@ -534,7 +892,7 @@
         },
         {
           id: 'to3_peach',
-          name: 'Tổ 3 • Cam Đào Thổ Cẩm',
+          name: 'Tổ 3 • Cam Thổ Cẩm',
           tag: 'Phép Quay • Tây Nguyên',
           fileTag: 'To3_PhepQuay',
           bg: '#FDF0E9',
@@ -547,8 +905,8 @@
         },
         {
           id: 'to4_matcha',
-          name: 'Tổ 4 • Xanh Trà Đà Lạt',
-          tag: 'Đối Xứng Tâm • Nông sản',
+          name: 'Tổ 4 • Xanh Trà',
+          tag: 'Đối Xứng Tâm • Đà Lạt',
           fileTag: 'To4_DoiXungTam',
           bg: '#EFF5EB',
           border: '#ABC79C',
@@ -573,25 +931,46 @@
         }
       ];
 
+      var FILTERS = [
+        { id: 'natural', name: 'Ảnh gốc', css: 'none' },
+        { id: 'korean', name: 'Hàn Quốc', css: 'brightness(1.09) contrast(0.95) saturate(1.08)' },
+        { id: 'pastel_pink', name: 'Hồng Pastel', css: 'brightness(1.08) contrast(0.94) saturate(1.12) hue-rotate(-8deg) sepia(0.08)' },
+        { id: 'dalat', name: 'Đà Lạt ấm', css: 'sepia(0.18) saturate(1.2) contrast(1.04) brightness(1.04)' },
+        { id: 'warm_sun', name: 'Nắng sớm', css: 'brightness(1.1) contrast(1.04) saturate(1.18) sepia(0.12)' },
+        { id: 'vintage', name: 'Film cổ', css: 'contrast(1.12) saturate(0.84) sepia(0.28) brightness(0.97)' },
+        { id: 'bw', name: 'Đen trắng', css: 'grayscale(1) contrast(1.18) brightness(1.02)' }
+      ];
+
+      var PATTERNS = [
+        { id: 'none', name: 'Trơn' },
+        { id: 'dots', name: 'Chấm bi' },
+        { id: 'stripes', name: 'Kẻ sọc' },
+        { id: 'geometric', name: 'Hình học' }
+      ];
+
       function createEmptyCell() {
         return { img: null, zoom: 1.0, offsetX: 0, offsetY: 0, flipH: false };
       }
 
       // =====================================================================
-      // 2. TRẠNG THÁI & THAM CHIẾU DOM
+      // 2. TRẠNG THÁI ỨNG DỤNG & THAM CHIẾU DOM
       // =====================================================================
       var state = {
+        mobileMode: window.innerWidth <= 640,
+        activeTab: 'frame',
+        shutterMode: 'sequence', // 'sequence' | 'single'
+
         layoutId: '1x4',
         themeId: 'dalat_cream',
         pattern: 'none',
         filter: 'natural',
-        activeTab: 'camera',
 
         cells: [createEmptyCell(), createEmptyCell(), createEmptyCell(), createEmptyCell()],
         selectedCell: 0,
 
         stream: null,
         selectedDeviceId: '',
+        facingMode: 'user',
         mirrorCamera: true,
         timerSeconds: 3,
         isSequencing: false,
@@ -610,11 +989,25 @@
         footerCaption: 'STEAM PHÉP BIẾN HÌNH • 11A4 • THPT PHAN CHU TRINH',
         showDate: true,
         doubleStripPrint: true,
+        cleanPreview: false,
+        compareOriginal: false,
+
+        driveScriptUrl: '',
+        autoUploadDrive: false,
+        driveDoubleStrip: true,
+        isUploadingDrive: false,
+
         gallery: [],
         modalPhotoId: null
       };
 
       var el = {
+        btnToggleMobileUI: document.getElementById('btnToggleMobileUI'),
+        mobileToggleIcon: document.getElementById('mobileToggleIcon'),
+        mobileToggleText: document.getElementById('mobileToggleText'),
+        btnOpenDriveModal: document.getElementById('btnOpenDriveModal'),
+        driveHeaderStatus: document.getElementById('driveHeaderStatus'),
+
         canvas: document.getElementById('boothCanvas'),
         webcamVideo: document.getElementById('webcamVideo'),
         countdownOverlay: document.getElementById('countdownOverlay'),
@@ -622,8 +1015,57 @@
         countdownNumber: document.getElementById('countdownNumber'),
         flashOverlay: document.getElementById('flashOverlay'),
         progressBadge: document.getElementById('progressBadge'),
+        btnCleanPreview: document.getElementById('btnCleanPreview'),
         cellSelectorBar: document.getElementById('cellSelectorBar'),
+        postCaptureBanner: document.getElementById('postCaptureBanner'),
+        btnBannerCompare: document.getElementById('btnBannerCompare'),
+        btnBannerOpenStyle: document.getElementById('btnBannerOpenStyle'),
 
+        // Cụm nút chụp ngay góc phải cạnh khung
+        sideCamBtn: document.getElementById('sideCamBtn'),
+        sideCamIcon: document.getElementById('sideCamIcon'),
+        sideCamLabel: document.getElementById('sideCamLabel'),
+        sideTimerBtn: document.getElementById('sideTimerBtn'),
+        sideTimerLabel: document.getElementById('sideTimerLabel'),
+        sideShutterBtn: document.getElementById('sideShutterBtn'),
+        sideShutterInner: document.getElementById('sideShutterInner'),
+        sideShutterIcon: document.getElementById('sideShutterIcon'),
+        sideShutterText: document.getElementById('sideShutterText'),
+        sideModeBtn: document.getElementById('sideModeBtn'),
+        sideModeIcon: document.getElementById('sideModeIcon'),
+        sideModeLabel: document.getElementById('sideModeLabel'),
+        sideDownloadBtn: document.getElementById('sideDownloadBtn'),
+        sideDriveBtn: document.getElementById('sideDriveBtn'),
+
+        // Desktop extras
+        deskDoublePrintWrap: document.getElementById('deskDoublePrintWrap'),
+        chkDoubleStripDesk: document.getElementById('chkDoubleStripDesk'),
+        btnSaveToGallery: document.getElementById('btnSaveToGallery'),
+        btnPushDriveDesk: document.getElementById('btnPushDriveDesk'),
+        btnDownloadPng: document.getElementById('btnDownloadPng'),
+        btnPrintNow: document.getElementById('btnPrintNow'),
+        printImage: document.getElementById('printImage'),
+
+        // Tab 1: Khung
+        themeGrid: document.getElementById('themeGrid'),
+        framePatternGrid: document.getElementById('framePatternGrid'),
+        chkShowDate: document.getElementById('chkShowDate'),
+        footerCaptionInput: document.getElementById('footerCaptionInput'),
+
+        // Tab 2: Nguồn
+        cameraSelect: document.getElementById('cameraSelect'),
+        btnScanCameras: document.getElementById('btnScanCameras'),
+        btnToggleCam: document.getElementById('btnToggleCam'),
+        btnSwitchFacing: document.getElementById('btnSwitchFacing'),
+        btnMirrorCam: document.getElementById('btnMirrorCam'),
+        btnStartSequence: document.getElementById('btnStartSequence'),
+        btnSnapSingleCell: document.getElementById('btnSnapSingleCell'),
+        multiPhotoInput: document.getElementById('multiPhotoInput'),
+        singleCellPhotoInput: document.getElementById('singleCellPhotoInput'),
+        btnPickMultiPhotos: document.getElementById('btnPickMultiPhotos'),
+        btnPickSinglePhoto: document.getElementById('btnPickSinglePhoto'),
+
+        // Tab 3: Chỉnh ô
         selectedCellLabel: document.getElementById('selectedCellLabel'),
         cellZoomLabel: document.getElementById('cellZoomLabel'),
         cellZoomSlider: document.getElementById('cellZoomSlider'),
@@ -633,35 +1075,13 @@
         btnCellCenter: document.getElementById('btnCellCenter'),
         btnCellReset: document.getElementById('btnCellReset'),
         btnCellClear: document.getElementById('btnCellClear'),
-
-        doubleStripPrintOption: document.getElementById('doubleStripPrintOption'),
-        chkDoubleStrip: document.getElementById('chkDoubleStrip'),
-        btnSaveToGallery: document.getElementById('btnSaveToGallery'),
-        btnDownloadPng: document.getElementById('btnDownloadPng'),
-        btnPrintNow: document.getElementById('btnPrintNow'),
-        printImage: document.getElementById('printImage'),
-
-        tabCamera: document.getElementById('tabCamera'),
-        tabUpload: document.getElementById('tabUpload'),
-        cameraPanel: document.getElementById('cameraPanel'),
-        uploadPanel: document.getElementById('uploadPanel'),
-        cameraSelect: document.getElementById('cameraSelect'),
-        btnScanCameras: document.getElementById('btnScanCameras'),
-        btnToggleCam: document.getElementById('btnToggleCam'),
-        btnMirrorCam: document.getElementById('btnMirrorCam'),
-        btnStartSequence: document.getElementById('btnStartSequence'),
-        btnSnapSingleCell: document.getElementById('btnSnapSingleCell'),
-
-        multiPhotoInput: document.getElementById('multiPhotoInput'),
-        singleCellPhotoInput: document.getElementById('singleCellPhotoInput'),
-        btnPickMultiPhotos: document.getElementById('btnPickMultiPhotos'),
-        btnPickSinglePhoto: document.getElementById('btnPickSinglePhoto'),
         btnClearAllCells: document.getElementById('btnClearAllCells'),
 
-        themeGrid: document.getElementById('themeGrid'),
-        chkShowDate: document.getElementById('chkShowDate'),
-        footerCaptionInput: document.getElementById('footerCaptionInput'),
-
+        // Tab 4: Tone màu, Khung nhanh, Họa tiết nhanh & Sticker
+        filterPreviewGrid: document.getElementById('filterPreviewGrid'),
+        btnHoldCompare: document.getElementById('btnHoldCompare'),
+        quickThemeStrip: document.getElementById('quickThemeStrip'),
+        quickPatternStrip: document.getElementById('quickPatternStrip'),
         btnUndoSticker: document.getElementById('btnUndoSticker'),
         btnClearStickers: document.getElementById('btnClearStickers'),
         stickerEditBar: document.getElementById('stickerEditBar'),
@@ -669,25 +1089,49 @@
         btnStickerBigger: document.getElementById('btnStickerBigger'),
         btnStickerRemove: document.getElementById('btnStickerRemove'),
 
+        // Tab 5: Kho ảnh
+        tabGalleryCount: document.getElementById('tabGalleryCount'),
+        btnTabSave: document.getElementById('btnTabSave'),
+        btnTabPushDrive: document.getElementById('btnTabPushDrive'),
+        btnTabDownload: document.getElementById('btnTabDownload'),
+        btnTabPrint: document.getElementById('btnTabPrint'),
+        tabDriveStatusText: document.getElementById('tabDriveStatusText'),
+        btnTabDriveConfig: document.getElementById('btnTabDriveConfig'),
+        tabDoublePrintWrap: document.getElementById('tabDoublePrintWrap'),
+        chkDoubleStripTab: document.getElementById('chkDoubleStripTab'),
         galleryCount: document.getElementById('galleryCount'),
         galleryEmpty: document.getElementById('galleryEmpty'),
         galleryGrid: document.getElementById('galleryGrid'),
         btnClearGallery: document.getElementById('btnClearGallery'),
+
+        // Modals & Toast
         toastContainer: document.getElementById('toastContainer'),
         previewModal: document.getElementById('previewModal'),
         modalImg: document.getElementById('modalImg'),
         modalSubtitle: document.getElementById('modalSubtitle'),
         closeModalBtn: document.getElementById('closeModalBtn'),
+        modalDriveBtn: document.getElementById('modalDriveBtn'),
         modalDownloadBtn: document.getElementById('modalDownloadBtn'),
         modalPrintBtn: document.getElementById('modalPrintBtn'),
-        modalDeleteBtn: document.getElementById('modalDeleteBtn')
+        modalDeleteBtn: document.getElementById('modalDeleteBtn'),
+
+        driveModal: document.getElementById('driveModal'),
+        closeDriveModalBtn: document.getElementById('closeDriveModalBtn'),
+        driveScriptUrlInput: document.getElementById('driveScriptUrlInput'),
+        btnSaveDriveConfig: document.getElementById('btnSaveDriveConfig'),
+        btnTestDriveUpload: document.getElementById('btnTestDriveUpload'),
+        chkAutoUploadDrive: document.getElementById('chkAutoUploadDrive'),
+        chkDriveDoubleStrip: document.getElementById('chkDriveDoubleStrip'),
+        btnCopyAppsScript: document.getElementById('btnCopyAppsScript'),
+        btnCopyShareLink: document.getElementById('btnCopyShareLink'),
+        btnFallbackDownloadOpenDrive: document.getElementById('btnFallbackDownloadOpenDrive')
       };
 
       var ctx = el.canvas.getContext('2d');
       var audioCtx = null;
 
       // =====================================================================
-      // 3. TIỆN ÍCH (AUDIO, TOAST, FLASH, ROUNDRECT, FIT TEXT)
+      // 3. TIỆN ÍCH CƠ BẢN (AUDIO, TOAST, CLIPBOARD, ROUNDRECT)
       // =====================================================================
       function getCurrentLayout() {
         return LAYOUTS[state.layoutId] || LAYOUTS['1x4'];
@@ -698,6 +1142,15 @@
           if (THEMES[i].id === state.themeId) return THEMES[i];
         }
         return THEMES[0];
+      }
+
+      function getFilledCount() {
+        var layout = getCurrentLayout();
+        var filled = 0;
+        for (var i = 0; i < layout.count; i++) {
+          if (state.cells[i].img) filled++;
+        }
+        return filled;
       }
 
       function getAudioContext() {
@@ -760,9 +1213,10 @@
         if (type === 'success') bgClass = 'bg-emerald-600';
         else if (type === 'warning') bgClass = 'bg-amber-600';
         else if (type === 'error') bgClass = 'bg-rose-600';
+        else if (type === 'info') bgClass = 'bg-blue-600';
 
         var toast = document.createElement('div');
-        toast.className = bgClass + ' text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-lg transition-all duration-200 opacity-0 -translate-y-2';
+        toast.className = bgClass + ' text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-lg transition-all duration-200 opacity-0 -translate-y-2 text-center sm:text-left';
         toast.textContent = message;
         el.toastContainer.appendChild(toast);
         requestAnimationFrame(function () {
@@ -773,7 +1227,26 @@
           setTimeout(function () {
             if (toast.parentNode) toast.parentNode.removeChild(toast);
           }, 250);
-        }, 3000);
+        }, 3200);
+      }
+
+      function copyTextSafe(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
       }
 
       function roundRect(c, x, y, w, h, r) {
@@ -798,7 +1271,236 @@
       }
 
       // =====================================================================
-      // 4. VẼ NỀN PASTEL & HỌA TIẾT TỐI GIẢN HÀN QUỐC
+      // 4. GIAO DIỆN MOBILE / MÁY TÍNH & TABS TÙY BIẾN
+      // =====================================================================
+      function applyMobileUIMode(isMobile, announce) {
+        state.mobileMode = !!isMobile;
+        document.body.classList.toggle('mobile-mode', state.mobileMode);
+        if (state.mobileMode) {
+          el.mobileToggleIcon.textContent = '💻';
+          el.mobileToggleText.textContent = 'Bản Máy tính';
+          el.btnToggleMobileUI.className = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition';
+        } else {
+          el.mobileToggleIcon.textContent = '📱';
+          el.mobileToggleText.textContent = 'Giao diện Mobile';
+          el.btnToggleMobileUI.className = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition';
+        }
+        if (announce) {
+          showToast(state.mobileMode ? 'Đã chuyển sang Giao diện Mobile (khóa cố định khung ảnh).' : 'Đã chuyển sang Giao diện Máy tính.', 'info');
+        }
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        var tabs = document.querySelectorAll('.ctrl-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          var isAct = tabs[i].getAttribute('data-tab') === tabName;
+          tabs[i].className = 'ctrl-tab py-2 px-1 rounded-xl text-[10.5px] sm:text-xs font-extrabold ' +
+            (isAct ? 'bg-white text-violet-700 shadow-sm' : 'text-slate-500 hover:text-slate-700');
+        }
+        var panels = document.querySelectorAll('.ctrl-panel');
+        for (var j = 0; j < panels.length; j++) {
+          var match = panels[j].id === ('panel-' + tabName);
+          panels[j].classList.toggle('hidden', !match);
+          panels[j].classList.toggle('flex', match);
+        }
+        if (tabName === 'style') {
+          renderFilterPreviews();
+          renderQuickThemeStrip();
+          renderPatternPreviews();
+        }
+      }
+
+      function syncShutterDockAndControls() {
+        var layout = getCurrentLayout();
+        var count = layout.count;
+
+        // Nút bật/đổi Camera bên phải
+        if (state.stream) {
+          el.sideCamIcon.textContent = '🔄';
+          el.sideCamLabel.textContent = 'Đổi Cam';
+          el.sideCamBtn.className = 'w-11 h-10 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 shadow-sm flex flex-col items-center justify-center text-emerald-700';
+          el.btnToggleCam.textContent = '⏹ Tắt Cam';
+          el.btnToggleCam.className = 'py-2 px-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold';
+        } else {
+          el.sideCamIcon.textContent = '📷';
+          el.sideCamLabel.textContent = 'Bật Cam';
+          el.sideCamBtn.className = 'w-11 h-10 rounded-2xl bg-white/95 hover:bg-slate-50 border border-slate-200 shadow-sm flex flex-col items-center justify-center text-slate-700';
+          el.btnToggleCam.textContent = '▶️ Bật Cam';
+          el.btnToggleCam.className = 'py-2 px-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold';
+        }
+
+        // Hẹn giờ
+        el.sideTimerLabel.textContent = state.timerSeconds + 's';
+        var timerBtns = document.querySelectorAll('.timer-btn');
+        for (var t = 0; t < timerBtns.length; t++) {
+          var val = Number(timerBtns[t].getAttribute('data-timer'));
+          timerBtns[t].className = val === state.timerSeconds
+            ? 'timer-btn px-3 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-bold'
+            : 'timer-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold';
+        }
+
+        // Chế độ chụp liên tiếp / 1 ô
+        if (state.shutterMode === 'sequence') {
+          el.sideModeIcon.textContent = '🎬';
+          el.sideModeLabel.textContent = count + ' tấm';
+        } else {
+          el.sideModeIcon.textContent = '1️⃣';
+          el.sideModeLabel.textContent = 'Ô ' + (state.selectedCell + 1);
+        }
+
+        // Nút chụp tròn lớn bên phải
+        if (state.isSequencing) {
+          el.sideShutterInner.className = 'shutter-fab-inner bg-rose-600 text-white';
+          el.sideShutterIcon.textContent = '⏹';
+          el.sideShutterText.textContent = 'Dừng';
+          el.btnStartSequence.textContent = '⏹ Dừng chụp';
+          el.btnStartSequence.className = 'py-2.5 px-3 rounded-xl bg-rose-600 text-white text-xs font-extrabold';
+        } else {
+          el.sideShutterInner.className = 'shutter-fab-inner bg-white text-violet-700';
+          el.sideShutterIcon.textContent = '📸';
+          el.sideShutterText.textContent = state.shutterMode === 'sequence' ? ('Chụp ' + count) : ('Ô ' + (state.selectedCell + 1));
+          el.btnStartSequence.textContent = '🎬 Chụp ' + count + ' tấm';
+          el.btnStartSequence.className = 'py-2.5 px-3 rounded-xl bg-gradient-to-r from-rose-500 via-violet-600 to-indigo-600 text-white text-xs font-extrabold';
+        }
+
+        el.btnSnapSingleCell.textContent = '📸 Chụp Ô ' + (state.selectedCell + 1);
+      }
+
+      // =====================================================================
+      // 5. KẾT NỐI & ĐẨY ẢNH LÊN GOOGLE DRIVE ĐỂ IN
+      // =====================================================================
+      function getAppsScriptCode() {
+        return [
+          'function doPost(e) {',
+          '  try {',
+          '    var data = JSON.parse(e.postData.contents);',
+          '    var folder = DriveApp.getFolderById("' + DRIVE_FOLDER_ID + '");',
+          '    var bytes = Utilities.base64Decode(data.base64);',
+          '    var fileName = data.fileName || ("Photobooth_11A4_" + Date.now() + ".png");',
+          '    var blob = Utilities.newBlob(bytes, "image/png", fileName);',
+          '    var file = folder.createFile(blob);',
+          '    return ContentService',
+          '      .createTextOutput(JSON.stringify({ ok: true, id: file.getId(), url: file.getUrl() }))',
+          '      .setMimeType(ContentService.MimeType.JSON);',
+          '  } catch (err) {',
+          '    return ContentService',
+          '      .createTextOutput(JSON.stringify({ ok: false, error: err.toString() }))',
+          '      .setMimeType(ContentService.MimeType.JSON);',
+          '  }',
+          '}'
+        ].join('\n');
+      }
+
+      function syncDriveStatusUI() {
+        var connected = !!(state.driveScriptUrl && state.driveScriptUrl.indexOf('script.google.com') !== -1);
+        el.driveScriptUrlInput.value = state.driveScriptUrl || '';
+        el.chkAutoUploadDrive.checked = !!state.autoUploadDrive;
+        el.chkDriveDoubleStrip.checked = !!state.driveDoubleStrip;
+
+        if (connected) {
+          el.driveHeaderStatus.textContent = 'Drive ✓';
+          el.btnOpenDriveModal.className = 'px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-700 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition';
+          el.tabDriveStatusText.textContent = '☁️ Google Drive In Ảnh (Đã kết nối sẵn sàng ✓)';
+        } else {
+          el.driveHeaderStatus.textContent = 'Drive';
+          el.btnOpenDriveModal.className = 'px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition';
+          el.tabDriveStatusText.textContent = '☁️ Google Drive In Ảnh (Chưa gắn link Apps Script)';
+        }
+      }
+
+      function saveDriveConfig() {
+        state.driveScriptUrl = (el.driveScriptUrlInput.value || '').trim();
+        state.autoUploadDrive = el.chkAutoUploadDrive.checked;
+        state.driveDoubleStrip = el.chkDriveDoubleStrip.checked;
+        try {
+          localStorage.setItem(STORAGE_KEY_DRIVE, JSON.stringify({
+            scriptUrl: state.driveScriptUrl,
+            autoUpload: state.autoUploadDrive,
+            doubleStrip: state.driveDoubleStrip
+          }));
+        } catch (e) {}
+        syncDriveStatusUI();
+      }
+
+      function loadDriveConfig() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY_DRIVE);
+          if (raw) {
+            var cfg = JSON.parse(raw);
+            if (cfg.scriptUrl) state.driveScriptUrl = cfg.scriptUrl;
+            if (typeof cfg.autoUpload === 'boolean') state.autoUploadDrive = cfg.autoUpload;
+            if (typeof cfg.doubleStrip === 'boolean') state.driveDoubleStrip = cfg.doubleStrip;
+          }
+        } catch (e) {}
+
+        // Đọc tham số ?script=... từ link chia sẻ cho học sinh
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var urlScript = params.get('script');
+          if (urlScript && urlScript.indexOf('script.google.com') !== -1) {
+            state.driveScriptUrl = urlScript.trim();
+            if (params.get('auto') === '1') state.autoUploadDrive = true;
+            try {
+              localStorage.setItem(STORAGE_KEY_DRIVE, JSON.stringify({
+                scriptUrl: state.driveScriptUrl,
+                autoUpload: state.autoUploadDrive,
+                doubleStrip: state.driveDoubleStrip
+              }));
+            } catch (e2) {}
+          }
+        } catch (e3) {}
+
+        syncDriveStatusUI();
+      }
+
+      async function uploadImageToDrive(singleDataUrl, fileName, layoutId) {
+        if (state.isUploadingDrive) {
+          showToast('Đang gửi ảnh lên Drive, vui lòng đợi vài giây...', 'info');
+          return;
+        }
+
+        if (!state.driveScriptUrl || state.driveScriptUrl.indexOf('script.google.com') === -1) {
+          el.driveModal.classList.remove('hidden');
+          showToast('Hãy dán link Google Apps Script (30 giây) để đẩy ảnh tự động vào Drive!', 'warning');
+          return;
+        }
+
+        state.isUploadingDrive = true;
+        showToast('☁️ Đang đẩy ảnh lên thư mục Google Drive...', 'info');
+
+        try {
+          var layout = LAYOUTS[layoutId] || getCurrentLayout();
+          var uploadUrl = singleDataUrl;
+          var finalName = fileName;
+
+          if (layout.canDoublePrint && state.driveDoubleStrip) {
+            uploadUrl = await buildDoubleStripPrintUrl(singleDataUrl);
+            finalName = fileName.replace('.png', '_In2Dai.png');
+          }
+
+          var base64 = uploadUrl.split(',')[1];
+          await fetch(state.driveScriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              folderId: DRIVE_FOLDER_ID,
+              fileName: finalName,
+              base64: base64
+            })
+          });
+
+          showToast('✅ Đã đẩy "' + finalName + '" vào Google Drive của thầy để in!', 'success');
+        } catch (err) {
+          showToast('Lỗi kết nối Drive. Hãy kiểm tra lại link Apps Script hoặc tải ảnh thủ công.', 'error');
+        } finally {
+          state.isUploadingDrive = false;
+        }
+      }
+
+      // =====================================================================
+      // 6. VẼ NỀN PASTEL & HỌA TIẾT TỐI GIẢN HÀN QUỐC
       // =====================================================================
       function drawBackgroundPattern(c, w, h, theme) {
         if (state.pattern === 'none') return;
@@ -884,34 +1586,406 @@
         c.restore();
       }
 
+      // Họa tiết tinh tế cho 4 chủ đề Lễ hội Đà Lạt
+      function drawFestivalCarnival(c, w, h, fTop, theme) {
+        c.save();
+        // Dây cờ tam giác pastel mảnh uốn nhẹ ở mép trên
+        c.strokeStyle = 'rgba(217, 107, 82, 0.45)';
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.moveTo(24, 20);
+        c.quadraticCurveTo(w / 2, 34, w - 24, 20);
+        c.stroke();
+
+        var flagColors = ['rgba(244, 143, 122, 0.34)', 'rgba(250, 204, 107, 0.38)', 'rgba(110, 207, 178, 0.34)', 'rgba(167, 139, 250, 0.30)'];
+        var flagCount = Math.max(7, Math.floor(w / 62));
+        for (var i = 1; i < flagCount; i++) {
+          var t = i / flagCount;
+          var fx = 24 + (w - 48) * t;
+          var fy = 20 + Math.sin(t * Math.PI) * 7;
+          c.fillStyle = flagColors[i % flagColors.length];
+          c.strokeStyle = 'rgba(217, 107, 82, 0.32)';
+          c.lineWidth = 0.9;
+          c.beginPath();
+          c.moveTo(fx - 6.5, fy);
+          c.lineTo(fx + 6.5, fy);
+          c.lineTo(fx, fy + 10.5);
+          c.closePath();
+          c.fill();
+          c.stroke();
+        }
+
+        // Vài hạt confetti pastel rất mảnh ở 2 góc dưới
+        var confetti = [
+          [42, fTop + 34, '#F59E8B', 3.2], [72, fTop + 20, '#F5C469', 2.6], [96, fTop + 44, '#6ECFB2', 2.8],
+          [w - 44, fTop + 36, '#A78BFA', 3.0], [w - 76, fTop + 22, '#F59E8B', 2.6], [w - 98, fTop + 46, '#F5C469', 2.8]
+        ];
+        for (var ci = 0; ci < confetti.length; ci++) {
+          c.fillStyle = confetti[ci][2];
+          c.globalAlpha = 0.45;
+          c.beginPath();
+          c.arc(confetti[ci][0], confetti[ci][1], confetti[ci][3], 0, Math.PI * 2);
+          c.fill();
+        }
+        c.globalAlpha = 1;
+
+        // Góc dưới trái: Mặt nạ Carnival tối giản nét mảnh
+        c.save();
+        c.translate(64, h - 54);
+        c.strokeStyle = theme.accent;
+        c.fillStyle = 'rgba(244, 143, 122, 0.16)';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(-22, -4);
+        c.quadraticCurveTo(-12, -14, 0, -6);
+        c.quadraticCurveTo(12, -14, 22, -4);
+        c.quadraticCurveTo(18, 12, 0, 7);
+        c.quadraticCurveTo(-18, 12, -22, -4);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        // Hai ô mắt mảnh
+        c.fillStyle = theme.bg;
+        c.beginPath();
+        c.ellipse(-8.5, -1, 4.5, 2.6, -0.15, 0, Math.PI * 2);
+        c.ellipse(8.5, -1, 4.5, 2.6, 0.15, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        // Nét lông vũ mảnh phía trên
+        c.beginPath();
+        c.moveTo(-16, -9);
+        c.quadraticCurveTo(-22, -22, -10, -24);
+        c.moveTo(-13, -10);
+        c.quadraticCurveTo(-15, -20, -4, -20);
+        c.stroke();
+        c.restore();
+
+        // Góc dưới phải: Chùm bóng bay pastel + 2 mũi tên tịnh tiến mảnh
+        c.save();
+        c.translate(w - 64, h - 54);
+        c.strokeStyle = theme.accent;
+        c.lineWidth = 1.25;
+        var balloons = [[-10, -8, 'rgba(244, 143, 122, 0.24)'], [8, -12, 'rgba(110, 207, 178, 0.25)'], [1, 2, 'rgba(250, 204, 107, 0.28)']];
+        for (var b = 0; b < balloons.length; b++) {
+          c.fillStyle = balloons[b][2];
+          c.beginPath();
+          c.ellipse(balloons[b][0], balloons[b][1], 8.5, 10.5, 0, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.beginPath();
+          c.moveTo(balloons[b][0], balloons[b][1] + 10.5);
+          c.quadraticCurveTo(balloons[b][0] - 2, balloons[b][1] + 19, 0, 22);
+          c.stroke();
+        }
+        c.restore();
+        c.restore();
+      }
+
+      function drawFestivalJazz(c, w, h, fTop, theme) {
+        c.save();
+        // Đèn dây bokeh vàng ấm dịu ở 2 góc trên
+        c.strokeStyle = 'rgba(104, 82, 163, 0.28)';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(22, 24);
+        c.quadraticCurveTo(100, 44, 175, 22);
+        c.moveTo(w - 22, 24);
+        c.quadraticCurveTo(w - 100, 44, w - 175, 22);
+        c.stroke();
+
+        var bulbs = [[48, 30], [88, 35], [130, 31], [w - 48, 30], [w - 88, 35], [w - 130, 31]];
+        for (var bi = 0; bi < bulbs.length; bi++) {
+          c.fillStyle = 'rgba(245, 198, 102, 0.45)';
+          c.beginPath();
+          c.arc(bulbs[bi][0], bulbs[bi][1], 5.5, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = 'rgba(255, 238, 175, 0.9)';
+          c.beginPath();
+          c.arc(bulbs[bi][0], bulbs[bi][1], 2.5, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // Khuông nhạc lượn sóng rất mảnh ngang phần chân khung
+        c.strokeStyle = 'rgba(104, 82, 163, 0.16)';
+        c.lineWidth = 0.9;
+        for (var line = 0; line < 3; line++) {
+          var ly = fTop + 22 + line * 5;
+          c.beginPath();
+          c.moveTo(40, ly);
+          c.bezierCurveTo(w * 0.3, ly - 10, w * 0.7, ly + 10, w - 40, ly);
+          c.stroke();
+        }
+
+        // Đường trục đối xứng d nét đứt mảnh ở chính giữa thanh phân cách
+        c.strokeStyle = 'rgba(104, 82, 163, 0.42)';
+        c.lineWidth = 1.2;
+        c.setLineDash([4, 4]);
+        c.beginPath();
+        c.moveTo(w / 2, fTop + 12);
+        c.lineTo(w / 2, fTop + 44);
+        c.stroke();
+        c.setLineDash([]);
+
+        // Góc dưới trái: Kèn Saxophone vẽ nét mảnh thanh lịch
+        c.save();
+        c.translate(60, h - 54);
+        c.strokeStyle = theme.accent;
+        c.fillStyle = 'rgba(245, 198, 102, 0.28)';
+        c.lineWidth = 1.45;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(-12, -20);
+        c.quadraticCurveTo(-4, -22, -2, -12);
+        c.lineTo(2, 12);
+        c.quadraticCurveTo(4, 20, 12, 18);
+        c.quadraticCurveTo(18, 16, 17, 6);
+        c.stroke();
+        // Loa kèn mềm mại
+        c.beginPath();
+        c.ellipse(17, 3, 7, 3.8, -0.35, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        // Nốt nhạc nhỏ bay lên
+        c.fillStyle = theme.accent;
+        c.font = '600 15px Inter, sans-serif';
+        c.fillText('♪', 22, -12);
+        c.restore();
+
+        // Góc dưới phải: Đĩa than Jazz tối giản + nốt nhạc đối xứng
+        c.save();
+        c.translate(w - 60, h - 54);
+        c.strokeStyle = theme.accent;
+        c.fillStyle = 'rgba(104, 82, 163, 0.14)';
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.arc(0, 0, 17, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.beginPath();
+        c.arc(0, 0, 11, 0, Math.PI * 2);
+        c.stroke();
+        c.fillStyle = 'rgba(245, 198, 102, 0.55)';
+        c.beginPath();
+        c.arc(0, 0, 5, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.fillStyle = theme.accent;
+        c.font = '600 16px Inter, sans-serif';
+        c.fillText('♫', -24, -12);
+        c.restore();
+        c.restore();
+      }
+
+      function drawFestivalBrocade(c, w, h, fTop, theme) {
+        c.save();
+        // Dải họa tiết hình thoi thổ cẩm siêu mảnh ở mép trên & thanh chia chân khung
+        var drawBrocadeBand = function (yPos, xStart, xEnd, step) {
+          c.strokeStyle = 'rgba(168, 75, 50, 0.34)';
+          c.lineWidth = 1.05;
+          c.beginPath();
+          c.moveTo(xStart, yPos - 5);
+          c.lineTo(xEnd, yPos - 5);
+          c.moveTo(xStart, yPos + 5);
+          c.lineTo(xEnd, yPos + 5);
+          c.stroke();
+          for (var rx = xStart + step / 2; rx < xEnd - 6; rx += step) {
+            c.fillStyle = (Math.round(rx / step) % 2 === 0) ? 'rgba(168, 75, 50, 0.22)' : 'rgba(212, 154, 62, 0.25)';
+            c.beginPath();
+            c.moveTo(rx, yPos - 4.2);
+            c.lineTo(rx + 4.8, yPos);
+            c.lineTo(rx, yPos + 4.2);
+            c.lineTo(rx - 4.8, yPos);
+            c.closePath();
+            c.fill();
+            c.stroke();
+          }
+        };
+        drawBrocadeBand(23, 36, w - 36, 20);
+        drawBrocadeBand(fTop + 26, 48, w - 48, 22);
+
+        // Ngôi sao mặt trời Tây Nguyên 8 cánh mảnh + cung phép quay ở 2 góc dưới
+        var drawSunMedallion = function (cx, cy, rOuter, rInner) {
+          c.save();
+          c.translate(cx, cy);
+          c.strokeStyle = theme.accent;
+          c.fillStyle = 'rgba(224, 168, 86, 0.22)';
+          c.lineWidth = 1.25;
+          c.beginPath();
+          for (var k = 0; k < 16; k++) {
+            var rr = k % 2 === 0 ? rOuter : rInner;
+            var ang = (k * Math.PI) / 8;
+            if (k === 0) c.moveTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
+            else c.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
+          }
+          c.closePath();
+          c.fill();
+          c.stroke();
+
+          c.beginPath();
+          c.arc(0, 0, rInner * 0.62, 0, Math.PI * 2);
+          c.stroke();
+
+          // Cung tròn nét đứt mảnh gợi ý Phép Quay
+          c.strokeStyle = 'rgba(168, 75, 50, 0.45)';
+          c.setLineDash([3, 3]);
+          c.beginPath();
+          c.arc(0, 0, rOuter + 5, -Math.PI * 0.75, Math.PI * 0.25);
+          c.stroke();
+          c.setLineDash([]);
+          c.restore();
+        };
+
+        drawSunMedallion(60, h - 54, 17, 7.5);
+        drawSunMedallion(w - 60, h - 54, 17, 7.5);
+        c.restore();
+      }
+
+      function drawFestivalTeaCoffee(c, w, h, fTop, theme) {
+        c.save();
+        // Nhánh lá trà mảnh 2 góc trên
+        var drawTeaSprig = function (cx, cy, flip) {
+          c.save();
+          c.translate(cx, cy);
+          c.scale(flip, 1);
+          c.strokeStyle = theme.accent;
+          c.fillStyle = 'rgba(134, 184, 114, 0.24)';
+          c.lineWidth = 1.2;
+          c.beginPath();
+          c.moveTo(-16, 4);
+          c.quadraticCurveTo(0, 0, 14, -6);
+          c.stroke();
+          c.beginPath();
+          c.ellipse(-6, -2, 8.5, 4, -0.55, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.beginPath();
+          c.ellipse(6, -1, 8, 3.8, 0.45, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.restore();
+        };
+        drawTeaSprig(58, 40, 1);
+        drawTeaSprig(w - 58, 40, -1);
+
+        // Chấm tâm đối xứng O nhỏ xinh trên thanh phân cách
+        c.fillStyle = theme.accent;
+        c.beginPath();
+        c.arc(w / 2, fTop + 30, 3.2, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = 'rgba(78, 122, 69, 0.45)';
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.arc(w / 2, fTop + 30, 7.5, 0, Math.PI * 2);
+        c.stroke();
+
+        // Góc dưới trái: Tách trà / cà phê nét mảnh + làn khói nhẹ & hạt cà phê
+        c.save();
+        c.translate(62, h - 50);
+        c.strokeStyle = '#7C5438';
+        c.fillStyle = 'rgba(196, 148, 108, 0.20)';
+        c.lineWidth = 1.35;
+        c.beginPath();
+        c.moveTo(-14, -6);
+        c.lineTo(12, -6);
+        c.quadraticCurveTo(12, 12, -1, 12);
+        c.quadraticCurveTo(-14, 12, -14, -6);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        // Quai tách
+        c.beginPath();
+        c.arc(12, 1, 5.2, -Math.PI / 2, Math.PI / 2);
+        c.stroke();
+        // Đĩa lót
+        c.beginPath();
+        c.moveTo(-18, 14);
+        c.lineTo(16, 14);
+        c.stroke();
+        // Khói nhẹ
+        c.strokeStyle = 'rgba(124, 84, 56, 0.5)';
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.moveTo(-4, -10);
+        c.quadraticCurveTo(-7, -15, -3, -20);
+        c.moveTo(3, -10);
+        c.quadraticCurveTo(0, -15, 4, -20);
+        c.stroke();
+        // Hạt cà phê nhỏ bên cạnh
+        c.fillStyle = 'rgba(124, 84, 56, 0.25)';
+        c.strokeStyle = '#7C5438';
+        c.beginPath();
+        c.ellipse(-20, 8, 4.5, 3, -0.5, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.restore();
+
+        // Góc dưới phải: Bông Atisô Đà Lạt & quả dâu tây nét mảnh
+        c.save();
+        c.translate(w - 62, h - 52);
+        c.strokeStyle = theme.accent;
+        c.fillStyle = 'rgba(134, 184, 114, 0.24)';
+        c.lineWidth = 1.25;
+        // Cánh hoa Atisô xếp lớp mềm mại
+        var petals = [[-9, 3, -0.45], [9, 3, 0.45], [-5, -3, -0.25], [5, -3, 0.25], [0, -6, 0]];
+        for (var p = 0; p < petals.length; p++) {
+          c.save();
+          c.translate(petals[p][0], petals[p][1]);
+          c.rotate(petals[p][2]);
+          c.beginPath();
+          c.ellipse(0, 0, 5.5, 9.5, 0, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.restore();
+        }
+        // Quả dâu tây nhỏ pastel hồng bên cạnh
+        c.translate(18, 8);
+        c.fillStyle = 'rgba(244, 114, 142, 0.28)';
+        c.strokeStyle = '#C95A74';
+        c.beginPath();
+        c.moveTo(0, -6);
+        c.quadraticCurveTo(7, -5, 5, 3);
+        c.quadraticCurveTo(0, 9, 0, 9);
+        c.quadraticCurveTo(0, 9, -5, 3);
+        c.quadraticCurveTo(-7, -5, 0, -6);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.restore();
+        c.restore();
+      }
+
       function drawThemeDecorations(c, layout, theme) {
         var w = layout.w;
         var h = layout.h;
         var fTop = layout.footerTop;
         c.save();
 
-        // Viền mảnh thanh lịch quanh khung
         var inset = 16;
         c.strokeStyle = theme.border;
         c.lineWidth = 2;
         roundRect(c, inset, inset, w - inset * 2, h - inset * 2, 16);
         c.stroke();
 
-        // Dòng chữ nhỏ tinh tế phía trên cùng
         c.fillStyle = theme.textSub;
         c.font = '700 13.5px Inter, -apple-system, sans-serif';
         c.textAlign = 'center';
         c.textBaseline = 'middle';
         c.fillText('FESTIVAL HOA ĐÀ LẠT 2026  •  LỚP 11A4', w / 2, 40);
 
-        // Họa tiết mảnh nhẹ nhàng ở góc theo từng chủ đề
         if (theme.id === 'dalat_cream') {
           drawMinimalHydrangea(c, 58, 40, 0.72, '#8F7A9E', 'rgba(196, 181, 253, 0.32)');
           drawMinimalFlower(c, w - 58, 40, 13, '#C28D38', 'rgba(253, 224, 71, 0.35)');
           drawMinimalFlower(c, 56, h - 56, 14, '#C28D38', 'rgba(253, 224, 71, 0.32)');
           drawMinimalHydrangea(c, w - 58, h - 56, 0.85, '#8F7A9E', 'rgba(196, 181, 253, 0.3)');
+        } else if (theme.id === 'fest_carnival') {
+          drawFestivalCarnival(c, w, h, fTop, theme);
+        } else if (theme.id === 'fest_jazz') {
+          drawFestivalJazz(c, w, h, fTop, theme);
+        } else if (theme.id === 'fest_brocade') {
+          drawFestivalBrocade(c, w, h, fTop, theme);
+        } else if (theme.id === 'fest_teacoffee') {
+          drawFestivalTeaCoffee(c, w, h, fTop, theme);
         } else if (theme.id === 'to1_mint') {
-          // Dây cờ mảnh Carnival & mũi tên vector Phép Tịnh Tiến
           c.strokeStyle = theme.accent;
           c.lineWidth = 1.2;
           c.beginPath();
@@ -930,7 +2004,6 @@
             c.closePath();
             c.fill();
           }
-          // Hai mũi tên song song ở góc dưới
           c.strokeStyle = theme.accent;
           c.fillStyle = theme.accent;
           c.lineWidth = 1.6;
@@ -950,7 +2023,6 @@
           drawVec(60, h - 42, 96, h - 52);
           drawMinimalFlower(c, w - 56, h - 54, 13, theme.accent, 'rgba(153, 213, 185, 0.35)');
         } else if (theme.id === 'to2_lavender') {
-          // Nốt nhạc Jazz & đường trục đối xứng nét đứt nhẹ
           c.fillStyle = theme.accent;
           c.font = '600 20px Inter, sans-serif';
           c.fillText('♪', 54, 40);
@@ -967,7 +2039,6 @@
           c.stroke();
           c.setLineDash([]);
         } else if (theme.id === 'to3_peach') {
-          // Họa tiết hình thoi thổ cẩm mảnh ở mép trên & cung quay góc dưới
           c.strokeStyle = theme.accent;
           c.lineWidth = 1.2;
           for (var rx = 44; rx < w - 40; rx += 28) {
@@ -979,7 +2050,6 @@
             c.closePath();
             c.stroke();
           }
-          // Ngôi sao 8 cánh mảnh góc dưới trái/phải
           var drawStar = function (sx, sy, rOut, rIn) {
             c.save();
             c.translate(sx, sy);
@@ -1001,7 +2071,6 @@
           drawStar(58, h - 56, 17, 7);
           drawStar(w - 58, h - 56, 17, 7);
         } else if (theme.id === 'to4_matcha') {
-          // Nhánh lá trà đối xứng tâm
           var drawLeafPair = function (lx, ly, flip) {
             c.save();
             c.translate(lx, ly);
@@ -1028,7 +2097,6 @@
           drawLeafPair(58, h - 56, 1);
           drawLeafPair(w - 58, h - 56, -1);
         } else if (theme.id === 'classic_film') {
-          // Lỗ phim 35mm cổ điển hai bên mép
           c.fillStyle = 'rgba(255, 255, 255, 0.15)';
           for (var fy2 = 28; fy2 < h - 28; fy2 += 44) {
             roundRect(c, 7, fy2, 11, 20, 3);
@@ -1038,9 +2106,7 @@
           }
         }
 
-        // ===================================================================
-        // CHÂN KHUNG TỐI GIẢN HÀN QUỐC (GỌN ĐẸP, THOÁNG MẮT)
-        // ===================================================================
+        // Chân khung tối giản
         c.strokeStyle = theme.border;
         c.lineWidth = 1.4;
         c.beginPath();
@@ -1075,14 +2141,169 @@
       }
 
       // =====================================================================
-      // 5. VẼ KHUNG PHOTOBOOTH (XEM TRƯỚC & XUẤT ẢNH SẠCH)
+      // 7. VẼ KHUNG PHOTOBOOTH & BẢNG XEM TRƯỚC TONE MÀU / HỌA TIẾT
       // =====================================================================
-      function getFilterCSS() {
-        if (state.filter === 'korean') return 'brightness(1.09) contrast(0.95) saturate(1.08)';
-        if (state.filter === 'dalat') return 'sepia(0.18) saturate(1.2) contrast(1.04) brightness(1.04)';
-        if (state.filter === 'vintage') return 'contrast(1.12) saturate(0.84) sepia(0.28) brightness(0.97)';
-        if (state.filter === 'bw') return 'grayscale(1) contrast(1.18) brightness(1.02)';
+      function getFilterCSS(filterId) {
+        if (state.compareOriginal && !filterId) return 'none';
+        var id = filterId || state.filter;
+        for (var i = 0; i < FILTERS.length; i++) {
+          if (FILTERS[i].id === id) return FILTERS[i].css;
+        }
         return 'none';
+      }
+
+      function syncCleanPreviewUI() {
+        if (state.cleanPreview) {
+          el.btnCleanPreview.textContent = '✨ Đang xem sạch';
+          el.btnCleanPreview.className = 'px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-extrabold bg-emerald-100 text-emerald-700 border border-emerald-300 transition';
+        } else {
+          el.btnCleanPreview.textContent = '👁️ Xem sạch';
+          el.btnCleanPreview.className = 'px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition';
+        }
+      }
+
+      function getSamplePreviewThumbUrl() {
+        var layout = getCurrentLayout();
+        var sampleImg = null;
+        if (state.cells[state.selectedCell] && state.cells[state.selectedCell].img) {
+          sampleImg = state.cells[state.selectedCell].img;
+        } else {
+          for (var i = 0; i < layout.count; i++) {
+            if (state.cells[i].img) {
+              sampleImg = state.cells[i].img;
+              break;
+            }
+          }
+        }
+
+        var c = document.createElement('canvas');
+        c.width = 140;
+        c.height = 104;
+        var tctx = c.getContext('2d');
+
+        if (sampleImg) {
+          var iw = sampleImg.naturalWidth || sampleImg.width;
+          var ih = sampleImg.naturalHeight || sampleImg.height;
+          var sc = Math.max(c.width / iw, c.height / ih);
+          var dw = iw * sc;
+          var dh = ih * sc;
+          tctx.drawImage(sampleImg, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+        } else {
+          var grad = tctx.createLinearGradient(0, 0, c.width, c.height);
+          grad.addColorStop(0, '#fbcfe8');
+          grad.addColorStop(0.5, '#ddd6fe');
+          grad.addColorStop(1, '#bbf7d0');
+          tctx.fillStyle = grad;
+          tctx.fillRect(0, 0, c.width, c.height);
+          tctx.fillStyle = 'rgba(255,255,255,0.65)';
+          tctx.beginPath();
+          tctx.arc(105, 28, 16, 0, Math.PI * 2);
+          tctx.fill();
+          tctx.fillStyle = 'rgba(109, 75, 179, 0.35)';
+          tctx.beginPath();
+          tctx.moveTo(0, 104);
+          tctx.quadraticCurveTo(38, 56, 86, 82);
+          tctx.quadraticCurveTo(114, 62, 140, 86);
+          tctx.lineTo(140, 104);
+          tctx.closePath();
+          tctx.fill();
+        }
+        return c.toDataURL('image/jpeg', 0.85);
+      }
+
+      function renderFilterPreviews() {
+        if (!el.filterPreviewGrid) return;
+        var thumbUrl = getSamplePreviewThumbUrl();
+        el.filterPreviewGrid.innerHTML = '';
+
+        for (var i = 0; i < FILTERS.length; i++) {
+          (function (flt) {
+            var isAct = state.filter === flt.id;
+            var btn = document.createElement('button');
+            btn.className = 'tone-card p-1.5 rounded-2xl border-2 flex flex-col items-center gap-1 text-center ' +
+              (isAct ? 'border-violet-600 bg-violet-50 shadow-sm' : 'border-slate-200 bg-white hover:border-violet-300');
+            btn.innerHTML =
+              '<div class="w-full h-14 rounded-xl overflow-hidden bg-slate-100 relative">' +
+                '<img src="' + thumbUrl + '" alt="' + flt.name + '" class="w-full h-full object-cover" style="filter:' + flt.css + '" />' +
+                (isAct ? '<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-violet-600 text-white text-[9px] font-black flex items-center justify-center">✓</span>' : '') +
+              '</div>' +
+              '<span class="text-[10.5px] font-extrabold truncate w-full ' + (isAct ? 'text-violet-700' : 'text-slate-700') + '">' + flt.name + '</span>';
+
+            btn.addEventListener('click', function () {
+              state.filter = flt.id;
+              state.compareOriginal = false;
+              renderFilterPreviews();
+            });
+            el.filterPreviewGrid.appendChild(btn);
+          })(FILTERS[i]);
+        }
+      }
+
+      function getPatternSwatchStyle(patternId, theme) {
+        var bg = theme.bg;
+        var col = theme.accent;
+        if (patternId === 'dots') {
+          return 'background-color:' + bg + ';background-image:radial-gradient(' + col + ' 1.5px, transparent 1.5px);background-size:10px 10px;';
+        }
+        if (patternId === 'stripes') {
+          return 'background-color:' + bg + ';background-image:repeating-linear-gradient(90deg, transparent, transparent 7px, ' + theme.border + ' 7px, ' + theme.border + ' 8.5px);';
+        }
+        if (patternId === 'geometric') {
+          return 'background-color:' + bg + ';background-image:linear-gradient(45deg, ' + theme.patternColor + ' 25%, transparent 25%), linear-gradient(-45deg, ' + theme.patternColor + ' 25%, transparent 25%), linear-gradient(45deg, transparent 75%, ' + theme.patternColor + ' 75%), linear-gradient(-45deg, transparent 75%, ' + theme.patternColor + ' 75%);background-size:14px 14px;background-position:0 0, 0 7px, 7px -7px, -7px 0;';
+        }
+        return 'background-color:' + bg + ';';
+      }
+
+      function renderPatternPreviews() {
+        var theme = getCurrentTheme();
+        var targets = [el.framePatternGrid, el.quickPatternStrip];
+
+        for (var t = 0; t < targets.length; t++) {
+          var container = targets[t];
+          if (!container) continue;
+          container.innerHTML = '';
+
+          for (var i = 0; i < PATTERNS.length; i++) {
+            (function (pat) {
+              var isAct = state.pattern === pat.id;
+              var btn = document.createElement('button');
+              btn.className = 'tone-card p-1.5 rounded-xl border-2 flex flex-col items-center gap-1 ' +
+                (isAct ? 'border-violet-600 bg-violet-50' : 'border-slate-200 bg-white hover:border-violet-300');
+              btn.innerHTML =
+                '<div class="pattern-swatch" style="' + getPatternSwatchStyle(pat.id, theme) + '"></div>' +
+                '<span class="text-[10px] font-extrabold ' + (isAct ? 'text-violet-700' : 'text-slate-600') + '">' + pat.name + '</span>';
+
+              btn.addEventListener('click', function () {
+                state.pattern = pat.id;
+                renderPatternPreviews();
+              });
+              container.appendChild(btn);
+            })(PATTERNS[i]);
+          }
+        }
+      }
+
+      function renderQuickThemeStrip() {
+        if (!el.quickThemeStrip) return;
+        el.quickThemeStrip.innerHTML = '';
+        for (var i = 0; i < THEMES.length; i++) {
+          (function (t) {
+            var isAct = state.themeId === t.id;
+            var btn = document.createElement('button');
+            btn.className = 'tone-card shrink-0 px-2.5 py-1.5 rounded-xl border-2 flex items-center gap-1.5 ' +
+              (isAct ? 'border-violet-600 bg-violet-50' : 'border-slate-200 bg-white hover:border-violet-300');
+            btn.innerHTML =
+              '<span class="w-5 h-5 rounded-md border border-slate-900/15 shrink-0" style="background:' + t.swatch + '"></span>' +
+              '<span class="text-[10.5px] font-extrabold text-slate-800 whitespace-nowrap">' + t.name + '</span>';
+            btn.addEventListener('click', function () {
+              state.themeId = t.id;
+              renderThemeGrid();
+              renderQuickThemeStrip();
+              renderPatternPreviews();
+            });
+            el.quickThemeStrip.appendChild(btn);
+          })(THEMES[i]);
+        }
       }
 
       function drawSingleCellContent(c, cellRect, cellData, idx, isExport) {
@@ -1093,7 +2314,6 @@
         var theme = getCurrentTheme();
         var isDark = theme.id === 'classic_film';
         var showLiveCam = !isExport &&
-          state.activeTab === 'camera' &&
           state.stream &&
           el.webcamVideo.readyState >= 2 &&
           idx === state.selectedCell &&
@@ -1156,23 +2376,18 @@
             c.fillText('Ô ' + (idx + 1), midX, midY - 12);
 
             c.font = '600 14px Inter, sans-serif';
-            var hint = state.activeTab === 'camera'
-              ? 'Bật Camera hoặc bấm Chụp'
-              : 'Bấm chọn ảnh để ghép vào ô';
-            c.fillText(hint, midX, midY + 20);
+            c.fillText('Bấm nút 📸 bên phải để chụp', midX, midY + 20);
           }
         }
         c.restore();
 
-        // Viền mảnh quanh ô ảnh
         c.save();
         roundRect(c, cellRect.x, cellRect.y, cellRect.w, cellRect.h, cellRect.r);
         c.strokeStyle = theme.border;
         c.lineWidth = 2;
         c.stroke();
 
-        // Viền nổi bật ô đang chọn (chỉ hiện khi xem trước)
-        if (!isExport && idx === state.selectedCell) {
+        if (!isExport && !state.cleanPreview && idx === state.selectedCell) {
           c.strokeStyle = '#7C3AED';
           c.lineWidth = 5;
           c.setLineDash([10, 6]);
@@ -1204,7 +2419,7 @@
           c.fillStyle = st.color || getCurrentTheme().accent;
           c.fillText(st.text, st.x, st.y);
 
-          if (!isExport && i === state.selectedStickerIdx) {
+          if (!isExport && !state.cleanPreview && i === state.selectedStickerIdx) {
             c.save();
             c.strokeStyle = '#7C3AED';
             c.lineWidth = 2;
@@ -1241,7 +2456,7 @@
       }
 
       // =====================================================================
-      // 6. CAMERA & CHỤP LIÊN TIẾP TỰ ĐỘNG
+      // 8. CAMERA & CHỤP LIÊN TIẾP TỰ ĐỘNG
       // =====================================================================
       function scanCameraDevices() {
         if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
@@ -1250,7 +2465,7 @@
         return navigator.mediaDevices.enumerateDevices().then(function (list) {
           var cams = list.filter(function (d) { return d.kind === 'videoinput'; });
           var current = el.cameraSelect.value || state.selectedDeviceId;
-          el.cameraSelect.innerHTML = '<option value="">📷 Camera mặc định (Webcam / Iriun / DroidCam)</option>';
+          el.cameraSelect.innerHTML = '<option value="">📷 Camera mặc định (Trước / Sau / Webcam)</option>';
           for (var i = 0; i < cams.length; i++) {
             var opt = document.createElement('option');
             opt.value = cams[i].deviceId;
@@ -1275,43 +2490,51 @@
           state.stream = null;
         }
         el.webcamVideo.srcObject = null;
-        if (updateBtn) {
-          el.btnToggleCam.textContent = '▶️ Bật Camera';
-          el.btnToggleCam.className = 'px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold';
-        }
+        if (updateBtn) syncShutterDockAndControls();
       }
 
       function startCamera() {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          showToast('Trình duyệt không hỗ trợ Camera. Hãy dùng tab Ghép Ảnh Có Sẵn nhé!', 'warning');
+          showToast('Trình duyệt không hỗ trợ Camera (cần mở qua https://) hoặc hãy dùng tab Nguồn để ghép ảnh!', 'warning');
           return Promise.resolve(false);
         }
         stopCamera(false);
         var videoOpt = state.selectedDeviceId
           ? { deviceId: { exact: state.selectedDeviceId }, width: { ideal: 1280 }, height: { ideal: 960 } }
-          : { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } };
+          : { facingMode: state.facingMode, width: { ideal: 1280 }, height: { ideal: 960 } };
 
         return navigator.mediaDevices.getUserMedia({ video: videoOpt, audio: false }).then(function (stream) {
           state.stream = stream;
           el.webcamVideo.srcObject = stream;
           return el.webcamVideo.play().then(function () {
             return scanCameraDevices().then(function () {
-              el.btnToggleCam.textContent = '⏹ Tắt Camera';
-              el.btnToggleCam.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold';
-              showToast('Camera đã bật! Hình ảnh trực tiếp đang hiển thị ở ô được chọn.', 'success');
+              syncShutterDockAndControls();
+              showToast('Camera đã bật! Bấm nút 📸 bên phải khung để chụp ngay.', 'success');
               return true;
             });
           });
         }).catch(function (err) {
-          var msg = 'Không thể bật Camera. Hãy cấp quyền truy cập máy ảnh hoặc dùng tab Ghép Ảnh Có Sẵn.';
+          var msg = 'Không thể bật Camera. Hãy cấp quyền hoặc mở qua link https://.';
           if (err && err.name === 'NotAllowedError') {
             msg = 'Bạn đã chặn quyền Camera. Hãy bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép.';
           } else if (err && err.name === 'NotFoundError') {
-            msg = 'Không tìm thấy Webcam/Camera. Nếu dùng điện thoại, hãy mở Iriun Webcam/DroidCam trước.';
+            msg = 'Không tìm thấy Camera trên thiết bị này.';
           }
           showToast(msg, 'warning');
+          syncShutterDockAndControls();
           return false;
         });
+      }
+
+      function switchCameraFacing() {
+        state.selectedDeviceId = '';
+        el.cameraSelect.value = '';
+        state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+        state.mirrorCamera = (state.facingMode === 'user');
+        el.btnMirrorCam.textContent = state.mirrorCamera ? '⇄ Gương: Bật' : '⇄ Gương: Tắt';
+        el.btnMirrorCam.className = 'py-2 px-2 rounded-xl text-xs font-bold ' +
+          (state.mirrorCamera ? 'bg-violet-600 text-white' : 'bg-white border border-slate-300 text-slate-700');
+        startCamera();
       }
 
       function captureVideoToCell(idx) {
@@ -1334,6 +2557,8 @@
             state.cells[idx] = { img: img, zoom: 1.0, offsetX: 0, offsetY: 0, flipH: false };
             updateProgressUI();
             syncSelectedCellUI();
+            syncShutterDockAndControls();
+            renderFilterPreviews();
             resolve(true);
           };
           img.src = tmp.toDataURL('image/jpeg', 0.94);
@@ -1403,8 +2628,9 @@
 
         state.isSequencing = true;
         state.sequenceCancelFlag = false;
-        el.btnStartSequence.textContent = '⏹ Dừng chụp liên tiếp';
-        el.btnStartSequence.className = 'sm:col-span-7 py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-md';
+        state.cleanPreview = false;
+        syncCleanPreviewUI();
+        syncShutterDockAndControls();
 
         for (var k = 0; k < targets.length; k++) {
           if (state.sequenceCancelFlag) break;
@@ -1429,17 +2655,31 @@
         var finishedAll = !state.sequenceCancelFlag;
         state.isSequencing = false;
         state.sequenceCancelFlag = false;
-        el.btnStartSequence.className = 'sm:col-span-7 py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-500 via-violet-600 to-indigo-600 hover:brightness-105 text-white text-xs sm:text-sm font-extrabold shadow-md';
-        updateSequenceButtonLabel();
+        syncShutterDockAndControls();
 
         if (finishedAll) {
-          saveCompositeToGallery(true);
-          showToast('Đã chụp xong cả dải và lưu vào Thư viện!', 'success');
+          state.cleanPreview = true;
+          syncCleanPreviewUI();
+          el.postCaptureBanner.classList.remove('hidden');
+          renderFilterPreviews();
+          renderQuickThemeStrip();
+          renderPatternPreviews();
+          switchTab('style');
+          var savedItem = saveCompositeToGallery(true);
+          if (state.autoUploadDrive && state.driveScriptUrl) {
+            showToast('Chụp xong! Đang tự động đẩy ảnh lên Google Drive...', 'info');
+            uploadImageToDrive(savedItem.dataUrl, savedItem.fileName, savedItem.layoutId);
+          } else {
+            showToast('✨ Chụp xong! Hãy chọn Tone màu, Khung & Họa tiết xem trước bên dưới nhé.', 'success');
+          }
         }
       }
 
       async function snapSingleSelectedCell() {
-        if (state.isSequencing) return;
+        if (state.isSequencing) {
+          state.sequenceCancelFlag = true;
+          return;
+        }
         if (!state.stream) {
           var okCam = await startCamera();
           if (!okCam) return;
@@ -1448,8 +2688,11 @@
         var idx = state.selectedCell;
         state.isSequencing = true;
         state.sequenceCancelFlag = false;
+        state.cleanPreview = false;
+        syncCleanPreviewUI();
         state.cells[idx].img = null;
         updateProgressUI();
+        syncShutterDockAndControls();
 
         var ok = await runCountdown(state.timerSeconds, 'Chụp Ô ' + (idx + 1) + ' / ' + layout.count);
         if (ok) {
@@ -1460,10 +2703,11 @@
         }
         state.isSequencing = false;
         state.sequenceCancelFlag = false;
+        syncShutterDockAndControls();
       }
 
       // =====================================================================
-      // 7. QUẢN LÝ BỐ CỤC, Ô ẢNH & TẢI FILE LÊN
+      // 9. QUẢN LÝ BỐ CỤC, Ô ẢNH & TẢI FILE LÊN
       // =====================================================================
       function applyLayout(layoutId) {
         state.layoutId = layoutId;
@@ -1478,7 +2722,7 @@
         var cards = document.querySelectorAll('.layout-card');
         for (var i = 0; i < cards.length; i++) {
           var isAct = cards[i].getAttribute('data-layout') === layoutId;
-          cards[i].className = 'layout-card p-3 rounded-2xl border-2 flex flex-col items-center gap-1.5 text-center ' +
+          cards[i].className = 'layout-card p-2.5 rounded-2xl border-2 flex flex-col items-center gap-1 text-center ' +
             (isAct ? 'border-violet-600 bg-violet-50' : 'border-slate-200 bg-white hover:border-violet-300');
           var spans = cards[i].querySelectorAll('span');
           for (var s = 0; s < spans.length; s++) {
@@ -1486,26 +2730,21 @@
           }
         }
 
-        el.doubleStripPrintOption.classList.toggle('hidden', !layout.canDoublePrint);
+        el.deskDoublePrintWrap.classList.toggle('hidden', !layout.canDoublePrint);
+        el.tabDoublePrintWrap.classList.toggle('hidden', !layout.canDoublePrint);
 
-        updateSequenceButtonLabel();
         updateProgressUI();
         syncSelectedCellUI();
-      }
-
-      function updateSequenceButtonLabel() {
-        el.btnStartSequence.textContent = '🎬 Chụp liên tiếp (' + getCurrentLayout().count + ' tấm)';
+        syncShutterDockAndControls();
       }
 
       function updateProgressUI() {
         var layout = getCurrentLayout();
-        var filled = 0;
-        for (var i = 0; i < layout.count; i++) {
-          if (state.cells[i].img) filled++;
-        }
+        var filled = getFilledCount();
         el.progressBadge.textContent = filled + '/' + layout.count + ' tấm';
-        el.progressBadge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold ' +
+        el.progressBadge.className = 'px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold ' +
           (filled === layout.count ? 'bg-emerald-100 text-emerald-700' : 'bg-violet-100 text-violet-700');
+        el.postCaptureBanner.classList.toggle('hidden', filled === 0);
 
         el.cellSelectorBar.innerHTML = '';
         for (var j = 0; j < layout.count; j++) {
@@ -1513,17 +2752,21 @@
             var hasImg = !!state.cells[idx].img;
             var isSel = state.selectedCell === idx;
             var btn = document.createElement('button');
-            btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition ' +
+            btn.className = 'px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-bold border shrink-0 transition ' +
               (isSel
                 ? 'bg-violet-600 text-white border-violet-600 shadow-sm'
-                : (hasImg ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'));
+                : (hasImg ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-50 text-slate-600 border-slate-200'));
             btn.textContent = hasImg ? ('Ô ' + (idx + 1) + ' ✓') : ('Ô ' + (idx + 1));
             btn.addEventListener('click', function () {
               state.selectedCell = idx;
+              state.cleanPreview = false;
+              syncCleanPreviewUI();
               state.selectedStickerIdx = -1;
               updateStickerEditBar();
               updateProgressUI();
               syncSelectedCellUI();
+              syncShutterDockAndControls();
+              renderFilterPreviews();
             });
             el.cellSelectorBar.appendChild(btn);
           })(j);
@@ -1536,8 +2779,8 @@
         el.selectedCellLabel.textContent = 'Đang chọn: Ô ' + (state.selectedCell + 1);
         el.cellZoomLabel.textContent = pct + '%';
         el.cellZoomSlider.value = String(pct);
-        el.btnCellFlip.className = 'py-2 px-2 rounded-xl border text-xs font-bold ' +
-          (cell.flipH ? 'bg-violet-600 text-white border-violet-600' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100');
+        el.btnCellFlip.className = 'py-2 px-3 rounded-xl border text-xs font-bold ' +
+          (cell.flipH ? 'bg-violet-600 text-white border-violet-600' : 'bg-white border-slate-300 text-slate-700');
       }
 
       function setCellZoom(zoomVal) {
@@ -1574,9 +2817,16 @@
           } catch (e) {}
         }
         if (loaded > 0) {
+          state.cleanPreview = (loaded >= layout.count);
+          syncCleanPreviewUI();
           updateProgressUI();
           syncSelectedCellUI();
-          showToast('Đã ghép ' + loaded + ' ảnh vào khung! Kéo thả từng ô để căn mặt.', 'success');
+          syncShutterDockAndControls();
+          renderFilterPreviews();
+          renderQuickThemeStrip();
+          renderPatternPreviews();
+          if (loaded >= layout.count) switchTab('style');
+          showToast('Đã ghép ' + loaded + ' ảnh! Chọn Tone màu & Họa tiết xem trước bên dưới nhé.', 'success');
         }
       }
 
@@ -1587,32 +2837,33 @@
           state.cells[state.selectedCell] = { img: img, zoom: 1.0, offsetX: 0, offsetY: 0, flipH: false };
           updateProgressUI();
           syncSelectedCellUI();
+          syncShutterDockAndControls();
+          renderFilterPreviews();
           showToast('Đã cập nhật ảnh cho Ô ' + (state.selectedCell + 1) + '!', 'success');
         } catch (e) {
           showToast('Không thể đọc file ảnh này.', 'error');
         }
       }
 
-      // =====================================================================
-      // 8. HIỂN THỊ 6 KHUNG PASTEL & QUẢN LÝ STICKER
-      // =====================================================================
       function renderThemeGrid() {
         el.themeGrid.innerHTML = '';
         for (var i = 0; i < THEMES.length; i++) {
           (function (t) {
             var isAct = state.themeId === t.id;
             var btn = document.createElement('button');
-            btn.className = 'p-2.5 rounded-2xl border-2 flex items-center gap-2.5 text-left transition ' +
+            btn.className = 'p-2 rounded-2xl border-2 flex items-center gap-2 text-left transition ' +
               (isAct ? 'border-violet-600 bg-violet-50' : 'border-slate-200 bg-white hover:border-violet-300');
             btn.innerHTML =
-              '<span class="w-7 h-7 rounded-lg border border-slate-900/15 shrink-0" style="background:' + t.swatch + '"></span>' +
+              '<span class="w-6 h-6 rounded-lg border border-slate-900/15 shrink-0" style="background:' + t.swatch + '"></span>' +
               '<div class="min-w-0">' +
-                '<div class="text-[11.5px] font-extrabold text-slate-900 truncate">' + t.name + '</div>' +
-                '<div class="text-[10px] text-slate-500 truncate">' + t.tag + '</div>' +
+                '<div class="text-[11px] font-extrabold text-slate-900 truncate">' + t.name + '</div>' +
+                '<div class="text-[9.5px] text-slate-500 truncate">' + t.tag + '</div>' +
               '</div>';
             btn.addEventListener('click', function () {
               state.themeId = t.id;
               renderThemeGrid();
+              renderQuickThemeStrip();
+              renderPatternPreviews();
             });
             el.themeGrid.appendChild(btn);
           })(THEMES[i]);
@@ -1627,7 +2878,7 @@
       }
 
       // =====================================================================
-      // 9. XUẤT PNG, IN 2 DẢI SONG SONG & THƯ VIỆN ẢNH
+      // 10. XUẤT PNG, IN 2 DẢI SONG SONG & THƯ VIỆN ẢNH
       // =====================================================================
       function exportCleanDataUrl() {
         var layout = getCurrentLayout();
@@ -1635,7 +2886,10 @@
         out.width = layout.w;
         out.height = layout.h;
         var octx = out.getContext('2d');
+        var prevCompare = state.compareOriginal;
+        state.compareOriginal = false;
         renderBooth(octx, true);
+        state.compareOriginal = prevCompare;
         return out.toDataURL('image/png', 1.0);
       }
 
@@ -1743,12 +2997,14 @@
 
         state.gallery.unshift(item);
         renderGallery();
-        if (!silent) showToast('Đã lưu ảnh vào Thư viện bên dưới!', 'success');
+        if (!silent) showToast('Đã lưu ảnh vào Kho ảnh!', 'success');
         return item;
       }
 
       function renderGallery() {
-        el.galleryCount.textContent = String(state.gallery.length);
+        var countStr = String(state.gallery.length);
+        el.galleryCount.textContent = countStr;
+        el.tabGalleryCount.textContent = countStr;
         var isEmpty = state.gallery.length === 0;
         el.galleryEmpty.classList.toggle('hidden', !isEmpty);
         el.galleryGrid.classList.toggle('hidden', isEmpty);
@@ -1765,13 +3021,15 @@
                 '<span class="absolute right-1.5 bottom-1.5 px-1.5 py-0.5 rounded bg-slate-900/75 text-white text-[10px] font-bold">' + item.time + '</span>' +
               '</div>' +
               '<div class="text-[10.5px] font-bold text-slate-800 truncate">' + item.label + '</div>' +
-              '<div class="grid grid-cols-3 gap-1">' +
-                '<button class="btn-dl py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold" title="Tải PNG">⬇️</button>' +
-                '<button class="btn-pr py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold" title="In ảnh">🖨️</button>' +
-                '<button class="btn-rm py-1 rounded-lg bg-rose-100 text-rose-600 text-[11px] font-bold" title="Xóa">✕</button>' +
+              '<div class="grid grid-cols-4 gap-1">' +
+                '<button class="btn-dr py-1 rounded-lg bg-blue-600 text-white text-[10.5px] font-bold" title="Gửi Drive">☁️</button>' +
+                '<button class="btn-dl py-1 rounded-lg bg-slate-900 text-white text-[10.5px] font-bold" title="Tải PNG">⬇️</button>' +
+                '<button class="btn-pr py-1 rounded-lg bg-emerald-600 text-white text-[10.5px] font-bold" title="In ảnh">🖨️</button>' +
+                '<button class="btn-rm py-1 rounded-lg bg-rose-100 text-rose-600 text-[10.5px] font-bold" title="Xóa">✕</button>' +
               '</div>';
 
             card.querySelector('.gallery-thumb').addEventListener('click', function () { openModal(item); });
+            card.querySelector('.btn-dr').addEventListener('click', function () { uploadImageToDrive(item.dataUrl, item.fileName, item.layoutId); });
             card.querySelector('.btn-dl').addEventListener('click', function () { triggerDownload(item.dataUrl, item.fileName); });
             card.querySelector('.btn-pr').addEventListener('click', function () { triggerPrint(item.dataUrl, item.layoutId); });
             card.querySelector('.btn-rm').addEventListener('click', function () {
@@ -1796,7 +3054,7 @@
       }
 
       // =====================================================================
-      // 10. TƯƠNG TÁC TRỰC TIẾP TRÊN CANVAS (CHỌN Ô, KÉO, ZOOM, PINCH)
+      // 11. TƯƠNG TÁC TRỰC TIẾP TRÊN CANVAS (CHỌN Ô, KÉO, ZOOM, PINCH)
       // =====================================================================
       function getCanvasCoords(clientX, clientY) {
         var rect = el.canvas.getBoundingClientRect();
@@ -1841,15 +3099,12 @@
 
         var cellIdx = hitTestCell(pt.x, pt.y);
         if (cellIdx !== -1) {
-          var wasSelected = (state.selectedCell === cellIdx);
           state.selectedCell = cellIdx;
+          state.cleanPreview = false;
+          syncCleanPreviewUI();
           updateProgressUI();
           syncSelectedCellUI();
-
-          if (state.activeTab === 'upload' && !state.cells[cellIdx].img && wasSelected) {
-            el.singleCellPhotoInput.click();
-            return;
-          }
+          syncShutterDockAndControls();
 
           state.dragMode = 'cell';
           state.dragCellIdx = cellIdx;
@@ -1881,57 +3136,173 @@
         state.pinchStartDist = 0;
       }
 
-      function switchTab(tab) {
-        state.activeTab = tab;
-        var isCam = tab === 'camera';
-        el.tabCamera.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold ' +
-          (isCam ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800');
-        el.tabUpload.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold ' +
-          (!isCam ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800');
-        el.cameraPanel.classList.toggle('hidden', !isCam);
-        el.cameraPanel.classList.toggle('flex', isCam);
-        el.uploadPanel.classList.toggle('hidden', isCam);
-        el.uploadPanel.classList.toggle('flex', !isCam);
-      }
-
       // =====================================================================
-      // 11. GẮN SỰ KIỆN & KHỞI CHẠY ỨNG DỤNG
+      // 12. GẮN SỰ KIỆN & KHỞI CHẠY ỨNG DỤNG
       // =====================================================================
       function bindEvents() {
-        el.tabCamera.addEventListener('click', function () { switchTab('camera'); });
-        el.tabUpload.addEventListener('click', function () { switchTab('upload'); });
+        // Nút đổi giao diện Mobile / Máy tính
+        el.btnToggleMobileUI.addEventListener('click', function () {
+          applyMobileUIMode(!state.mobileMode, true);
+        });
 
+        // Nút bật/tắt chế độ Xem sạch (ẩn viền ô)
+        el.btnCleanPreview.addEventListener('click', function () {
+          state.cleanPreview = !state.cleanPreview;
+          syncCleanPreviewUI();
+        });
+
+        // Thanh gợi ý sau chụp & Nút nhấn giữ xem ảnh gốc
+        el.btnBannerOpenStyle.addEventListener('click', function () {
+          state.cleanPreview = true;
+          syncCleanPreviewUI();
+          renderFilterPreviews();
+          renderQuickThemeStrip();
+          renderPatternPreviews();
+          switchTab('style');
+        });
+
+        var bindCompareHold = function (btnEl) {
+          if (!btnEl) return;
+          var startCmp = function (e) {
+            e.preventDefault();
+            state.compareOriginal = true;
+          };
+          var endCmp = function () {
+            state.compareOriginal = false;
+          };
+          btnEl.addEventListener('mousedown', startCmp);
+          btnEl.addEventListener('touchstart', startCmp, { passive: false });
+          window.addEventListener('mouseup', endCmp);
+          window.addEventListener('touchend', endCmp);
+          btnEl.addEventListener('mouseleave', endCmp);
+        };
+        bindCompareHold(el.btnHoldCompare);
+        bindCompareHold(el.btnBannerCompare);
+
+        // Chuyển 5 Tab chức năng
+        var ctrlTabs = document.querySelectorAll('.ctrl-tab');
+        for (var tb = 0; tb < ctrlTabs.length; tb++) {
+          ctrlTabs[tb].addEventListener('click', function () {
+            switchTab(this.getAttribute('data-tab'));
+          });
+        }
+
+        // Cụm nút chụp nổi ngay góc phải cạnh khung ảnh
+        el.sideCamBtn.addEventListener('click', function () {
+          if (!state.stream) startCamera();
+          else switchCameraFacing();
+        });
+
+        el.sideTimerBtn.addEventListener('click', function () {
+          state.timerSeconds = state.timerSeconds === 3 ? 5 : (state.timerSeconds === 5 ? 0 : 3);
+          syncShutterDockAndControls();
+          showToast('Hẹn giờ chụp: ' + state.timerSeconds + ' giây', 'info');
+        });
+
+        el.sideModeBtn.addEventListener('click', function () {
+          state.shutterMode = state.shutterMode === 'sequence' ? 'single' : 'sequence';
+          syncShutterDockAndControls();
+          showToast(state.shutterMode === 'sequence' ? 'Chế độ: Chụp liên tiếp cả dải' : ('Chế độ: Chụp riêng Ô ' + (state.selectedCell + 1)), 'info');
+        });
+
+        el.sideShutterBtn.addEventListener('click', function () {
+          if (state.isSequencing) {
+            state.sequenceCancelFlag = true;
+            return;
+          }
+          if (state.shutterMode === 'sequence') startSequenceCapture();
+          else snapSingleSelectedCell();
+        });
+
+        el.sideDownloadBtn.addEventListener('click', function () {
+          var item = saveCompositeToGallery(true);
+          triggerDownload(item.dataUrl, item.fileName);
+        });
+
+        el.sideDriveBtn.addEventListener('click', function () {
+          var item = saveCompositeToGallery(true);
+          uploadImageToDrive(item.dataUrl, item.fileName, item.layoutId);
+        });
+
+        // Cài đặt & Đẩy ảnh Google Drive
+        el.btnOpenDriveModal.addEventListener('click', function () {
+          syncDriveStatusUI();
+          el.driveModal.classList.remove('hidden');
+        });
+        el.btnTabDriveConfig.addEventListener('click', function () {
+          syncDriveStatusUI();
+          el.driveModal.classList.remove('hidden');
+        });
+        el.closeDriveModalBtn.addEventListener('click', function () {
+          el.driveModal.classList.add('hidden');
+        });
+        el.driveModal.addEventListener('click', function (e) {
+          if (e.target === el.driveModal) el.driveModal.classList.add('hidden');
+        });
+
+        el.btnSaveDriveConfig.addEventListener('click', function () {
+          saveDriveConfig();
+          showToast('Đã lưu kết nối Google Drive!', 'success');
+        });
+        el.chkAutoUploadDrive.addEventListener('change', saveDriveConfig);
+        el.chkDriveDoubleStrip.addEventListener('change', saveDriveConfig);
+
+        el.btnTestDriveUpload.addEventListener('click', function () {
+          saveDriveConfig();
+          var item = saveCompositeToGallery(true);
+          uploadImageToDrive(item.dataUrl, item.fileName, item.layoutId);
+        });
+
+        el.btnCopyAppsScript.addEventListener('click', function () {
+          var ok = copyTextSafe(getAppsScriptCode());
+          showToast(ok ? 'Đã copy mã Apps Script! Dán vào script.google.com và Triển khai nhé.' : 'Không thể tự copy trên trình duyệt này.', ok ? 'success' : 'warning');
+        });
+
+        el.btnCopyShareLink.addEventListener('click', function () {
+          saveDriveConfig();
+          if (!state.driveScriptUrl) {
+            showToast('Hãy dán link Apps Script trước khi copy link cho học sinh!', 'warning');
+            return;
+          }
+          var base = window.location.href.split('?')[0];
+          var shareUrl = base + '?script=' + encodeURIComponent(state.driveScriptUrl) + (state.autoUploadDrive ? '&auto=1' : '');
+          var ok = copyTextSafe(shareUrl);
+          showToast(ok ? 'Đã copy link sẵn kết nối Drive cho cả lớp!' : 'Không thể tự copy link.', ok ? 'success' : 'warning');
+        });
+
+        el.btnFallbackDownloadOpenDrive.addEventListener('click', function () {
+          var item = saveCompositeToGallery(true);
+          triggerDownload(item.dataUrl, item.fileName);
+          window.open(DRIVE_FOLDER_URL, '_blank', 'noopener,noreferrer');
+        });
+
+        // Camera & Upload trong Tab Nguồn
         el.btnToggleCam.addEventListener('click', function () {
           if (state.stream) stopCamera(true);
           else startCamera();
         });
-
+        el.btnSwitchFacing.addEventListener('click', switchCameraFacing);
         el.btnScanCameras.addEventListener('click', function () {
           scanCameraDevices().then(function () {
             showToast('Đã quét lại danh sách thiết bị Camera.', 'info');
           });
         });
-
         el.cameraSelect.addEventListener('change', function (e) {
           state.selectedDeviceId = e.target.value;
           if (state.stream) startCamera();
         });
-
         el.btnMirrorCam.addEventListener('click', function () {
           state.mirrorCamera = !state.mirrorCamera;
-          el.btnMirrorCam.textContent = state.mirrorCamera ? '⇄ Lật gương: Bật' : '⇄ Lật gương: Tắt';
-          el.btnMirrorCam.className = 'px-3 py-2 rounded-xl text-xs font-bold ' +
-            (state.mirrorCamera ? 'bg-violet-600 text-white' : 'bg-slate-100 text-slate-600');
+          el.btnMirrorCam.textContent = state.mirrorCamera ? '⇄ Gương: Bật' : '⇄ Gương: Tắt';
+          el.btnMirrorCam.className = 'py-2 px-2 rounded-xl text-xs font-bold ' +
+            (state.mirrorCamera ? 'bg-violet-600 text-white' : 'bg-white border border-slate-300 text-slate-700');
         });
 
         var timerBtns = document.querySelectorAll('.timer-btn');
         for (var i = 0; i < timerBtns.length; i++) {
           timerBtns[i].addEventListener('click', function () {
             state.timerSeconds = Number(this.getAttribute('data-timer'));
-            for (var j = 0; j < timerBtns.length; j++) {
-              timerBtns[j].className = 'timer-btn px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200';
-            }
-            this.className = 'timer-btn px-2.5 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-bold';
+            syncShutterDockAndControls();
           });
         }
 
@@ -1943,7 +3314,6 @@
           handleMultiPhotoUpload(e.target.files);
           e.target.value = '';
         });
-
         el.btnPickSinglePhoto.addEventListener('click', function () { el.singleCellPhotoInput.click(); });
         el.singleCellPhotoInput.addEventListener('change', function (e) {
           var f = e.target.files && e.target.files[0];
@@ -1951,13 +3321,7 @@
           e.target.value = '';
         });
 
-        el.btnClearAllCells.addEventListener('click', function () {
-          state.cells = [createEmptyCell(), createEmptyCell(), createEmptyCell(), createEmptyCell()];
-          updateProgressUI();
-          syncSelectedCellUI();
-          showToast('Đã xóa ảnh trong tất cả các ô.', 'info');
-        });
-
+        // Chỉnh riêng từng ô
         el.btnCellZoomOut.addEventListener('click', function () {
           setCellZoom(state.cells[state.selectedCell].zoom - 0.1);
         });
@@ -1987,40 +3351,29 @@
           state.cells[state.selectedCell] = createEmptyCell();
           updateProgressUI();
           syncSelectedCellUI();
+          renderFilterPreviews();
+        });
+        el.btnClearAllCells.addEventListener('click', function () {
+          state.cells = [createEmptyCell(), createEmptyCell(), createEmptyCell(), createEmptyCell()];
+          state.cleanPreview = false;
+          syncCleanPreviewUI();
+          updateProgressUI();
+          syncSelectedCellUI();
+          renderFilterPreviews();
+          showToast('Đã xóa ảnh trong tất cả các ô.', 'info');
         });
 
+        // Bố cục & chữ chân khung
         var layoutBtns = document.querySelectorAll('.layout-card');
         for (var l = 0; l < layoutBtns.length; l++) {
           layoutBtns[l].addEventListener('click', function () {
             applyLayout(this.getAttribute('data-layout'));
           });
         }
-
-        var patternBtns = document.querySelectorAll('.pattern-btn');
-        for (var p = 0; p < patternBtns.length; p++) {
-          patternBtns[p].addEventListener('click', function () {
-            state.pattern = this.getAttribute('data-pattern');
-            for (var q = 0; q < patternBtns.length; q++) {
-              patternBtns[q].className = 'pattern-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200';
-            }
-            this.className = 'pattern-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold';
-          });
-        }
-
         el.chkShowDate.addEventListener('change', function (e) { state.showDate = e.target.checked; });
         el.footerCaptionInput.addEventListener('input', function (e) { state.footerCaption = e.target.value; });
 
-        var filterBtns = document.querySelectorAll('.filter-btn');
-        for (var f = 0; f < filterBtns.length; f++) {
-          filterBtns[f].addEventListener('click', function () {
-            state.filter = this.getAttribute('data-filter');
-            for (var f2 = 0; f2 < filterBtns.length; f2++) {
-              filterBtns[f2].className = 'filter-btn py-2 px-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200';
-            }
-            this.className = 'filter-btn py-2 px-2 rounded-xl bg-slate-900 text-white text-xs font-bold';
-          });
-        }
-
+        // Sticker
         var stickerBtns = document.querySelectorAll('.sticker-btn');
         for (var s = 0; s < stickerBtns.length; s++) {
           stickerBtns[s].addEventListener('click', function () {
@@ -2068,6 +3421,7 @@
           updateStickerEditBar();
         });
 
+        // Tương tác trực tiếp trên Canvas
         el.canvas.addEventListener('mousedown', function (e) { handlePointerStart(e.clientX, e.clientY); });
         window.addEventListener('mousemove', function (e) { handlePointerMove(e.clientX, e.clientY); });
         window.addEventListener('mouseup', handlePointerEnd);
@@ -2112,26 +3466,53 @@
           }
         }, { passive: false });
 
-        el.chkDoubleStrip.addEventListener('change', function (e) { state.doubleStripPrint = e.target.checked; });
-        el.btnSaveToGallery.addEventListener('click', function () { saveCompositeToGallery(false); });
-        el.btnDownloadPng.addEventListener('click', function () {
+        // Đồng bộ checkbox in 2 dải giữa Desktop & Tab Kho
+        var syncDoublePrintCheck = function (checked) {
+          state.doubleStripPrint = checked;
+          el.chkDoubleStripDesk.checked = checked;
+          el.chkDoubleStripTab.checked = checked;
+        };
+        el.chkDoubleStripDesk.addEventListener('change', function (e) { syncDoublePrintCheck(e.target.checked); });
+        el.chkDoubleStripTab.addEventListener('change', function (e) { syncDoublePrintCheck(e.target.checked); });
+
+        // Lưu / Đẩy Drive / Tải / In ở cả Desktop & Tab Kho
+        var doSave = function () { saveCompositeToGallery(false); };
+        var doPushDrive = function () {
+          var item = saveCompositeToGallery(true);
+          uploadImageToDrive(item.dataUrl, item.fileName, item.layoutId);
+        };
+        var doDownload = function () {
           var item = saveCompositeToGallery(true);
           triggerDownload(item.dataUrl, item.fileName);
-        });
-        el.btnPrintNow.addEventListener('click', function () {
+        };
+        var doPrint = function () {
           var url = exportCleanDataUrl();
           triggerPrint(url, state.layoutId);
-        });
+        };
+
+        el.btnSaveToGallery.addEventListener('click', doSave);
+        el.btnTabSave.addEventListener('click', doSave);
+        el.btnPushDriveDesk.addEventListener('click', doPushDrive);
+        el.btnTabPushDrive.addEventListener('click', doPushDrive);
+        el.btnDownloadPng.addEventListener('click', doDownload);
+        el.btnTabDownload.addEventListener('click', doDownload);
+        el.btnPrintNow.addEventListener('click', doPrint);
+        el.btnTabPrint.addEventListener('click', doPrint);
 
         el.btnClearGallery.addEventListener('click', function () {
           state.gallery = [];
           renderGallery();
-          showToast('Đã xóa toàn bộ thư viện ảnh.', 'info');
+          showToast('Đã xóa toàn bộ kho ảnh.', 'info');
         });
 
+        // Modal xem phóng to ảnh
         el.closeModalBtn.addEventListener('click', closeModal);
         el.previewModal.addEventListener('click', function (e) {
           if (e.target === el.previewModal) closeModal();
+        });
+        el.modalDriveBtn.addEventListener('click', function () {
+          var item = state.gallery.find(function (g) { return g.id === state.modalPhotoId; });
+          if (item) uploadImageToDrive(item.dataUrl, item.fileName, item.layoutId);
         });
         el.modalDownloadBtn.addEventListener('click', function () {
           var item = state.gallery.find(function (g) { return g.id === state.modalPhotoId; });
@@ -2153,8 +3534,16 @@
       // Khởi chạy ứng dụng an toàn
       function initApp() {
         try {
+          loadDriveConfig();
           renderThemeGrid();
+          renderQuickThemeStrip();
+          renderPatternPreviews();
+          renderFilterPreviews();
+          syncCleanPreviewUI();
           applyLayout('1x4');
+          switchTab('frame');
+          applyMobileUIMode(state.mobileMode, false);
+          syncShutterDockAndControls();
           renderBooth(ctx, false);
           bindEvents();
           scanCameraDevices();
