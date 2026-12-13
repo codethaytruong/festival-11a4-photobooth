@@ -72,6 +72,10 @@
       flex-shrink: 0;
     }
 
+    body.header-hidden #mainHeader {
+      display: none !important;
+    }
+
     body.mobile-mode #headerSubtitle,
     body.mobile-mode #desktopBadges,
     body.mobile-mode #desktopFooter {
@@ -623,6 +627,13 @@
           <span id="mobileToggleIcon">📱</span>
           <span id="mobileToggleText">Giao diện Mobile</span>
         </button>
+
+        <!-- NÚT FULL MÀN HÌNH & ẨN THANH TIÊU ĐỀ -->
+        <button id="btnHeaderFullscreen" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-700 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition" title="Mở / Thoát chế độ toàn màn hình">
+          <span>⛶</span>
+          <span class="fs-label">Full</span>
+        </button>
+        <button id="btnHideHeader" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-600 text-[11px] sm:text-xs font-extrabold transition" title="Ẩn thanh tiêu đề này">✕ Ẩn</button>
       </div>
     </header>
 
@@ -636,6 +647,8 @@
         <!-- Tiến độ & Chọn nhanh từng Ô -->
         <div class="flex items-center justify-between gap-1.5 mb-2">
           <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnToggleHeaderBar" class="px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-extrabold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition" title="Hiện / Ẩn thanh menu (Drive, Đổi giao diện)">☰</button>
+            <button id="btnQuickFullscreen" class="px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition" title="Chế độ toàn màn hình">⛶ <span class="fs-label">Full</span></button>
             <span id="progressBadge" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-violet-100 text-violet-700">0/4 tấm</span>
             <button id="btnCleanPreview" class="px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition" title="Ẩn/hiện viền chọn ô để xem trước ảnh sạch">👁️ Xem sạch</button>
           </div>
@@ -1214,6 +1227,7 @@
         mobileMode: detectInitialMobile(),
         landscapeMode: detectInitialLandscape(),
         manualOrientationOverride: false,
+        headerHidden: true,
         activeTab: 'frame',
         shutterMode: 'sequence', // 'sequence' | 'single'
 
@@ -1266,6 +1280,7 @@
       };
 
       var el = {
+        mainHeader: document.getElementById('mainHeader'),
         mainGrid: document.getElementById('mainGrid'),
         stageViewport: document.getElementById('stageViewport'),
         rightShutterDock: document.getElementById('rightShutterDock'),
@@ -1277,7 +1292,10 @@
         orientationText: document.getElementById('orientationText'),
         btnOpenDriveModal: document.getElementById('btnOpenDriveModal'),
         driveHeaderStatus: document.getElementById('driveHeaderStatus'),
-
+        btnHeaderFullscreen: document.getElementById('btnHeaderFullscreen'),
+        btnHideHeader: document.getElementById('btnHideHeader'),
+        btnToggleHeaderBar: document.getElementById('btnToggleHeaderBar'),
+        btnQuickFullscreen: document.getElementById('btnQuickFullscreen'),
         canvas: document.getElementById('boothCanvas'),
         webcamVideo: document.getElementById('webcamVideo'),
         countdownOverlay: document.getElementById('countdownOverlay'),
@@ -1608,6 +1626,59 @@
           state.mobileMode = true;
           if (!state.manualOrientationOverride) state.landscapeMode = false;
           applyMobileUIMode(true, false);
+        }
+      }
+
+      // Ẩn / Hiện thanh tiêu đề trên cùng
+      function syncHeaderVisibility() {
+        document.body.classList.toggle('header-hidden', !!state.headerHidden);
+        if (el.btnToggleHeaderBar) {
+          el.btnToggleHeaderBar.textContent = state.headerHidden ? '☰' : '▲';
+          el.btnToggleHeaderBar.className = state.headerHidden
+            ? 'px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-extrabold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition'
+            : 'px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-extrabold bg-violet-100 text-violet-700 border border-violet-300 transition';
+        }
+      }
+
+      // Bật / Tắt chế độ Toàn màn hình (Fullscreen API)
+      function isInFullscreen() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      }
+
+      function syncFullscreenUI() {
+        var active = isInFullscreen();
+        var labels = document.querySelectorAll('.fs-label');
+        for (var i = 0; i < labels.length; i++) {
+          labels[i].textContent = active ? 'Thoát' : 'Full';
+        }
+        if (el.btnQuickFullscreen) {
+          el.btnQuickFullscreen.className = active
+            ? 'px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition'
+            : 'px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition';
+        }
+      }
+
+      function toggleFullscreen() {
+        try {
+          if (!isInFullscreen()) {
+            var docEl = document.documentElement;
+            var req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+            if (req) {
+              var p = req.call(docEl);
+              if (p && typeof p.catch === 'function') {
+                p.catch(function () {
+                  showToast('Trình duyệt không cho phép toàn màn hình tự động.', 'warning');
+                });
+              }
+            } else {
+              showToast('Trên iPhone Safari: bấm Chia sẻ → Thêm vào màn hình chính để chạy full màn hình.', 'info');
+            }
+          } else {
+            var exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+            if (exit) exit.call(document);
+          }
+        } catch (err) {
+          showToast('Không thể chuyển chế độ toàn màn hình trên trình duyệt này.', 'warning');
         }
       }
 
@@ -3567,6 +3638,28 @@
           syncCleanPreviewUI();
         });
 
+        // Ẩn / Hiện thanh tiêu đề & Toàn màn hình
+        if (el.btnHideHeader) {
+          el.btnHideHeader.addEventListener('click', function () {
+            state.headerHidden = true;
+            syncHeaderVisibility();
+          });
+        }
+        if (el.btnToggleHeaderBar) {
+          el.btnToggleHeaderBar.addEventListener('click', function () {
+            state.headerHidden = !state.headerHidden;
+            syncHeaderVisibility();
+          });
+        }
+        if (el.btnQuickFullscreen) {
+          el.btnQuickFullscreen.addEventListener('click', toggleFullscreen);
+        }
+        if (el.btnHeaderFullscreen) {
+          el.btnHeaderFullscreen.addEventListener('click', toggleFullscreen);
+        }
+        document.addEventListener('fullscreenchange', syncFullscreenUI);
+        document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+
         // Thanh gợi ý sau chụp & Nút nhấn giữ xem ảnh gốc
         el.btnBannerOpenStyle.addEventListener('click', function () {
           state.cleanPreview = true;
@@ -3965,6 +4058,8 @@
           applyLayout('1x4');
           switchTab('frame');
           applyMobileUIMode(state.mobileMode, false);
+          syncHeaderVisibility();
+          syncFullscreenUI();
           syncShutterDockAndControls();
           renderBooth(ctx, false);
           bindEvents();
