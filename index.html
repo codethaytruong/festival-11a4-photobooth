@@ -333,6 +333,78 @@
       animation: flashBurst 0.42s ease-out forwards;
     }
 
+    /* =====================================================================
+       GIAO DIỆN CHỤP FULL CAMERA NHƯ ĐIỆN THOẠI
+       ===================================================================== */
+    #fullCameraOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: #000000;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #fullCamVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #fullCamVideo.mirrored {
+      transform: scaleX(-1);
+    }
+
+    #fullCamShutterWrap {
+      position: absolute;
+      right: calc(20px + env(safe-area-inset-right, 0px));
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+    }
+
+    @media (orientation: portrait) {
+      #fullCamShutterWrap {
+        right: auto;
+        top: auto;
+        left: 50%;
+        bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+      }
+    }
+
+    .full-shutter-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 9999px;
+      padding: 5px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .full-shutter-btn:active {
+      transform: scale(0.91);
+    }
+
+    .full-shutter-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
     #printArea {
       display: none;
     }
@@ -464,6 +536,45 @@
         ⬇️ Tải ảnh về máy & Mở thư mục Drive (nếu chưa gắn Apps Script)
       </button>
     </div>
+  </div>
+
+  <!-- GIAO DIỆN FULL CAMERA TOÀN MÀN HÌNH NHƯ ĐIỆN THOẠI -->
+  <div id="fullCameraOverlay" class="hidden">
+    <video id="fullCamVideo" autoplay playsinline muted></video>
+
+    <!-- Thanh trạng thái mảnh góc trên trái (Tấm đang chụp + chấm tiến độ + đóng) -->
+    <div class="absolute top-3 left-3 z-20 flex items-center gap-2">
+      <button id="fullCamCloseBtn" class="w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 text-white border border-white/25 backdrop-blur-md flex items-center justify-center text-sm font-black" title="Quay lại khung ảnh">✕</button>
+      <div class="px-3.5 py-1.5 rounded-full bg-black/50 border border-white/20 backdrop-blur-md flex items-center gap-2.5">
+        <span id="fullCamBadge" class="text-white text-xs sm:text-sm font-extrabold tracking-wide">Tấm 1 / 4</span>
+        <div id="fullCamDots" class="flex items-center gap-1.5"></div>
+      </div>
+      <button id="fullCamTimerPill" class="px-3 py-1.5 rounded-full bg-black/50 hover:bg-black/70 border border-white/25 backdrop-blur-md text-amber-300 text-xs font-extrabold" title="Chạm để đổi hẹn giờ 3s / 5s / 0s">⏱ 3s</button>
+    </div>
+
+    <!-- Ảnh thu nhỏ vừa chụp (hiện nhanh ở góc dưới trái) -->
+    <div id="fullCamLastThumbWrap" class="hidden absolute bottom-4 left-4 z-20 p-1 rounded-2xl bg-white/90 shadow-xl">
+      <img id="fullCamLastThumb" class="w-16 h-12 sm:w-20 sm:h-14 object-cover rounded-xl" alt="Ảnh vừa chụp" />
+    </div>
+
+    <!-- DUY NHẤT 1 NÚT CHỤP CÓ HẸN GIỜ BÊN PHẢI MÀN HÌNH -->
+    <div id="fullCamShutterWrap">
+      <button id="fullCamShutterBtn" class="full-shutter-btn" title="Bấm để đếm ngược và chụp ảnh">
+        <span id="fullCamShutterInner" class="full-shutter-inner">
+          <span id="fullCamShutterIcon" class="text-xl leading-none">📸</span>
+          <span id="fullCamShutterTimer" class="text-[11px] font-black text-rose-600 mt-1">3s</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Số đếm ngược lớn giữa màn hình Full Camera -->
+    <div id="fullCamCountdown" class="hidden absolute inset-0 z-30 flex flex-col items-center justify-center bg-black/25 pointer-events-none">
+      <span id="fullCamCountdownHint" class="px-4 py-1.5 rounded-full bg-black/65 text-white border border-white/25 text-xs sm:text-sm font-extrabold mb-2">Tạo dáng cho Tấm 1 / 4</span>
+      <span id="fullCamCountdownNum" class="text-8xl sm:text-9xl font-black text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)] leading-none">3</span>
+    </div>
+
+    <!-- Chớp Flash toàn màn hình -->
+    <div id="fullCamFlash" class="absolute inset-0 bg-white opacity-0 pointer-events-none z-40"></div>
   </div>
 
   <!-- Input file ẩn -->
@@ -1122,6 +1233,13 @@
         isSequencing: false,
         sequenceCancelFlag: false,
 
+        fullCamOpen: false,
+        fullCamMode: 'sequence',
+        fullCamTargets: [],
+        fullCamStep: 0,
+        isCapturingShot: false,
+        shotCancelFlag: false,
+
         stickers: [],
         selectedStickerIdx: -1,
 
@@ -1166,6 +1284,24 @@
         countdownCellHint: document.getElementById('countdownCellHint'),
         countdownNumber: document.getElementById('countdownNumber'),
         flashOverlay: document.getElementById('flashOverlay'),
+
+        // Giao diện Full Camera toàn màn hình
+        fullCameraOverlay: document.getElementById('fullCameraOverlay'),
+        fullCamVideo: document.getElementById('fullCamVideo'),
+        fullCamCloseBtn: document.getElementById('fullCamCloseBtn'),
+        fullCamBadge: document.getElementById('fullCamBadge'),
+        fullCamDots: document.getElementById('fullCamDots'),
+        fullCamTimerPill: document.getElementById('fullCamTimerPill'),
+        fullCamLastThumbWrap: document.getElementById('fullCamLastThumbWrap'),
+        fullCamLastThumb: document.getElementById('fullCamLastThumb'),
+        fullCamShutterBtn: document.getElementById('fullCamShutterBtn'),
+        fullCamShutterInner: document.getElementById('fullCamShutterInner'),
+        fullCamShutterIcon: document.getElementById('fullCamShutterIcon'),
+        fullCamShutterTimer: document.getElementById('fullCamShutterTimer'),
+        fullCamCountdown: document.getElementById('fullCamCountdown'),
+        fullCamCountdownHint: document.getElementById('fullCamCountdownHint'),
+        fullCamCountdownNum: document.getElementById('fullCamCountdownNum'),
+        fullCamFlash: document.getElementById('fullCamFlash'),
         progressBadge: document.getElementById('progressBadge'),
         btnCleanPreview: document.getElementById('btnCleanPreview'),
         cellSelectorBar: document.getElementById('cellSelectorBar'),
@@ -1358,119 +1494,10 @@
         el.flashOverlay.classList.remove('flash-active');
         void el.flashOverlay.offsetWidth;
         el.flashOverlay.classList.add('flash-active');
-      }
-
-      function showToast(message, type) {
-        var bgClass = 'bg-slate-800';
-        if (type === 'success') bgClass = 'bg-emerald-600';
-        else if (type === 'warning') bgClass = 'bg-amber-600';
-        else if (type === 'error') bgClass = 'bg-rose-600';
-        else if (type === 'info') bgClass = 'bg-blue-600';
-
-        var toast = document.createElement('div');
-        toast.className = bgClass + ' text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-lg transition-all duration-200 opacity-0 -translate-y-2 text-center sm:text-left';
-        toast.textContent = message;
-        el.toastContainer.appendChild(toast);
-        requestAnimationFrame(function () {
-          toast.classList.remove('opacity-0', '-translate-y-2');
-        });
-        setTimeout(function () {
-          toast.classList.add('opacity-0', '-translate-y-2');
-          setTimeout(function () {
-            if (toast.parentNode) toast.parentNode.removeChild(toast);
-          }, 250);
-        }, 3200);
-      }
-
-      function copyTextSafe(text) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        var ok = false;
-        try {
-          ok = document.execCommand('copy');
-        } catch (e) {
-          ok = false;
-        }
-        document.body.removeChild(ta);
-        return ok;
-      }
-
-      function roundRect(c, x, y, w, h, r) {
-        var rad = Math.min(r, w / 2, h / 2);
-        c.beginPath();
-        c.moveTo(x + rad, y);
-        c.arcTo(x + w, y, x + w, y + h, rad);
-        c.arcTo(x + w, y + h, x, y + h, rad);
-        c.arcTo(x, y + h, x, y, rad);
-        c.arcTo(x, y, x + w, y, rad);
-        c.closePath();
-      }
-
-      function drawFittedText(c, text, x, y, maxWidth, fontWeight, baseSize, fontFamily) {
-        var size = baseSize;
-        c.font = fontWeight + ' ' + size + 'px ' + fontFamily;
-        while (c.measureText(text).width > maxWidth && size > 11) {
-          size -= 1;
-          c.font = fontWeight + ' ' + size + 'px ' + fontFamily;
-        }
-        c.fillText(text, x, y);
-      }
-
-      // =====================================================================
-      // 4. GIAO DIỆN MOBILE / MÁY TÍNH & TABS TÙY BIẾN
-      // =====================================================================
-      function applyMobileUIMode(isMobile, announce) {
-        state.mobileMode = !!isMobile;
-        var isLandscapeLayout = state.mobileMode && state.landscapeMode;
-        document.body.classList.toggle('mobile-mode', state.mobileMode);
-        document.body.classList.toggle('mobile-landscape', isLandscapeLayout);
-
-        // Khi điện thoại đặt ngang: đưa toàn bộ thanh nút bấm ra sát mép phải màn hình
-        if (el.rightShutterDock && el.mainGrid && el.stageViewport) {
-          if (isLandscapeLayout) {
-            if (el.rightShutterDock.parentNode !== el.mainGrid) {
-              el.mainGrid.appendChild(el.rightShutterDock);
-            }
-          } else {
-            if (el.rightShutterDock.parentNode !== el.stageViewport) {
-              el.stageViewport.appendChild(el.rightShutterDock);
-            }
-          }
-        }
-
-        if (state.mobileMode) {
-          el.mobileToggleIcon.textContent = '💻';
-          el.mobileToggleText.textContent = 'Bản Máy tính';
-          el.btnToggleMobileUI.className = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition';
-          el.btnToggleOrientation.classList.remove('hidden');
-          el.btnToggleOrientation.classList.add('flex');
-        } else {
-          el.mobileToggleIcon.textContent = '📱';
-          el.mobileToggleText.textContent = 'Giao diện Mobile';
-          el.btnToggleMobileUI.className = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition';
-          el.btnToggleOrientation.classList.add('hidden');
-          el.btnToggleOrientation.classList.remove('flex');
-        }
-
-        if (state.landscapeMode) {
-          el.orientationIcon.textContent = '📱';
-          el.orientationText.textContent = 'Đặt dọc';
-        } else {
-          el.orientationIcon.textContent = '📲';
-          el.orientationText.textContent = 'Đặt ngang';
-        }
-
-        if (announce) {
-          var modeLabel = state.mobileMode
-            ? (state.landscapeMode ? 'Đã bật chế độ Điện thoại đặt ngang (thanh nút chụp sát mép phải màn hình).' : 'Đã bật Giao diện Mobile đặt dọc (khóa cố định khung ảnh).')
-            : 'Đã chuyển sang Giao diện Máy tính.';
-          showToast(modeLabel, 'info');
+        if (el.fullCamFlash) {
+          el.fullCamFlash.classList.remove('flash-active');
+          void el.fullCamFlash.offsetWidth;
+          el.fullCamFlash.classList.add('flash-active');
         }
       }
 
@@ -2689,6 +2716,7 @@
           state.stream = null;
         }
         el.webcamVideo.srcObject = null;
+        if (el.fullCamVideo) el.fullCamVideo.srcObject = null;
         if (updateBtn) syncShutterDockAndControls();
       }
 
@@ -2705,10 +2733,16 @@
         return navigator.mediaDevices.getUserMedia({ video: videoOpt, audio: false }).then(function (stream) {
           state.stream = stream;
           el.webcamVideo.srcObject = stream;
+          if (el.fullCamVideo) {
+            el.fullCamVideo.srcObject = stream;
+            el.fullCamVideo.play().catch(function () {});
+          }
           return el.webcamVideo.play().then(function () {
             return scanCameraDevices().then(function () {
               syncShutterDockAndControls();
-              showToast('Camera đã bật! Bấm nút 📸 bên phải khung để chụp ngay.', 'success');
+              if (!state.fullCamOpen) {
+                showToast('Camera đã bật! Bấm nút 📸 bên phải khung để chụp ngay.', 'success');
+              }
               return true;
             });
           });
@@ -2738,8 +2772,11 @@
 
       function captureVideoToCell(idx) {
         return new Promise(function (resolve) {
-          var vw = el.webcamVideo.videoWidth || 640;
-          var vh = el.webcamVideo.videoHeight || 480;
+          var srcVideo = (state.fullCamOpen && el.fullCamVideo && el.fullCamVideo.videoWidth)
+            ? el.fullCamVideo
+            : el.webcamVideo;
+          var vw = srcVideo.videoWidth || 640;
+          var vh = srcVideo.videoHeight || 480;
           var tmp = document.createElement('canvas');
           tmp.width = vw;
           tmp.height = vh;
@@ -2749,6 +2786,229 @@
             tctx.translate(vw, 0);
             tctx.scale(-1, 1);
           }
+          tctx.drawImage(srcVideo, 0, 0, vw, vh);
+
+          var dataUrl = tmp.toDataURL('image/jpeg', 0.94);
+          var img = new Image();
+          img.onload = function () {
+            state.cells[idx] = { img: img, zoom: 1.0, offsetX: 0, offsetY: 0, flipH: false };
+            updateProgressUI();
+            syncSelectedCellUI();
+            syncShutterDockAndControls();
+            renderFilterPreviews();
+            resolve(dataUrl);
+          };
+          img.src = dataUrl;
+        });
+      }
+
+      // =====================================================================
+      // CHẾ ĐỘ CHỤP FULL CAMERA TOÀN MÀN HÌNH (1 NÚT CHỤP CÓ HẸN GIỜ)
+      // =====================================================================
+      function updateFullCamUI() {
+        var layout = getCurrentLayout();
+        var activeCellIdx = state.fullCamTargets[state.fullCamStep];
+        if (typeof activeCellIdx !== 'number') activeCellIdx = state.selectedCell;
+
+        el.fullCamBadge.textContent = state.fullCamMode === 'sequence'
+          ? ('Tấm ' + (activeCellIdx + 1) + ' / ' + layout.count)
+          : ('Chụp Ô ' + (activeCellIdx + 1) + ' / ' + layout.count);
+
+        el.fullCamDots.innerHTML = '';
+        for (var i = 0; i < layout.count; i++) {
+          var dot = document.createElement('span');
+          var filled = !!state.cells[i].img;
+          var isCur = (i === activeCellIdx);
+          dot.className = 'w-2.5 h-2.5 rounded-full transition-all ' +
+            (isCur ? 'bg-amber-400 scale-125 ring-2 ring-white' : (filled ? 'bg-emerald-400' : 'bg-white/35'));
+          el.fullCamDots.appendChild(dot);
+        }
+
+        el.fullCamTimerPill.textContent = '⏱ ' + state.timerSeconds + 's';
+        el.fullCamVideo.classList.toggle('mirrored', !!state.mirrorCamera);
+        el.fullCamVideo.style.filter = getFilterCSS();
+
+        if (state.isCapturingShot) {
+          el.fullCamShutterInner.className = 'full-shutter-inner bg-rose-600 text-white';
+          el.fullCamShutterIcon.textContent = '⏹';
+          el.fullCamShutterTimer.textContent = 'Hủy';
+          el.fullCamShutterTimer.className = 'text-[10.5px] font-black text-white mt-1';
+        } else {
+          el.fullCamShutterInner.className = 'full-shutter-inner bg-white text-slate-900';
+          el.fullCamShutterIcon.textContent = '📸';
+          el.fullCamShutterTimer.textContent = state.timerSeconds > 0 ? (state.timerSeconds + 's') : 'Ngay';
+          el.fullCamShutterTimer.className = 'text-[11px] font-black text-rose-600 mt-1';
+        }
+      }
+
+      async function openFullCameraMode(mode) {
+        if (!state.stream) {
+          var okCam = await startCamera();
+          if (!okCam) return;
+        }
+
+        var layout = getCurrentLayout();
+        state.fullCamMode = mode || 'sequence';
+        state.fullCamTargets = [];
+        state.fullCamStep = 0;
+        state.isCapturingShot = false;
+        state.shotCancelFlag = false;
+
+        if (state.fullCamMode === 'sequence') {
+          for (var i = 0; i < layout.count; i++) {
+            if (!state.cells[i].img) state.fullCamTargets.push(i);
+          }
+          if (state.fullCamTargets.length === 0) {
+            for (var j = 0; j < layout.count; j++) state.fullCamTargets.push(j);
+          }
+        } else {
+          state.fullCamTargets = [state.selectedCell];
+        }
+
+        state.selectedCell = state.fullCamTargets[0];
+        state.fullCamOpen = true;
+        el.fullCamLastThumbWrap.classList.add('hidden');
+        el.fullCamCountdown.classList.add('hidden');
+
+        if (el.fullCamVideo.srcObject !== state.stream) {
+          el.fullCamVideo.srcObject = state.stream;
+        }
+        el.fullCamVideo.play().catch(function () {});
+
+        el.fullCameraOverlay.classList.remove('hidden');
+        updateFullCamUI();
+      }
+
+      function closeFullCameraMode() {
+        state.shotCancelFlag = true;
+        state.isCapturingShot = false;
+        state.fullCamOpen = false;
+        el.fullCamCountdown.classList.add('hidden');
+        el.fullCameraOverlay.classList.add('hidden');
+        syncShutterDockAndControls();
+      }
+
+      function runFullCamCountdown(seconds, hintText) {
+        if (seconds <= 0) return Promise.resolve(true);
+        return new Promise(function (resolve) {
+          el.fullCamCountdownHint.textContent = hintText;
+          el.fullCamCountdown.classList.remove('hidden');
+
+          var remain = seconds;
+          function step() {
+            if (state.shotCancelFlag || !state.fullCamOpen) {
+              el.fullCamCountdown.classList.add('hidden');
+              resolve(false);
+              return;
+            }
+            el.fullCamCountdownNum.textContent = String(remain);
+            el.fullCamCountdownNum.classList.remove('count-pop');
+            void el.fullCamCountdownNum.offsetWidth;
+            el.fullCamCountdownNum.classList.add('count-pop');
+            playBeep(remain === 1 ? 1040 : 760, 0.1);
+
+            if (remain <= 1) {
+              setTimeout(function () {
+                el.fullCamCountdown.classList.add('hidden');
+                resolve(!state.shotCancelFlag && state.fullCamOpen);
+              }, 850);
+            } else {
+              remain -= 1;
+              setTimeout(step, 1000);
+            }
+          }
+          step();
+        });
+      }
+
+      async function triggerFullCamShot() {
+        if (!state.fullCamOpen) return;
+
+        // Nếu đang đếm ngược mà bấm lại nút -> hủy đếm ngược để tạo dáng lại
+        if (state.isCapturingShot) {
+          state.shotCancelFlag = true;
+          return;
+        }
+
+        var layout = getCurrentLayout();
+        var cellIdx = state.fullCamTargets[state.fullCamStep];
+        if (typeof cellIdx !== 'number') {
+          closeFullCameraMode();
+          return;
+        }
+
+        state.selectedCell = cellIdx;
+        state.isCapturingShot = true;
+        state.shotCancelFlag = false;
+        updateFullCamUI();
+
+        var ok = await runFullCamCountdown(state.timerSeconds, 'Tạo dáng cho Tấm ' + (cellIdx + 1) + ' / ' + layout.count);
+        if (!ok || !state.fullCamOpen) {
+          state.isCapturingShot = false;
+          state.shotCancelFlag = false;
+          updateFullCamUI();
+          return;
+        }
+
+        playShutterSound();
+        triggerFlash();
+        var shotUrl = await captureVideoToCell(cellIdx);
+
+        // Hiển thị ảnh nhỏ vừa chụp ở góc dưới trái
+        el.fullCamLastThumb.src = shotUrl;
+        el.fullCamLastThumbWrap.classList.remove('hidden');
+
+        state.isCapturingShot = false;
+        state.shotCancelFlag = false;
+        state.fullCamStep += 1;
+
+        // Còn tấm tiếp theo -> vẫn giữ nguyên màn hình Full Camera để chụp tiếp
+        if (state.fullCamStep < state.fullCamTargets.length) {
+          state.selectedCell = state.fullCamTargets[state.fullCamStep];
+          updateProgressUI();
+          syncSelectedCellUI();
+          updateFullCamUI();
+          showToast('Đã chụp Tấm ' + (cellIdx + 1) + '/' + layout.count + '! Tạo dáng rồi bấm chụp Tấm ' + (state.selectedCell + 1) + '.', 'success');
+          return;
+        }
+
+        // Đã chụp xong tấm cuối -> đợi nhẹ 0.55s rồi quay về khung ảnh chỉnh Tone màu
+        updateFullCamUI();
+        await sleep(550);
+        if (!state.fullCamOpen) return;
+        closeFullCameraMode();
+
+        if (state.fullCamMode === 'sequence') {
+          state.cleanPreview = true;
+          syncCleanPreviewUI();
+          el.postCaptureBanner.classList.remove('hidden');
+          renderFilterPreviews();
+          renderQuickThemeStrip();
+          renderPatternPreviews();
+          switchTab('style');
+          var savedItem = saveCompositeToGallery(true);
+          if (state.autoUploadDrive && state.driveScriptUrl) {
+            showToast('Chụp xong! Đang tự động đẩy ảnh lên Google Drive...', 'info');
+            uploadImageToDrive(savedItem.dataUrl, savedItem.fileName, savedItem.layoutId);
+          } else {
+            showToast('✨ Chụp xong! Hãy chọn Tone màu, Khung & Họa tiết bên dưới nhé.', 'success');
+          }
+        } else {
+          showToast('Đã chụp xong Ô ' + (cellIdx + 1) + '!', 'success');
+        }
+      }
+
+      function sleep(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
+
+      async function startSequenceCapture() {
+        openFullCameraMode('sequence');
+      }
+
+      async function snapSingleSelectedCell() {
+        openFullCameraMode('single');
+      }
           tctx.drawImage(el.webcamVideo, 0, 0, vw, vh);
 
           var img = new Image();
@@ -3422,12 +3682,18 @@
         });
 
         el.sideShutterBtn.addEventListener('click', function () {
-          if (state.isSequencing) {
-            state.sequenceCancelFlag = true;
-            return;
-          }
           if (state.shutterMode === 'sequence') startSequenceCapture();
           else snapSingleSelectedCell();
+        });
+
+        // Sự kiện trong giao diện Full Camera toàn màn hình
+        el.fullCamShutterBtn.addEventListener('click', triggerFullCamShot);
+        el.fullCamCloseBtn.addEventListener('click', closeFullCameraMode);
+        el.fullCamTimerPill.addEventListener('click', function () {
+          if (state.isCapturingShot) return;
+          state.timerSeconds = state.timerSeconds === 3 ? 5 : (state.timerSeconds === 5 ? 0 : 3);
+          syncShutterDockAndControls();
+          updateFullCamUI();
         });
 
         el.sideDownloadBtn.addEventListener('click', function () {
