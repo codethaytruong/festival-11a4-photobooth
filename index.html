@@ -808,12 +808,18 @@
             </div>
 
             <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <label for="footerCaptionInput" class="text-xs font-extrabold text-slate-700">Chữ chân khung:</label>
-                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer">
-                  <input id="chkShowDate" type="checkbox" checked class="w-4 h-4 accent-violet-600" />
-                  <span>Hiện ngày chụp</span>
-                </label>
+                <div class="flex items-center gap-3">
+                  <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer">
+                    <input id="chkShowLogo" type="checkbox" checked class="w-4 h-4 accent-violet-600" />
+                    <span>Hiện Logo Festival</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer">
+                    <input id="chkShowDate" type="checkbox" checked class="w-4 h-4 accent-violet-600" />
+                    <span>Hiện ngày chụp</span>
+                  </label>
+                </div>
               </div>
               <input id="footerCaptionInput" type="text" maxlength="68" value="STEAM PHÉP BIẾN HÌNH • 11A4 • THPT PHAN CHU TRINH" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 outline-none focus:border-violet-500" />
             </div>
@@ -1001,6 +1007,7 @@
       // =====================================================================
       var DRIVE_FOLDER_ID = '1ranho9HWthtgL8HlXsbeoFRxmgt5EN7_';
       var DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/' + DRIVE_FOLDER_ID + '?usp=sharing';
+      var DEFAULT_DRIVE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw7mc0kzI5dAFWSz4f17blYbeJ39AEqmYISYeHwfPrZ37zg6lT5eaMyKcDrQzBKMd1fZA/exec';
       var STORAGE_KEY_DRIVE = 'pb_steam11a4_drive_cfg_v1';
 
       var LAYOUTS = {
@@ -1265,12 +1272,13 @@
         pinchStartZoom: 1,
 
         footerCaption: 'STEAM PHÉP BIẾN HÌNH • 11A4 • THPT PHAN CHU TRINH',
+        showLogo: true,
         showDate: true,
         doubleStripPrint: true,
         cleanPreview: false,
         compareOriginal: false,
 
-        driveScriptUrl: '',
+        driveScriptUrl: DEFAULT_DRIVE_SCRIPT_URL,
         autoUploadDrive: false,
         driveDoubleStrip: true,
         isUploadingDrive: false,
@@ -1355,6 +1363,7 @@
         // Tab 1: Khung
         themeGrid: document.getElementById('themeGrid'),
         framePatternGrid: document.getElementById('framePatternGrid'),
+        chkShowLogo: document.getElementById('chkShowLogo'),
         chkShowDate: document.getElementById('chkShowDate'),
         footerCaptionInput: document.getElementById('footerCaptionInput'),
 
@@ -1820,11 +1829,19 @@
           var raw = localStorage.getItem(STORAGE_KEY_DRIVE);
           if (raw) {
             var cfg = JSON.parse(raw);
-            if (cfg.scriptUrl) state.driveScriptUrl = cfg.scriptUrl;
+            if (cfg.scriptUrl && cfg.scriptUrl.trim()) {
+              state.driveScriptUrl = cfg.scriptUrl.trim();
+            } else {
+              state.driveScriptUrl = DEFAULT_DRIVE_SCRIPT_URL;
+            }
             if (typeof cfg.autoUpload === 'boolean') state.autoUploadDrive = cfg.autoUpload;
             if (typeof cfg.doubleStrip === 'boolean') state.driveDoubleStrip = cfg.doubleStrip;
+          } else {
+            state.driveScriptUrl = DEFAULT_DRIVE_SCRIPT_URL;
           }
-        } catch (e) {}
+        } catch (e) {
+          state.driveScriptUrl = DEFAULT_DRIVE_SCRIPT_URL;
+        }
 
         // Đọc tham số ?script=... từ link chia sẻ cho học sinh
         try {
@@ -2346,6 +2363,152 @@
         c.restore();
       }
 
+      // Vẽ vector sắc nét Logo Festival Hoa Đà Lạt Lần thứ XI - Năm 2026
+      function drawFestivalDalatLogo(c, cx, cy, targetW, isDark) {
+        var baseW = 420;
+        var baseH = 200;
+        var scale = targetW / baseW;
+
+        c.save();
+        c.translate(cx - (baseW * scale) / 2, cy - (baseH * scale) / 2);
+        c.scale(scale, scale);
+
+        // 1. Vòng cánh hoa cầu vồng hình chữ C bên trái
+        var stops = [
+          [0.00, [246, 238, 36]],
+          [0.10, [249, 160, 26]],
+          [0.24, [238, 35, 36]],
+          [0.37, [202, 32, 232]],
+          [0.49, [108, 28, 232]],
+          [0.62, [22, 54, 230]],
+          [0.74, [48, 182, 240]],
+          [0.82, [160, 232, 250]],
+          [0.89, [36, 210, 40]],
+          [1.00, [182, 242, 30]]
+        ];
+
+        function sampleRainbowColor(t) {
+          for (var s = 0; s < stops.length - 1; s++) {
+            var t0 = stops[s][0], t1 = stops[s + 1][0];
+            if (t >= t0 && t <= t1) {
+              var k = (t - t0) / (t1 - t0);
+              var c0 = stops[s][1], c1 = stops[s + 1][1];
+              var r = Math.round(c0[0] + (c1[0] - c0[0]) * k);
+              var g = Math.round(c0[1] + (c1[1] - c0[1]) * k);
+              var b = Math.round(c0[2] + (c1[2] - c0[2]) * k);
+              return 'rgb(' + r + ',' + g + ',' + b + ')';
+            }
+          }
+          return 'rgb(182,242,30)';
+        }
+
+        var ringX = 104;
+        var ringY = 100;
+        var rIn = 46;
+        var rOut = 92;
+        var petalCount = 34;
+        var startDeg = -43;
+        var endDeg = -302;
+
+        for (var i = 0; i < petalCount; i++) {
+          var t = i / (petalCount - 1);
+          var rad = ((startDeg + (endDeg - startDeg) * t) * Math.PI) / 180;
+          c.save();
+          c.translate(ringX, ringY);
+          c.rotate(rad);
+          c.fillStyle = sampleRainbowColor(t);
+          c.beginPath();
+          c.moveTo(rIn, 0);
+          c.quadraticCurveTo((rIn + rOut) * 0.52, -4.6, rOut, 0);
+          c.quadraticCurveTo((rIn + rOut) * 0.52, 4.6, rIn, 0);
+          c.closePath();
+          c.fill();
+          c.restore();
+        }
+
+        // 2. Dòng chữ trên: F  E  S  T  I  V  A  L
+        var navyColor = isDark ? '#F1F5F9' : '#0E1656';
+        var festLetters = ['F', 'E', 'S', 'T', 'I', 'V', 'A', 'L'];
+        c.fillStyle = navyColor;
+        c.font = '800 23px Inter, -apple-system, sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        for (var fl = 0; fl < festLetters.length; fl++) {
+          var lx = 100 + fl * 43.2;
+          c.fillText(festLetters[fl], lx, 72);
+        }
+
+        // 3. Dòng chữ chính: HOA ĐÀ LẠT (chữ xanh lá chuyển sắc + chữ A tam giác xanh lam)
+        var topY = 93;
+        var botY = 144;
+        var greenGrad = c.createLinearGradient(0, topY, 0, botY);
+        greenGrad.addColorStop(0, '#B5F240');
+        greenGrad.addColorStop(0.55, '#52B828');
+        greenGrad.addColorStop(1, '#1E7D26');
+
+        var blueGrad = c.createLinearGradient(0, topY, 0, botY);
+        blueGrad.addColorStop(0, '#22B8E0');
+        blueGrad.addColorStop(0.5, '#12538C');
+        blueGrad.addColorStop(1, isDark ? '#38BDF8' : '#0A1E54');
+
+        // Hàm vẽ chữ A tam giác đặc trưng của logo Đà Lạt (lỗ giữa trong suốt theo nền)
+        function drawTriA(mx, accentType) {
+          c.save();
+          c.fillStyle = blueGrad;
+          c.beginPath();
+          c.moveTo(mx, topY);
+          c.lineTo(mx + 20, botY);
+          c.lineTo(mx - 20, botY);
+          c.closePath();
+          // Khoét tam giác nhỏ bên trong bằng quy tắc evenodd
+          c.moveTo(mx, topY + 23);
+          c.lineTo(mx + 7.2, botY - 9);
+          c.lineTo(mx - 7.2, botY - 9);
+          c.closePath();
+          c.fill('evenodd');
+
+          if (accentType === 'grave') {
+            c.beginPath();
+            c.moveTo(mx + 1, topY - 1);
+            c.lineTo(mx + 10, topY + 12);
+            c.lineTo(mx + 10, topY - 1);
+            c.closePath();
+            c.fill();
+          } else if (accentType === 'dot') {
+            c.beginPath();
+            c.arc(mx, botY + 2.5, 4.6, 0, Math.PI);
+            c.closePath();
+            c.fill();
+          }
+          c.restore();
+        }
+
+        c.fillStyle = greenGrad;
+        c.font = '900 56px Inter, "Arial Black", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'alphabetic';
+
+        c.fillText('H', 112, botY);
+        c.fillText('O', 153, botY);
+        drawTriA(191, 'none');
+
+        c.fillText('Đ', 243, botY);
+        drawTriA(282, 'grave');
+
+        c.fillText('L', 328, botY);
+        drawTriA(364, 'dot');
+        c.fillText('T', 397, botY);
+
+        // 4. Dòng chữ dưới: Lần thứ XI - Năm 2026
+        c.fillStyle = navyColor;
+        c.font = '700 18.5px Inter, -apple-system, sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('Lần thứ XI - Năm 2026', 284, 166);
+
+        c.restore();
+      }
+
       function drawThemeDecorations(c, layout, theme) {
         var w = layout.w;
         var h = layout.h;
@@ -2502,8 +2665,8 @@
         c.strokeStyle = theme.border;
         c.lineWidth = 1.4;
         c.beginPath();
-        c.moveTo(w * 0.2, fTop + 30);
-        c.lineTo(w * 0.8, fTop + 30);
+        c.moveTo(w * 0.2, fTop + 20);
+        c.lineTo(w * 0.8, fTop + 20);
         c.stroke();
 
         var caption = (state.footerCaption || '').trim() || 'STEAM PHÉP BIẾN HÌNH • 11A4 • THPT PHAN CHU TRINH';
@@ -2511,22 +2674,41 @@
         var pad = function (n) { return n < 10 ? '0' + n : String(n); };
         var dateStr = pad(now.getDate()) + '.' + pad(now.getMonth() + 1) + '.' + now.getFullYear();
 
-        var centerY = fTop + (h - fTop) / 2 + 8;
-
+        var isDark = theme.id === 'classic_film';
         c.textAlign = 'center';
         c.textBaseline = 'middle';
-        c.fillStyle = theme.textMain;
-        var baseCaptionSize = layout.id === '2x2' ? 28 : (layout.id === '1x3' ? 23 : 19);
-        drawFittedText(c, caption, w / 2, centerY - (state.showDate ? 24 : 6), w - 120, '700', baseCaptionSize, 'Georgia, "Times New Roman", serif');
 
-        c.fillStyle = theme.textSub;
-        c.font = '600 ' + (layout.id === '2x2' ? 16 : 13.5) + 'px Inter, sans-serif';
-        c.fillText(theme.name.toUpperCase() + '  •  ' + theme.tag.toUpperCase(), w / 2, centerY + (state.showDate ? 12 : 24));
+        if (state.showLogo) {
+          var logoW = layout.id === '2x2' ? 370 : (layout.id === '1x3' ? 320 : 285);
+          var logoY = fTop + (layout.id === '2x2' ? 96 : 104);
+          drawFestivalDalatLogo(c, w / 2, logoY, logoW, isDark);
 
-        if (state.showDate) {
-          c.fillStyle = theme.accent;
-          c.font = '700 ' + (layout.id === '2x2' ? 15.5 : 13.5) + 'px Inter, sans-serif';
-          c.fillText(dateStr + '  •  FESTIVAL HOA ĐÀ LẠT 2026', w / 2, centerY + 46);
+          var textBaseY = fTop + (layout.id === '2x2' ? 196 : 210);
+          c.fillStyle = theme.textMain;
+          var capSizeLogo = layout.id === '2x2' ? 23 : (layout.id === '1x3' ? 19 : 16.5);
+          drawFittedText(c, caption, w / 2, textBaseY, w - 150, '700', capSizeLogo, 'Georgia, "Times New Roman", serif');
+
+          if (state.showDate) {
+            c.fillStyle = theme.accent;
+            c.font = '700 ' + (layout.id === '2x2' ? 14.5 : 12.5) + 'px Inter, sans-serif';
+            c.fillText(dateStr + '  •  ' + theme.name.toUpperCase(), w / 2, textBaseY + 28);
+          }
+        } else {
+          var centerY = fTop + (h - fTop) / 2 + 8;
+
+          c.fillStyle = theme.textMain;
+          var baseCaptionSize = layout.id === '2x2' ? 28 : (layout.id === '1x3' ? 23 : 19);
+          drawFittedText(c, caption, w / 2, centerY - (state.showDate ? 24 : 6), w - 120, '700', baseCaptionSize, 'Georgia, "Times New Roman", serif');
+
+          c.fillStyle = theme.textSub;
+          c.font = '600 ' + (layout.id === '2x2' ? 16 : 13.5) + 'px Inter, sans-serif';
+          c.fillText(theme.name.toUpperCase() + '  •  ' + theme.tag.toUpperCase(), w / 2, centerY + (state.showDate ? 12 : 24));
+
+          if (state.showDate) {
+            c.fillStyle = theme.accent;
+            c.font = '700 ' + (layout.id === '2x2' ? 15.5 : 13.5) + 'px Inter, sans-serif';
+            c.fillText(dateStr + '  •  FESTIVAL HOA ĐÀ LẠT 2026', w / 2, centerY + 46);
+          }
         }
 
         c.restore();
@@ -3885,6 +4067,7 @@
             applyLayout(this.getAttribute('data-layout'));
           });
         }
+        el.chkShowLogo.addEventListener('change', function (e) { state.showLogo = e.target.checked; });
         el.chkShowDate.addEventListener('change', function (e) { state.showDate = e.target.checked; });
         el.footerCaptionInput.addEventListener('input', function (e) { state.footerCaption = e.target.value; });
 
